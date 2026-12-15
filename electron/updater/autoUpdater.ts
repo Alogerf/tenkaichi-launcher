@@ -4,9 +4,13 @@ import type { UpdateStatusEvent } from '../../shared/types';
 
 let initialized = false;
 let silentCheckInProgress = false;
-let installScheduled = false;
+let updateDownloaded = false;
 let pollTimer: NodeJS.Timeout | null = null;
 const UPDATE_POLL_INTERVAL_MS = 3 * 60 * 1000;
+
+export function isLauncherUpdateDownloaded(): boolean {
+  return updateDownloaded;
+}
 
 export interface AutoUpdaterHooks {
   isGameRunning?: () => boolean;
@@ -58,7 +62,8 @@ export function initAutoUpdater(
   });
 
   autoUpdater.on('update-downloaded', (info) => {
-    onLog(`update-downloaded: ${info.version} (forced install in 5s)`);
+    updateDownloaded = true;
+    onLog(`update-downloaded: ${info.version} (prompting user)`);
     const win = getWindow();
     if (win && !win.isDestroyed()) {
       if (win.isMinimized()) win.restore();
@@ -69,29 +74,8 @@ export function initAutoUpdater(
       phase: 'downloaded',
       version: info.version,
       percent: 100,
-      message: `Atualização obrigatória v${info.version} baixada! Reiniciando em 5s...`,
+      message: 'Nova atualização disponível! A host será reiniciada em breve.',
     });
-    if (!installScheduled && app.isPackaged) {
-      installScheduled = true;
-      setTimeout(() => {
-        void (async () => {
-          try {
-            if (hooks?.isGameRunning?.()) {
-              onLog('update-downloaded: closing active game before installing update');
-              send({
-                phase: 'downloaded',
-                version: info.version,
-                percent: 100,
-                message: `Fechando jogo para instalar v${info.version}...`,
-              });
-              await hooks.stopGameAndWait?.();
-            }
-          } finally {
-            autoUpdater.quitAndInstall(true, true);
-          }
-        })();
-      }, 5000);
-    }
   });
 
   autoUpdater.on('error', (err) => {

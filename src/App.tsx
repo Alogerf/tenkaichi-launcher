@@ -108,6 +108,8 @@ export function App() {
   const [hudMuted, setHudMutedState] = useState(() => isHudMuted());
   const [appVersion, setAppVersion] = useState('1.0.0');
   const [updateStatus, setUpdateStatus] = useState<UpdateStatusEvent>({ phase: 'idle' });
+  const [updateModalDismissed, setUpdateModalDismissed] = useState(false);
+  const lastPromptVersionRef = useRef<string | undefined>(undefined);
   const recentLogsRef = useRef<string[]>([]);
   const isRunningRef = useRef(false);
   const launchClickLockRef = useRef(false);
@@ -146,6 +148,10 @@ export function App() {
 
     const unsubUpdate = api.onUpdateStatus((ev) => {
       setUpdateStatus(ev);
+      if (ev.phase === 'downloaded' && ev.version !== lastPromptVersionRef.current) {
+        lastPromptVersionRef.current = ev.version;
+        setUpdateModalDismissed(false);
+      }
     });
 
     const pingIfVisibleIdle = () => {
@@ -651,6 +657,43 @@ export function App() {
             </div>
           )}
         </main>
+      )}
+
+      {updateStatus.phase === 'downloaded' && !updateModalDismissed && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm px-4">
+          <div className="w-full max-w-md rounded-xl border border-amber-500/40 bg-[#0d111b]/95 p-6 shadow-2xl shadow-black/60">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-base font-bold text-white">Nova Atualização Disponível</h2>
+              {updateStatus.version && (
+                <span className="rounded-md border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 font-mono-data text-[11px] font-semibold text-amber-300">
+                  v{updateStatus.version}
+                </span>
+              )}
+            </div>
+            <p className="mt-3 text-xs leading-relaxed text-zinc-300">
+              Uma nova atualização do Tenkaichi está pronta para instalar. A host será reiniciada em pouco tempo — aproveite esse intervalo para atualizar o launcher e continuar jogando sem problemas.
+            </p>
+            <div className="mt-5 flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setUpdateModalDismissed(true)}
+                className="rounded-lg border border-zinc-700 bg-zinc-800/80 px-4 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-700/80 transition cursor-pointer"
+              >
+                Fechar
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setUpdateModalDismissed(true);
+                  void api.installUpdate();
+                }}
+                className="tk-btn-primary rounded-lg px-4 py-2 text-xs font-semibold cursor-pointer"
+              >
+                Atualizar Agora
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

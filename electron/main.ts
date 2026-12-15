@@ -25,7 +25,7 @@ import { resolveBundledPackDir, syncBundledPackAsync } from './launcher/bundledP
 import { GameRunner } from './launcher/gameRunner';
 import { hasPendingModpackUpdate, syncRemoteModpack } from './launcher/modpackUpdater';
 import { pingMinecraftServer } from './network/serverPing';
-import { checkForLauncherUpdates, initAutoUpdater, quitAndInstallUpdate } from './updater/autoUpdater';
+import { checkForLauncherUpdates, initAutoUpdater, isLauncherUpdateDownloaded, quitAndInstallUpdate } from './updater/autoUpdater';
 import './network/httpClient';
 
 let mainWindow: BrowserWindow | null = null;
@@ -212,6 +212,7 @@ app.whenReady().then(() => {
   const gameRunner = new GameRunner();
   let lastLaunchRequest: { accountId: string; serverPassword: string } | null = null;
   let modpackAutoUpdateInProgress = false;
+  let pendingModpackVersion: string | null = null;
 
   const stopGameAndWait = async (timeoutMs = 6000): Promise<void> => {
     if (!gameRunner.isRunning()) return;
@@ -529,36 +530,30 @@ app.whenReady().then(() => {
     }
   };
 
-  const checkRemoteModpackAutoUpdate = async () => {
+  const applyPendingModpackUpdate = async () => {
     if (modpackAutoUpdateInProgress) return;
     const manifestUrl = config.updates?.modpackManifestUrl;
     if (!manifestUrl) return;
     const currentInstanceDir = settingsStore.get().instanceDir;
-    const pending = await hasPendingModpackUpdate(currentInstanceDir, manifestUrl);
-    if (!pending.needsUpdate) return;
+    const version = pendingModpackVersion || undefined;
 
     modpackAutoUpdateInProgress = true;
     const wasRunning = gameRunner.isRunning();
     try {
-      if (mainWindow && !mainWindow.isDestroyed() && wasRunning) {
-        if (mainWindow.isMinimized()) mainWindow.restore();
-        mainWindow.show();
-        mainWindow.focus();
-      }
       if (wasRunning) {
-        appendLauncherLog(dataDir, `modpack auto-update v${pending.version || '?'}: closing game to update and rejoin`);
+        appendLauncherLog(dataDir, `modpack update v${version || '?'}: closing game to update and rejoin`);
         sendUpdateStatus({
           phase: 'downloading',
-          version: pending.version,
+          version,
           percent: 5,
-          message: 'Atualização do servidor encontrada! Fechando jogo para atualizar e reconectar...',
+          message: 'Fechando jogo para atualizar mods...',
         });
         await stopGameAndWait(6000);
       } else {
-        appendLauncherLog(dataDir, `modpack auto-update v${pending.version || '?'}: syncing in background`);
+        appendLauncherLog(dataDir, `modpack update v${version || '?'}: syncing in background`);
         sendUpdateStatus({
           phase: 'downloading',
-          version: pending.version,
+          version,
           percent: 10,
           message: 'Atualizando mods em segundo plano...',
         });
@@ -566,11 +561,12 @@ app.whenReady().then(() => {
       await syncRemoteModpack(currentInstanceDir, manifestUrl, (msg, pct) => {
         sendUpdateStatus({
           phase: 'downloading',
-          version: pending.version,
+          version,
           percent: pct ?? 50,
           message: msg,
         });
       });
+      pendingModpackVersion = null;
       if (wasRunning && lastLaunchRequest) {
         sendUpdateStatus({
           phase: 'not-available',
@@ -590,6 +586,36 @@ app.whenReady().then(() => {
     }
   };
 
+  const checkRemoteModpackAutoUpdate = async () => {
+    if (modpackAutoUpdateInProgress) return;
+    const manifestUrl = config.updates?.modpackManifestUrl;
+    if (!manifestUrl) return;
+    const currentInstanceDir = settingsStore.get().instanceDir;
+    const pending = await hasPendingModpackUpdate(currentInstanceDir, manifestUrl);
+    if (!pending.needsUpdate) {
+      pendingModpackVersion = null;
+      return;
+    }
+
+    pendingModpackVersion = pending.version || 'nova';
+    if (gameRunner.isRunning()) {
+      // Do NOT force-close the game — show prompt modal instead
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        if (mainWindow.isMinimized()) mainWindow.restore();
+        mainWindow.show();
+        mainWindow.focus();
+      }
+      sendUpdateStatus({
+        phase: 'downloaded',
+        version: pending.version,
+        percent: 100,
+        message: 'Nova atualização disponível! A host será reiniciada em breve.',
+      });
+      return;
+    }
+    await applyPendingModpackUpdate();
+  };
+
   setTimeout(() => {
     void checkRemoteModpackAutoUpdate();
   }, 15_000);
@@ -607,8 +633,22 @@ app.whenReady().then(() => {
 
   ipcMain.handle('tenkaichi:getAppVersion', () => app.getVersion());
   ipcMain.handle('tenkaichi:checkForUpdates', () => checkForLauncherUpdates(true));
-  ipcMain.handle('tenkaichi:installUpdate', () => {
-    quitAndInstallUpdate();
+  ipcMain.handle('tenkaichi:installUpdate', async () => {
+    if (isLauncherUpdateDownloaded()) {
+      if (gameRunner.isRunning()) {
+        sendUpdateStatus({
+          phase: 'downloading',
+          percent: 100,
+          message: 'Fechando jogo para instalar atualização...',
+        });
+        await stopGameAndWait(6000);
+      }
+      quitAndInstallUpdate();
+      return;
+    }
+    if (pendingModpackVersion !== null) {
+      await applyPendingModpackUpdate();
+    }
   });
 
   ipcMain.handle('tenkaichi:openExternal', async (_e, url: string) => {
