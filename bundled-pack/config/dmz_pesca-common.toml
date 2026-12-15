@@ -1,0 +1,26 @@
+
+[Economia]
+	#Modo de economia usado para gastar dinheiro nas melhorias da vara ('ITEM' ou 'SCOREBOARD').
+	economyMode = "ITEM"
+	#ID do item usado como moeda caso o modo seja ITEM (ex: 'minecraft:emerald', 'bubusteinmoneymod:money_100', etc.).
+	currencyItem = "minecraft:emerald"
+	#Nome do objetivo de scoreboard usado caso o modo seja SCOREBOARD (ex: 'money', 'zeni').
+	scoreboardObjective = "money"
+	#Custo base para a primeira melhoria de atributo da vara de pesca.
+	#Range: 1 ~ 1000000
+	baseUpgradeCost = 10
+	#Multiplicador de custo a cada nível de melhoria da vara.
+	#Range: 1.0 ~ 10.0
+	costMultiplier = 1.5
+	#Nível máximo que os atributos da vara podem atingir.
+	#Range: 1 ~ 100
+	maxRodLevel = 10
+
+[Minigame_Kakarot]
+	#Tempo total em ticks (20 ticks = 1 segundo) para o jogador reagir no círculo de QTE.
+	#Range: 20 ~ 200
+	qteWindowTicks = 60
+	#Bônus base de sorte para captura de peixes raros.
+	#Range: 0.0 ~ 100.0
+	baseLuckBonus = 0.0
+

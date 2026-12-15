@@ -1,0 +1,64 @@
+appId: com.tenkaichi.launcher
+productName: Tenkaichi
+copyright: Copyright © 2026 Tenkaichi
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - config/**/*
+  - build/icon.png
+  - package.json
+extraResources:
+  - from: bundled-pack
+    to: bundled-pack
+extraMetadata:
+  main: dist-electron/electron/main.js
+asar: true
+compression: normal
+publish:
+  - provider: github
+    owner: alogerf
+    repo: tenkaichi-launcher
+    releaseType: release
+deb:
+  compression: gz
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+    - target: tar.gz
+      arch:
+        - x64
+    - target: dir
+      arch:
+        - x64
+  category: Game
+  maintainer: Tenkaichi <suporte@tenkaichidmz.com.br>
+  icon: build/icon.png
+  executableName: tenkaichi-launcher
+  synopsis: Tenkaichi Minecraft Launcher
+  description: Launcher oficial Tenkaichi para Linux e Windows com suporte a contas Original e Pirata e auto-login integrado.
+win:
+  signAndEditExecutable: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: zip
+      arch:
+        - x64
+  icon: build/icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Tenkaichi Launcher
+portable:
+  artifactName: Tenkaichi-Portable-${version}-win-x64.exe

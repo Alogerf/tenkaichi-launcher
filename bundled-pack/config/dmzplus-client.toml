@@ -1,0 +1,46 @@
+#Aura
+[aura]
+	flightAura = true
+	hideFlightLightning = true
+	auraSpeeds = ["dmzplus_surge=0.25", "god=0.25"]
+	hideAuraSparks = []
+
+#Space
+[space]
+
+	[space.hud]
+		enabled = false
+		corner = "BOTTOM_RIGHT"
+
+	[space.hyperdrive]
+		enabled = true
+		strength = 0.6
+		fullEffectSpeed = 200.0
+		curve = 3.0
+		streaks = 120
+		skyFade = 0.0
+		markerGlow = 0.25
+
+	[space.sky]
+		#Draw the painted Milky Way behind the stars in space dimensions.
+		paintedSky = true
+		paintedSkyBrightness = 1.0
+		starDensity = 1.0
+		starGlare = 0.0
+		sunOpacity = 1.0
+		starInteriorBoundaryColour = 14237701
+		starInteriorCoreColour = 16773823
+		starInteriorViewDistance = 256.0
+		coronaIntensity = 1.0
+		#True spherical 3D planet bodies:
+		bodyShape = "SPHERE"
+		bodySpin = 1.0
+
+	[space.captureBubble]
+		enabled = false
+		density = 0.0
+		particle = "GREEN"
+		approachRange = 0
+
+	[space.transition]
+		seamless = false

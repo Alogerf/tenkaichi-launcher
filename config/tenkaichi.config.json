@@ -1,0 +1,29 @@
+{
+  "appName": "Tenkaichi",
+  "subtitle": "O futuro dos guerreiros.",
+  "minecraftVersion": "1.20.1",
+  "forgeVersion": "47.4.10",
+  "lwjglVersion": "3.3.1",
+  "server": {
+    "name": "Tenkaichi DMZ",
+    "host": "sd-br9.blazebr.com",
+    "port": 25693,
+    "maxPlayers": 1000
+  },
+  "msaClientId": "e7466207-be8c-4bee-b197-f640a5b91858",
+  "authApiUrl": "https://tenkaichi-auth-api.tenkaichi-zero-site.workers.dev",
+  "updates": {
+    "githubOwner": "alogerf",
+    "githubRepo": "tenkaichi-launcher",
+    "modpackManifestUrl": "https://github.com/alogerf/tenkaichi-launcher/releases/latest/download/modpack-manifest.json"
+  },
+  "bridgeSecret": "tenkaichi-launcher-bridge-2026-v1",
+  "links": {
+    "store": "https://tenkaichi-zero.tenkaichi-zero-site.workers.dev/",
+    "portalUrl": "https://tenkaichi-zero.tenkaichi-zero-site.workers.dev/",
+    "checkoutApiUrl": "",
+    "discord": "https://discord.gg/HMCtUBus5q",
+    "wiki": "https://wiki.tenkaichidmz.com.br",
+    "support": "https://discord.gg/HMCtUBus5q"
+  }
+}

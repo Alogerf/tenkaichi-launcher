@@ -1,0 +1,469 @@
+#Master toggle for the whole space module: layer transitions, survival hazards,
+#system placement, planet destruction, the space sky and the pod's buttons.
+#It cannot unregister the dimensions themselves, only stop this module acting on them.
+enabled = true
+
+[ascension]
+	#Master toggle for layer transitions only: flying up out of a world and back down.
+	enabled = true
+	#Flying at or above this Y moves you UP a layer.
+	#Must stay above arrivalY.
+	#Range: 0 ~ 30000000
+	ascendY = 1000
+	#How far up the climb a planet's sky starts turning into space, as a fraction of
+	#that planet's own exit altitude. 0 blends the whole way from bedrock.
+	#Range: 0.0 ~ 1.0
+	blendStartFraction = 0.45
+	#How far into that blend the planet beneath you starts appearing.
+	#This, not ascendY, is what controls how long you can see the planet on the way down.
+	#Range: 0.0 ~ 0.99
+	groundFadeStart = 0.1
+	#Flying at or below this Y moves you DOWN a layer.
+	#Deep space has no vertical exit: you leave it by flying to a planet.
+	#Range: -30000000 ~ 30000000
+	descendY = 0
+	#Y at which you materialise after a transition.
+	#Must satisfy descendY < arrivalY < ascendY. Breaking it DISABLES layer
+	#transitions and logs an error, rather than looping you between them.
+	#Range: -30000000 ~ 30000000
+	arrivalY = 800
+	#Y at which you materialise in deep space, which has a wrap band instead of thresholds.
+	#Must sit between wrapBottomY and wrapTopY.
+	#Range: -30000000 ~ 30000000
+	deepSpaceArrivalY = 384
+	#How far an orbit extends from origin on X and Z. Leaving the box puts you in deep space.
+	#Range: 16 ~ 30000000
+	orbitBoundaryXZ = 1200
+	#Arrival in an orbit is clamped this far inside the boundary, so you cannot
+	#materialise outside it and be ejected at once.
+	#Must be above 0 and below orbitBoundaryXZ. Breaking it disables layer
+	#transitions entirely, with only a line in the log to say so.
+	#Range: 1 ~ 30000000
+	orbitArrivalMargin = 100
+	#How far outside a bounded planet's terrain box you must go before you are lifted off it.
+	#Applies to all six faces. Must exceed how far terrain noise moves the edge, or you can
+	#be lifted while standing on solid ground.
+	#Range: 1 ~ 30000000
+	surfaceEscapeMargin = 256
+	#In deep space, flying this close to a planet captures you into it.
+	#Does NOT scale with geography.distanceScale. Too small and a fast pod flies straight
+	#through between samples; too large and two planets overlap. Lower it if you lower the scale.
+	#Range: 8 ~ 30000000
+	orbitCaptureRadius = 300
+	#How far beyond orbitCaptureRadius you arrive when leaving a planet, so turning
+	#around does not immediately recapture you.
+	#Range: 0 ~ 30000000
+	deepSpaceExitMargin = 64
+	#Loop deep space vertically: fly past the top and you come out at the bottom.
+	wrapEnabled = true
+	#Flying at or above this Y in deep space puts you at wrapBottomY.
+	#Does not have to fit inside the dimension's build height, and costs no chunk memory.
+	#Range: -30000000 ~ 30000000
+	wrapTopY = 1968
+	#Flying below this Y in deep space puts you at wrapTopY.
+	#Must satisfy wrapBottomY < deepSpaceArrivalY < wrapTopY.
+	#Do not drop this far below -64: vanilla deletes any entity below the dimension floor
+	#minus 64, which silently destroys every ki attack fired down there.
+	#Range: -30000000 ~ 30000000
+	wrapBottomY = -32
+	#Dimension ids where transitions never fire, even if registered as planets.
+	#Dimensions that are not registered planets are already ignored.
+	dimensionBlacklist = []
+	#The dimension that leaving a planet leads to.
+	deepSpaceDimension = "dmzplus:universe_7_deep_space"
+
+[windup]
+	#Speed windup in deep space: hold forward and your ceiling climbs to a maximum,
+	#resetting when you stop thrusting or take damage. Deep space only.
+	enabled = true
+
+	[windup.flight]
+		#Blocks/second at full windup at sprint, for a player at max fly level.
+		#Normal flight settles at this divided by DragonMineZ's 1.75x sprint ratio.
+		#Lower fly levels get a proportional share, and the windup only ever adds.
+		#Range: 0.0 ~ 200.0
+		maxSpeed = 350.0
+		#Seconds of sustained forward flight to reach the maximum. 0 is instant.
+		#Range: 0 ~ 3600
+		secondsToMax = 2
+
+	[windup.pod]
+		#Blocks/second with no windup. DragonMineZ's own pod speed is 21.6.
+		#Range: 0.0 ~ 10000.0
+		baseSpeed = 150.0
+		#Blocks/second at full windup. Flat: unlike flight it does not scale with fly level,
+		#because top speed is a property of the pod rather than the pilot.
+		#Range: 0.0 ~ 10000.0
+		maxSpeed = 800.0
+		#Seconds of sustained forward thrust to reach the maximum. 0 is instant.
+		#Range: 0 ~ 3600
+		secondsToMax = 2
+
+[superDragonBalls]
+	#Battle Power needed to move a Super Dragon Ball at all. Below this a grab is refused.
+	#Range: 0.0 ~ 1.7976931348623157E308
+	minBattlePower = 1000000.0
+	#The Battle Power at which a tower moves a ball at referenceSpeed.
+	#Speed scales with the square root of the ratio, so far more power hauls only a little faster.
+	#Range: 1.0 ~ 1.7976931348623157E308
+	referenceBattlePower = 1.0E7
+	#Blocks per tick a tower at referenceBattlePower drags a ball. 20 ticks per second.
+	#Range: 0.01 ~ 100.0
+	referenceSpeed = 2.5
+	#How close you must be to take hold of a ball, in blocks.
+	#Generous, because a Super Dragon Ball is planet sized and has nothing solid to touch.
+	#Range: 1 ~ 100000
+	grabRange = 2000
+	#How big a target a Super Dragon Ball is to point at, in blocks before
+	#distanceScale. Bigger is more forgiving, and does not change how one looks.
+	#Range: 1 ~ 100000
+	aimRadius = 100
+	#How close a towed ball may come to a planet's centre. A step that would break this
+	#is not taken, so a ball stalls against a planet rather than passing through.
+	#Stars are deliberately not checked.
+	#Range: 0 ~ 100000
+	planetClearance = 3000
+	#How far a Super Dragon Ball can be seen, before distanceScale is applied.
+	#Also sets how quickly it shrinks with distance.
+	#Range: 300 ~ 1000000
+	visibleRange = 625
+	#How close all seven must be for a summon, measured between the furthest pair.
+	#Should track how big the balls look: if you change their rendered scale, change this too.
+	#Range: 1 ~ 1000000
+	gatherRadius = 1200
+	#The pool the summoning phrase is drawn from, one sentence each.
+	#You speak it back with every word's letters reversed, word order unchanged.
+	#A new phrase is drawn on every summon. Avoid palindromes.
+	phrases = ["the seven stars answer the call", "rise and grant what is asked", "the dragon of the gods awakens", "speak now and be heard beyond the stars", "let the wish be spoken"]
+
+[zuno]
+	#The dimension King Zuno lives in.
+	dimension = "dragonminez:otherworld"
+	#Where he sits, in that dimension.
+	#Range: -30000000 ~ 30000000
+	x = -5
+	#Range: -64 ~ 319
+	y = 41
+	#Range: -30000000 ~ 30000000
+	z = 53
+	#Let a player memorise King Zuno's ki signature by right-clicking him while they know
+	#Instant Transmission, adding him to their menu as a master.
+	#DragonMineZ's own skill-level gates still apply on top.
+	allowKiSignature = true
+	#Place him automatically the first time a world loads.
+	#Off, position him by hand with /summon instead.
+	autoPlace = true
+
+[autopilot]
+	#Blocks/second the pod crosses deep space at under auto-pilot. Constant, no windup ramp.
+	#Set at the piloted ceiling on purpose, so hand-flying stays worth doing.
+	#spacepod.travelMode is the on/off switch for auto-pilot, not this.
+	#Range: 0.0 ~ 200.0
+	cruiseSpeed = 350.0
+
+[descent]
+	#The pod's descend button: a sustained drop to a hover above the planet.
+	enabled = true
+	#Blocks/second while still high up, before braking begins.
+	#Range: 0.0 ~ 10000.0
+	descentSpeed = 40.0
+	#Blocks above the hover point over which the descent slows to a stop.
+	#Speed reaches zero before the ground, so fall damage is impossible by construction.
+	#Range: 0.0 ~ 1000.0
+	brakeDistance = 60.0
+	#Blocks above the terrain where the descent stops and hands control back.
+	#Range: 0.0 ~ 256.0
+	hoverHeight = 4.0
+
+[destruction]
+	#Whether a planet marked destructible in its datapack entry can be destroyed by ki fire.
+	#Destroyed means disabled, never deleted. Turning this off does not undo a destruction:
+	#use /dmzplus space restore for that.
+	enabled = true
+	#Damage a planet absorbs before it dies. Banked progress does not decay.
+	#A FALLBACK. Earth, Namek and Vegeta declare their own health and ignore this.
+	#Every other destructible body declares none and does follow it.
+	#Range: 1.0 ~ 1.0E12
+	planetHealth = 100000.0
+	#A hit weaker than this banks nothing at all. Power comes from the attack's multipliers,
+	#its charge time and the player's ki power stat.
+	#This is the anti-spam floor rather than a balance knob.
+	#Range: 0.0 ~ 1.0E12
+	minBlastPower = 500.0
+	#How far down you must be aiming for a shot to count, in degrees below the
+	#horizon. 90 is straight down, 0 is the horizon.
+	#CURRENTLY HAS NO EFFECT. It gated shots when a planet was always the world
+	#beneath you; now that planets are solid bodies you can be beside or above,
+	#the aim test is a ray against the body and this value is not consulted.
+	#Range: 0.0 ~ 90.0
+	minAimPitch = 40.0
+	#How far a ki attack fired in deep space reaches a planet, in blocks from the shooter.
+	#Without a bound the shot is an infinite ray and a planet could be killed from anywhere.
+	#Range: 16.0 ~ 1000000.0
+	blastRange = 2000.0
+	#Seconds between the killing blow and the planet dying. Everyone on the surface is
+	#warned and anyone still there at the end dies.
+	#Must exceed a realistic climb out, or the warning is a death sentence.
+	#Range: 1 ~ 3600
+	evacuationSeconds = 60
+	#How far beyond a planet's own reach someone still gets the countdown rather than
+	#only being told a ki signature vanished. Measured from the planet's widest point,
+	#so one number means the same for a large body and a small one.
+	#Range: 0 ~ 1000000
+	doomWarningRadius = 512
+	#Ki attack types that can damage a planet. Empty means any type.
+	#This is what stops ordinary combat chipping a world away.
+	#Names are DragonMineZ KiAttackData.KiType values, case-insensitive. A name that
+	#matches nothing is not reported: it simply never qualifies.
+	qualifyingKiTypes = []
+	#Whether a destroyed planet leaves real block debris in deep space.
+	#Off means a destroyed planet leaves nothing behind at all.
+	wreckEnabled = true
+	#How far the debris of a destroyed planet scatters from its centre, in blocks.
+	#Range: 16 ~ 2048
+	wreckFieldRadius = 96
+	#How many separate lumps of rubble a destroyed planet breaks into.
+	#Range: 1 ~ 512
+	wreckFragmentCount = 24
+	#Smallest debris lump, as a radius in blocks.
+	#Range: 1 ~ 256
+	wreckFragmentSizeMin = 6
+	#Largest debris lump, as a radius in blocks. A value below the minimum is
+	#raised to it.
+	#Range: 1 ~ 256
+	wreckFragmentSizeMax = 18
+	#Gravity inside a debris field, where 1.0 is Earth-normal. Deep space itself
+	#stays weightless, so this is what gives the rubble a top you can stand on.
+	#Range: 0.0 ~ 2.0
+	wreckGravity = 0.6
+	#How many chunk columns of debris are written per server tick.
+	#Lower it if a planet dying causes a lag spike.
+	#Range: 1 ~ 256
+	wreckWriteBudget = 8
+	#Which dragons offer the restore wish once a planet is destroyed, by DragonMineZ dragon id.
+	#A destroyed planet's own dragon would be unreachable, so listing a second one is the
+	#insurance against that.
+	restoreWishDragons = ["shenron"]
+	#Percent of a planet's full health it recovers each second, healing banked damage.
+	#Only intact planets heal, and this sets a floor on how hard you must hit to progress.
+	#A FALLBACK. A planet declaring its own regen_percent_per_second ignores this, so 0
+	#here does NOT stop Earth, Namek or Vegeta healing. Every other destructible
+	#body declares none and does follow it.
+	#Range: 0.0 ~ 100.0
+	regenPercentPerSecond = 1.0
+	#How many equal-width frames the destruction animation strip is divided into.
+	#Must match the shipped strip, which has 24. A world made before 1.1.6 keeps the 8 it
+	#was written with and needs setting by hand.
+	#Range: 1 ~ 256
+	animationFrames = 24
+	#Master switch for the death sequence: camera shake, impact frame, flash and explosion.
+	#Purely cosmetic and client side.
+	impactSequenceEnabled = true
+	#How many seconds before a planet dies the camera starts shaking. 0 disables shaking.
+	#Range: 0 ~ 600
+	shakeSeconds = 12
+	#Multiplier on camera shake, applied on top of Minecraft's own Damage Tilt slider.
+	#0 disables shaking without disabling the rest of the sequence.
+	#Range: 0.0 ~ 3.0
+	shakeIntensity = 1.0
+	#Multiplier on the detonation flash, applied on top of Minecraft's Distortion Effects
+	#slider. 0 removes the flash and leaves the rest of the sequence.
+	#Range: 0.0 ~ 1.0
+	flashIntensity = 1.0
+
+[gravity]
+	#Physics gravity in space. This is fall acceleration, and has nothing to do with
+	#DragonMineZ's gravity training.
+	enabled = true
+	#Gravity multiplier in deep space. 0 is weightless; air drag still slows you to a halt.
+	#Range: 0.0 ~ 2.0
+	deepSpace = 0.0
+	#Gravity multiplier in orbit. 0.5 is distinctly lighter than a planet without floating.
+	#Range: 0.0 ~ 2.0
+	orbit = 0.5
+	#Give each planet the gravity its datapack entry declares, in m/s2 with Earth at 9.807.
+	#Off, every surface is Earth-normal.
+	planetGravity = true
+	#Hard ceiling on a planet's gravity multiplier, whatever it declares.
+	#Bounds the DragonMineZ training multiplier only, never physical gravity, so a heavy
+	#planet can never stop you jumping.
+	#Range: 0.0 ~ 1000.0
+	maxPlanetGravityFactor = 20.0
+	#Rotate gravity to whichever face of a bounded planet you are on, so you can walk over
+	#the edge and keep going down the side.
+	#Requires the Gravity Control mod; without it this does nothing.
+	faceGravity = false
+	#Blocks a new face must beat the current one by before gravity rotates.
+	#Without a margin gravity flips every tick on an edge and looks broken.
+	#Range: 1 ~ 1024
+	faceGravityHysteresis = 8
+	#How near a face an airborne entity must be for its gravity direction to be recomputed.
+	#Anyone standing on terrain is handled regardless, so too low costs orientation in the
+	#air rather than on foot.
+	#Range: 1 ~ 4096
+	faceGravityBand = 192
+
+[launch]
+	#The pod's launch button: a sustained climb to the next layer up.
+	#The climb ends on arrival, on damage, or on leaving the pod.
+	enabled = true
+	#Blocks/second of upward motion while a launch is running.
+	#Range: 0.0 ~ 10000.0
+	climbSpeed = 40.0
+
+[pod]
+	#Allow placing a space pod with nothing underneath it. Refused, without consuming the
+	#item, if the pod would not fit. Not gated on the module master.
+	allowAirPlacement = true
+	#An unridden pod holds position instead of drifting downward.
+	#Off restores DragonMineZ's slow sink exactly. Not gated on the module master.
+	unriddenPodsHover = true
+
+[survival]
+	#Master toggle for the vacuum, cold and heat hazards.
+	enabled = true
+	#Damage per second once your breath runs out.
+	#Range: 0.0 ~ 1000.0
+	vacuumDamage = 0.0
+	#Damage per second while below your race's cold floor.
+	#Range: 0.0 ~ 1000.0
+	coldDamage = 0.0
+	#How long each race can go without air, as "race=seconds".
+	#-1 breathes vacuum indefinitely, 0 suffocates at once. An unlisted race is treated as human.
+	raceVacuumSeconds = ["majin=-1", "bioandroid=-1", "frostdemon=-1", "saiyan=180", "namekian=150", "human=120"]
+	#The coldest temperature each race endures, as "race=celsius".
+	#This table is what decides who may go where. An unlisted race is treated as human.
+	raceColdFloor = ["majin=-9999", "bioandroid=-9999", "frostdemon=-9999", "saiyan=-9999", "namekian=-9999", "human=-9999"]
+	#Make deep-space temperature depend on distance from the nearest star instead of a
+	#flat per-dimension constant.
+	positionalTemperature = true
+	#Damage per second while above your race's heat ceiling.
+	#Range: 0.0 ~ 1000.0
+	heatDamage = 0.0
+	#The hottest temperature each race endures, as "race=celsius".
+	#Every value sits well below a star's core, so no race may fly into a sun.
+	raceHeatCeiling = ["majin=999999", "bioandroid=999999", "frostdemon=999999", "saiyan=999999", "namekian=999999", "human=999999"]
+	#Cancel vanilla's fell-out-of-world damage in space, and on a bounded planet where the
+	#underside is a face you are meant to leave through.
+	#An ordinary planet is unaffected.
+	suppressVoidDamage = true
+	#Degrees C of cold protection riding a space pod grants.
+	#Subtracted from your race's cold floor, so the pod shifts the race table rather than
+	#switching cold off.
+	#Range: 0 ~ 10000
+	podColdProtection = 200
+	#Degrees C of heat protection riding a space pod grants.
+	#Added to your race's heat ceiling. No value short of 3800 lets any race enter a star.
+	#Range: 0 ~ 10000
+	podHeatProtection = 150
+	#Extra seconds of air each worn space suit piece grants, added to your race's own
+	#allowance. No combination lets a race breathe vacuum indefinitely.
+	#Range: 0 ~ 3600
+	suitBreathSecondsPerPiece = 120
+	#Degrees C of cold protection each worn space suit piece grants, stacking with a pod's.
+	#Tuned so only a full set clears regular deep space, which is what makes the fourth
+	#piece worth crafting.
+	#Range: 0 ~ 10000
+	suitColdProtectionPerPiece = 45
+	#Show cold and heat damage as vanilla's frost overlay and burning effect.
+	#Purely cosmetic: damage and death messages are unchanged.
+	hazardVisuals = false
+	#Keep the frost overlay at full strength instead of letting it pulse between checks.
+	#No effect unless hazardVisuals is on.
+	frostOverlaySteady = false
+	#Show the breath clock on vanilla's air bubble bar while in vacuum.
+	#Purely cosmetic. The bar hides itself whenever you have a full breath.
+	breathBar = true
+
+[lifeSupport]
+	#Whether the Oxygen Supply Unit and Thermal Regulator work at all.
+	#Off, both stay placeable but never register a room.
+	enabled = true
+	#How much energy a life support block buffers internally.
+	#Capped at 32767: a container screen syncs this as a short, so a larger capacity shows
+	#a wrapping, negative-looking bar on the client with nothing in the log.
+	#Range: 1 ~ 32767
+	energyCapacity = 20000
+	#Maximum energy accepted per tick from a cable or adjacent generator.
+	#Range: 1 ~ 32767
+	energyTransferRate = 256
+	#Energy a running Oxygen Supply Unit spends per second.
+	#Flat, because a sealed room needs the same air wherever it is.
+	#Range: 0.0 ~ 10000.0
+	airEnergyPerSecond = 2.0
+	#Largest sealed room, in blocks, on every axis. Also bounds the search for one,
+	#so raising it makes rejecting an unsealed room more expensive, cubically.
+	#There is deliberately no minimum.
+	#Range: 1 ~ 64
+	maxRoomSize = 25
+	#How often a running block re-checks that its room is still sealed, in ticks.
+	#Also the grace period after a wall is breached. Must be at least 1.
+	#Range: 1 ~ 1200
+	roomRecomputeTicks = 100
+	#Energy a Thermal Regulator spends per second, per degree C of difference between its
+	#target and the temperature outside the room.
+	#Because the cost follows the gap, a deep-space base costs about twice an orbital one.
+	#Range: 0.0 ~ 10000.0
+	thermalEnergyPerDegreePerSecond = 0.03
+	#Coldest temperature a Thermal Regulator can be dialled to, in C.
+	#Range: -1000 ~ 1000
+	minTargetTemperature = -273
+	#Hottest temperature a Thermal Regulator can be dialled to, in C.
+	#A room can be dialled somewhere lethal: the race table still applies inside it.
+	#Range: -1000 ~ 1000
+	maxTargetTemperature = 100
+
+[geography]
+	#Whether planets generate as finite block-boxes with void on every side, or as ordinary
+	#infinite worlds.
+	#Affects only chunks generated after the change, so flipping it on an explored world
+	#leaves a visible seam. Set it before anyone visits a planet.
+	boundedPlanets = true
+	#RANDOM scatters solar systems per world seed, honouring any system flagged pinned.
+	#FIXED puts every system at its declared centre. Placement is derived from the seed
+	#and never saved, so the same seed always rebuilds the same map.
+	#Allowed Values: RANDOM, FIXED
+	placement = "FIXED"
+	#How spread out the map is: a uniform multiply of every server-side distance, so the
+	#map zooms rather than deforming. Temperatures are not scaled.
+	#Four keys do NOT follow it and must be retuned by hand alongside it:
+	#orbitCaptureRadius, deepSpaceExitMargin, geography.frontierDistance, and a planet's
+	#authored visible range. minSystemGap and scatterRadius are measured before scaling.
+	#Range: 0.01 ~ 100.0
+	distanceScale = 1.0
+	#Multiplies every planet's vertical offset, so the map's vertical spread can be retuned
+	#without re-authoring the datapack files.
+	#Separate from distanceScale on purpose: Y is capped by the deep-space wrap band while
+	#X and Z are unbounded, so the two axes cannot share a multiplier.
+	#Range: 0.0 ~ 100.0
+	verticalScale = 1.0
+	#RANDOM only: blocks from origin within which systems are placed, measured before
+	#distanceScale is applied. The two multiply.
+	#Range: 1000 ~ 30000000
+	scatterRadius = 6000
+	#RANDOM only: minimum clear space between two systems' edges, measured before
+	#distanceScale is applied.
+	#Move this with scatterRadius, never alone: shrinking one while leaving the other large
+	#flings systems outward in a widening chain instead of compacting the map.
+	#Range: 0 ~ 30000000
+	minSystemGap = 400
+	#Temperature in C beyond every system's radius, out in true interstellar space.
+	#Range: -1000 ~ 1000
+	voidTemperature = -270
+	#Enables /dmzspace locate, the stand-in for a real star map.
+	locateCommand = true
+	#Chance a newly generated asteroid carries any gete ore at all.
+	#Applies to chunks generated after the change.
+	#Range: 0.0 ~ 1.0
+	geteAsteroidChance = 0.05
+	#Blocks from origin at which the frontier asteroid bodies reach their full share.
+	#They cannot appear at all inside half this distance.
+	#Absolute, and does NOT follow distanceScale: lower the scale without lowering this
+	#and obsidian and amethyst become unobtainable, with nothing reporting it.
+	#Range: 1000 ~ 30000000
+	frontierDistance = 48000
+	#How often each asteroid body generates, as "body=near,far": its share at the origin
+	#and its share at frontierDistance. Shares are relative, so only the ratios matter.
+	#Applies to chunks generated after the change.
+	asteroidBodyWeights = ["stone=40,22", "deepslate=20,15", "basalt=14,10", "ice=14,12", "metal=6,8", "obsidian=0,18", "amethyst=0,9"]
+

@@ -1,0 +1,206 @@
+{
+    "id": "pq_classica_08_uranai",
+    "number": 8,
+    "title": "O Palácio da Vovó Uranai",
+    "ui_bg_type": "nebula_purple",
+    "description": "Desvende o labirinto do palácio! Responda às perguntas de Shenlong, derrote o vampiro Fangs e Devilman para lutar contra o Vovô Gohan corrompido!",
+    "stars_difficulty": 4,
+    "difficulty_label": "DIFÍCIL",
+    "time_limit_seconds": 900,
+    "unlock_requirement": "",
+    "rewards": [
+        "4.000.000 DMZ Points (Rank Z)",
+        "3.200.000 DMZ Points (Rank S)",
+        "2.400.000 DMZ Points (Rank A)",
+        "1.600.000 DMZ Points (Rank B)",
+        "800.000 DMZ Points (Rank C)",
+        "Senzu Bean (Rank Z)"
+    ],
+    "win_conditions": [
+        "Completar o Shenlong Quiz",
+        "Derrotar o Vampiro Fangs",
+        "Derrotar o Devilman",
+        "Derrotar o Vovô Gohan Corrompido"
+    ],
+    "lose_conditions": [
+        "Tempo esgotado",
+        "Sua party inteira ser derrotada"
+    ],
+    "initial_stage": "hub_stage",
+    "stages": {
+        "hub_stage": {
+            "name": "Entrada do Palácio da Vovó Uranai",
+            "type": "WAVE",
+            "arena_id": "arenatorneio",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "waves": [],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "quiz_stage",
+                    "coords": [
+                        15,
+                        1,
+                        0
+                    ]
+                },
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "fangs_stage",
+                    "coords": [
+                        -15,
+                        1,
+                        0
+                    ]
+                },
+                {
+                    "type": "BOSS_FINAL",
+                    "target_stage": "devilman_stage",
+                    "coords": [
+                        0,
+                        1,
+                        15
+                    ]
+                }
+            ]
+        },
+        "quiz_stage": {
+            "name": "Provador Celestial: Shenlong Quiz",
+            "type": "SHENLONG_QUIZ",
+            "arena_id": "arenatorneio",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "hub_stage",
+                    "coords": [
+                        0,
+                        1,
+                        -15
+                    ]
+                }
+            ]
+        },
+        "fangs_stage": {
+            "name": "Cripta Sombria: Drácula Fangs",
+            "type": "WAVE",
+            "arena_id": "desert",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "waves": [
+                {
+                    "enemies": [
+                        {
+                            "id": "tenkaichigeral:saga_vampire_fangs",
+                            "quantidade": 1,
+                            "override_health": 150355.5,
+                            "override_damage": 3594.7,
+                            "override_ki_damage": 5962.8
+                        }
+                    ]
+                }
+            ],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "hub_stage",
+                    "coords": [
+                        0,
+                        1,
+                        -15
+                    ]
+                }
+            ]
+        },
+        "devilman_stage": {
+            "name": "Arena do Submundo: Devilman",
+            "type": "WAVE",
+            "arena_id": "arenatorneio",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "waves": [
+                {
+                    "enemies": [
+                        {
+                            "id": "tenkaichigeral:saga_devilman",
+                            "quantidade": 1,
+                            "override_health": 165103.0,
+                            "override_damage": 4026.3,
+                            "override_ki_damage": 6679.6
+                        }
+                    ]
+                }
+            ],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "boss_stage",
+                    "coords": [
+                        0,
+                        1,
+                        15
+                    ]
+                }
+            ]
+        },
+        "boss_stage": {
+            "name": "O Bosque do Adeus: Vovô Gohan",
+            "type": "BOSS",
+            "arena_id": "plains",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "is_final": true,
+            "boss": {
+                "id": "tenkaichigeral:saga_grandpa_gohan_corrupted",
+                "override_health": 374972.3,
+                "override_damage": 8702.1,
+                "override_ki_damage": 14289.3
+            }
+        }
+    },
+    "rewards_by_rank": {
+        "C": {
+            "commands": [
+                "dmzpoints add 800000 %player%"
+            ]
+        },
+        "B": {
+            "commands": [
+                "dmzpoints add 1600000 %player%"
+            ]
+        },
+        "A": {
+            "commands": [
+                "dmzpoints add 2400000 %player%"
+            ]
+        },
+        "S": {
+            "commands": [
+                "dmzpoints add 3200000 %player%"
+            ]
+        },
+        "Z": {
+            "commands": [
+                "dmzpoints add 4000000 %player%",
+                "give %player% dragonminez:senzu_bean 5"
+            ]
+        }
+    }
+}

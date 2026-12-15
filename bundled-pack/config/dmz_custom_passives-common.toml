@@ -1,0 +1,14 @@
+
+[geral]
+	#A cada quantos ticks os triggers INTERVAL sao reavaliados. 20 ticks = 1 segundo.
+	#Range: 1 ~ 1200
+	intervalo_tick = 20
+
+[atribuicoes_padrao]
+	#Lista de atribuicoes padrao no formato "raca:passivaId".
+	#Exemplo: "saiyan:battle_fury" da a passiva 'battle_fury' (do arquivo
+	#data/dmz_custom_passives/passives/battle_fury.json) pra raca Saiyan.
+	#Isso e so a BASE. Use o comando /dmzpassive add|remove pra ajustar em runtime
+	#sem precisar reiniciar o servidor nem editar este arquivo.
+	atribuicoes = ["saiyan:battle_fury", "namekian:swift_recovery", "human:tenacious_will", "majin:vampiric_strike", "frieza_race:iron_skin", "cereal_jin:spatial_triggers", "cereal_jin:spatial_triggers_crisis"]
+

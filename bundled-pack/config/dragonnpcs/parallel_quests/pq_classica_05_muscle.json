@@ -1,0 +1,136 @@
+{
+    "id": "pq_classica_05_muscle",
+    "number": 5,
+    "title": "O Frio da Muscle Tower",
+    "ui_bg_type": "space_silver",
+    "description": "Limpe a Muscle Tower e ajude a livrar o Androide 8 da corrupção!",
+    "stars_difficulty": 3,
+    "difficulty_label": "NORMAL",
+    "time_limit_seconds": 750,
+    "unlock_requirement": "",
+    "rewards": [
+        "800.000 DMZ Points (Rank Z)",
+        "640.000 DMZ Points (Rank S)",
+        "480.000 DMZ Points (Rank A)",
+        "320.000 DMZ Points (Rank B)",
+        "160.000 DMZ Points (Rank C)",
+        "Senzu Bean (Rank Z)"
+    ],
+    "win_conditions": [
+        "Limpar a Muscle Tower",
+        "Acender as Fogueiras na Nevasca",
+        "Derrotar o Androide 8 Corrompido"
+    ],
+    "lose_conditions": [
+        "Tempo esgotado",
+        "Sua party inteira ser derrotada"
+    ],
+    "initial_stage": "fase1_muscle",
+    "stages": {
+        "fase1_muscle": {
+            "name": "Base da Torre",
+            "type": "WAVE",
+            "arena_id": "redribbon",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "waves": [
+                {
+                    "enemies": [
+                        {
+                            "id": "dragonminez:red_ribbon_soldier",
+                            "quantidade": 4,
+                            "override_health": 880.0,
+                            "override_damage": 33.0
+                        },
+                        {
+                            "id": "dragonminez:robot1",
+                            "quantidade": 1,
+                            "override_health": 2200.0,
+                            "override_damage": 88.0
+                        }
+                    ]
+                }
+            ],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "fase2_blizzard",
+                    "coords": [
+                        0,
+                        1,
+                        15
+                    ]
+                }
+            ]
+        },
+        "fase2_blizzard": {
+            "name": "Subida Congelante: Nevasca",
+            "type": "SANDSTORM_PUZZLE",
+            "arena_id": "redribbon",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "boss_stage",
+                    "coords": [
+                        0,
+                        1,
+                        15
+                    ]
+                }
+            ]
+        },
+        "boss_stage": {
+            "name": "Sala de Controle da Torre: Androide 8",
+            "type": "BOSS",
+            "arena_id": "saladotempo",
+            "portal_spawn_coords": [
+                0,
+                2,
+                0
+            ],
+            "is_final": true,
+            "boss": {
+                "id": "tenkaichigeral:saga_android_8_corrupted",
+                "override_health": 136684.9,
+                "override_damage": 2598.8,
+                "override_ki_damage": 4266.7
+            }
+        }
+    },
+    "rewards_by_rank": {
+        "C": {
+            "commands": [
+                "dmzpoints add 160000 %player%"
+            ]
+        },
+        "B": {
+            "commands": [
+                "dmzpoints add 320000 %player%"
+            ]
+        },
+        "A": {
+            "commands": [
+                "dmzpoints add 480000 %player%"
+            ]
+        },
+        "S": {
+            "commands": [
+                "dmzpoints add 640000 %player%"
+            ]
+        },
+        "Z": {
+            "commands": [
+                "dmzpoints add 800000 %player%",
+                "give %player% dragonminez:senzu_bean 5"
+            ]
+        }
+    }
+}

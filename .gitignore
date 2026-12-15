@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-electron/
+dist-site/
+release/
+cloudflare-auth/
+bundled-pack/config/tenkaichi_auth/accounts.json
+.env
+.env.*
+*.key
+*.enc
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,97 @@
+{
+    "id": "pq_classica_07_taopai",
+    "number": 7,
+    "title": "A Ameaça de Tao Pai Pai",
+    "ui_bg_type": "flame_pink",
+    "description": "Sobreviva aos pilares lançados por Tao Pai Pai e derrote a sua forma corrompida em Kami Lookout!",
+    "stars_difficulty": 3,
+    "difficulty_label": "DIFÍCIL",
+    "time_limit_seconds": 600,
+    "unlock_requirement": "",
+    "rewards": [
+        "2.500.000 DMZ Points (Rank Z)",
+        "2.000.000 DMZ Points (Rank S)",
+        "1.500.000 DMZ Points (Rank A)",
+        "1.000.000 DMZ Points (Rank B)",
+        "500.000 DMZ Points (Rank C)",
+        "Senzu Bean (Rank Z)"
+    ],
+    "win_conditions": [
+        "Sobreviver à Chuva de Pilares",
+        "Derrotar Tao Pai Pai Corrompido"
+    ],
+    "lose_conditions": [
+        "Tempo esgotado",
+        "Sua party inteira ser derrotada"
+    ],
+    "initial_stage": "fase1_survival",
+    "stages": {
+        "fase1_survival": {
+            "name": "Desvio Sobrenatural: Pilares Voadores",
+            "type": "GRAVITY_SURVIVAL",
+            "arena_id": "plains",
+            "duration": 45,
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "boss_stage",
+                    "coords": [
+                        0,
+                        1,
+                        15
+                    ]
+                }
+            ]
+        },
+        "boss_stage": {
+            "name": "Plataforma Sagrada: Tao Pai Pai",
+            "type": "BOSS",
+            "arena_id": "kamilookout",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "is_final": true,
+            "boss": {
+                "id": "tenkaichigeral:saga_tao_pai_pai_corrupted",
+                "override_health": 215666.9,
+                "override_damage": 4448.1,
+                "override_ki_damage": 7302.5
+            }
+        }
+    },
+    "rewards_by_rank": {
+        "C": {
+            "commands": [
+                "dmzpoints add 500000 %player%"
+            ]
+        },
+        "B": {
+            "commands": [
+                "dmzpoints add 1000000 %player%"
+            ]
+        },
+        "A": {
+            "commands": [
+                "dmzpoints add 1500000 %player%"
+            ]
+        },
+        "S": {
+            "commands": [
+                "dmzpoints add 2000000 %player%"
+            ]
+        },
+        "Z": {
+            "commands": [
+                "dmzpoints add 2500000 %player%",
+                "give %player% dragonminez:senzu_bean 5"
+            ]
+        }
+    }
+}

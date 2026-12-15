@@ -1,0 +1,28 @@
+{
+  "sagas": [
+    {
+      "id": "saga_classica",
+      "title": "Saga Cl\u00e1ssica",
+      "description": "O in\u00edcio da lenda.",
+      "icon": "dragonminez:dball1_namek",
+      "state": "AVAILABLE",
+      "stars": 0
+    },
+    {
+      "id": "saga_z",
+      "title": "Saga Z",
+      "description": "Enfrenta os Saiyajins!",
+      "icon": "dragonminez:dball2_namek",
+      "state": "AVAILABLE",
+      "stars": 2
+    },
+    {
+      "id": "saga_gt",
+      "title": "Saga GT",
+      "description": "???",
+      "icon": "",
+      "state": "LOCKED",
+      "stars": 0
+    }
+  ]
+}

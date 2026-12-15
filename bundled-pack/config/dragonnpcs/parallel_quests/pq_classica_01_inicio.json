@@ -1,0 +1,158 @@
+{
+    "id": "pq_classica_01_inicio",
+    "number": 1,
+    "title": "O Início de Tudo",
+    "ui_bg_type": "aura_gold",
+    "description": "Goku e Yamcha atacam o jogador por engano após interferir na sua luta inicial. Cuidado com os sabertooth!",
+    "stars_difficulty": 1,
+    "difficulty_label": "FÁCIL",
+    "time_limit_seconds": 600,
+    "unlock_requirement": "",
+    "rewards": [
+        "50.000 DMZ Points (Rank Z)",
+        "40.000 DMZ Points (Rank S)",
+        "30.000 DMZ Points (Rank A)",
+        "20.000 DMZ Points (Rank B)",
+        "10.000 DMZ Points (Rank C)",
+        "Conjunto Roupa Goku Criança Inquebrável (Rank S)",
+        "Senzu Bean (Rank Z)"
+    ],
+    "win_conditions": [
+        "Derrotar o Yamcha Corrompido"
+    ],
+    "lose_conditions": [
+        "Tempo esgotado",
+        "Sua party inteira ser derrotada"
+    ],
+    "initial_stage": "fase1_plains",
+    "stages": {
+        "fase1_plains": {
+            "name": "Planície dos Dinossauros",
+            "type": "WAVE",
+            "arena_id": "plains",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "waves": [
+                {
+                    "enemies": [
+                        {
+                            "id": "dragonminez:sabertooth",
+                            "quantidade": 2,
+                            "override_health": 220.0,
+                            "override_damage": 16.5
+                        },
+                        {
+                            "id": "dragonminez:bandit",
+                            "quantidade": 2,
+                            "override_health": 165.0,
+                            "override_damage": 13.2
+                        }
+                    ]
+                }
+            ],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "fase2_deserto",
+                    "coords": [
+                        0,
+                        1,
+                        15
+                    ]
+                }
+            ]
+        },
+        "fase2_deserto": {
+            "name": "Deserto de Yamcha",
+            "type": "WAVE",
+            "arena_id": "desert",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "waves": [
+                {
+                    "enemies": [
+                        {
+                            "id": "tenkaichigeral:saga_kid_goku",
+                            "quantidade": 1,
+                            "override_health": 2295.4,
+                            "override_damage": 48.5,
+                            "override_ki_damage": 81.5
+                        },
+                        {
+                            "id": "tenkaichigeral:saga_yamcha",
+                            "quantidade": 1,
+                            "override_health": 3132.1,
+                            "override_damage": 63.4,
+                            "override_ki_damage": 104.5
+                        }
+                    ]
+                }
+            ],
+            "portals": [
+                {
+                    "type": "BOSS_FINAL",
+                    "target_stage": "boss_stage",
+                    "coords": [
+                        0,
+                        1,
+                        15
+                    ]
+                }
+            ]
+        },
+        "boss_stage": {
+            "name": "Duelo Final: Sombra do Deserto",
+            "type": "BOSS",
+            "arena_id": "desert",
+            "portal_spawn_coords": [
+                0,
+                2,
+                0
+            ],
+            "is_final": true,
+            "boss": {
+                "id": "tenkaichigeral:saga_yamcha_corrupted",
+                "override_health": 8185.1,
+                "override_damage": 141.6,
+                "override_ki_damage": 232.0
+            }
+        }
+    },
+    "rewards_by_rank": {
+        "C": {
+            "commands": [
+                "dmzpoints add 10000 %player%"
+            ]
+        },
+        "B": {
+            "commands": [
+                "dmzpoints add 20000 %player%"
+            ]
+        },
+        "A": {
+            "commands": [
+                "dmzpoints add 30000 %player%"
+            ]
+        },
+        "S": {
+            "commands": [
+                "dmzpoints add 40000 %player%",
+                "give %player% dragonminez:goku_kid_armor_chestplate{Unbreakable:1b} 1",
+                "give %player% dragonminez:goku_kid_armor_leggings{Unbreakable:1b} 1",
+                "give %player% dragonminez:goku_kid_armor_boots{Unbreakable:1b} 1"
+            ]
+        },
+        "Z": {
+            "commands": [
+                "dmzpoints add 50000 %player%",
+                "give %player% dragonminez:senzu_bean 5"
+            ]
+        }
+    }
+}

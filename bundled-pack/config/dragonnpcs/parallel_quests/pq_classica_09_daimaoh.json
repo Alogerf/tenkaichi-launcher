@@ -1,0 +1,143 @@
+{
+    "id": "pq_classica_09_daimaoh",
+    "number": 9,
+    "title": "O Renascimento das Raízes do Mal",
+    "ui_bg_type": "aura_green",
+    "description": "O Rei Piccolo renasceu e infectou a floresta com raízes malignas! Destrua-as e derrote Piccolo Daimaoh corrompido!",
+    "stars_difficulty": 4,
+    "difficulty_label": "DIFÍCIL",
+    "time_limit_seconds": 800,
+    "unlock_requirement": "",
+    "rewards": [
+        "6.000.000 DMZ Points (Rank Z)",
+        "4.800.000 DMZ Points (Rank S)",
+        "3.600.000 DMZ Points (Rank A)",
+        "2.400.000 DMZ Points (Rank B)",
+        "1.200.000 DMZ Points (Rank C)",
+        "Conjunto Piccolo Inquebrável (Rank S)",
+        "Senzu Bean (Rank Z)"
+    ],
+    "win_conditions": [
+        "Derrotar Cymbal e Tambourine",
+        "Destruir as Raízes Malignas",
+        "Derrotar Piccolo Daimaoh Corrompido"
+    ],
+    "lose_conditions": [
+        "Tempo esgotado",
+        "Sua party inteira ser derrotada"
+    ],
+    "initial_stage": "fase1_demons",
+    "stages": {
+        "fase1_demons": {
+            "name": "Os Crias do Rei Demônio",
+            "type": "WAVE",
+            "arena_id": "plains",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "waves": [
+                {
+                    "enemies": [
+                        {
+                            "id": "tenkaichigeral:saga_cymbal",
+                            "quantidade": 1,
+                            "override_health": 335993.7,
+                            "override_damage": 9602.0,
+                            "override_ki_damage": 15926.9
+                        },
+                        {
+                            "id": "tenkaichigeral:saga_tambourine",
+                            "quantidade": 1,
+                            "override_health": 291829.3,
+                            "override_damage": 8115.0,
+                            "override_ki_damage": 13460.6
+                        }
+                    ]
+                }
+            ],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "fase2_roots",
+                    "coords": [
+                        0,
+                        1,
+                        15
+                    ]
+                }
+            ]
+        },
+        "fase2_roots": {
+            "name": "Raízes do Mal no Castelo",
+            "type": "TREE_ROOTS_ATTACK",
+            "arena_id": "plains",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "boss_stage",
+                    "coords": [
+                        0,
+                        1,
+                        15
+                    ]
+                }
+            ]
+        },
+        "boss_stage": {
+            "name": "Duelo da Floresta: Piccolo Daimaoh",
+            "type": "BOSS",
+            "arena_id": "plains",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "is_final": true,
+            "boss": {
+                "id": "tenkaichigeral:saga_king_piccolo_corrupted",
+                "override_health": 762311.6,
+                "override_damage": 18132.8,
+                "override_ki_damage": 29774.1
+            }
+        }
+    },
+    "rewards_by_rank": {
+        "C": {
+            "commands": [
+                "dmzpoints add 1200000 %player%"
+            ]
+        },
+        "B": {
+            "commands": [
+                "dmzpoints add 2400000 %player%"
+            ]
+        },
+        "A": {
+            "commands": [
+                "dmzpoints add 3600000 %player%"
+            ]
+        },
+        "S": {
+            "commands": [
+                "dmzpoints add 4800000 %player%",
+                "give %player% dragonminez:piccolo_armor_helmet{Unbreakable:1b} 1",
+                "give %player% dragonminez:piccolo_armor_chestplate{Unbreakable:1b} 1",
+                "give %player% dragonminez:piccolo_armor_leggings{Unbreakable:1b} 1",
+                "give %player% dragonminez:piccolo_armor_boots{Unbreakable:1b} 1"
+            ]
+        },
+        "Z": {
+            "commands": [
+                "dmzpoints add 6000000 %player%",
+                "give %player% dragonminez:senzu_bean 5"
+            ]
+        }
+    }
+}

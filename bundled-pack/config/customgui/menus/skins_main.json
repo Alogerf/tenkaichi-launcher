@@ -1,0 +1,33 @@
+{
+  "id": "skins_main",
+  "title": "&8Menu de Skins",
+  "rows": 3,
+  "locked": true,
+  "command": "skins",
+  "items": [
+    {
+      "slot": 10,
+      "item": "minecraft:armor_stand",
+      "name": "&bCosméticos",
+      "lore": [
+        "&7Clique para ver as skins",
+        "&7de cosméticos."
+      ],
+      "actions": [
+        {
+          "type": "OPEN_MENU",
+          "value": "skins_cosmetics"
+        }
+      ]
+    },
+    {
+      "slot": 12,
+      "item": "minecraft:diamond_sword",
+      "name": "&cEspadas",
+      "lore": [
+        "&7(Em breve)"
+      ],
+      "decorative": true
+    }
+  ]
+}

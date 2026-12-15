@@ -1,0 +1,116 @@
+{
+    "id": "pq_classica_04_torneio21",
+    "number": 4,
+    "title": "Combate Sem Regras no Torneio",
+    "ui_bg_type": "shockwave_yellow",
+    "description": "Bacterian e Ranfan aliam-se para trapacear no torneio! E cuidado com Jackie Chun.",
+    "stars_difficulty": 2,
+    "difficulty_label": "NORMAL",
+    "time_limit_seconds": 600,
+    "unlock_requirement": "",
+    "rewards": [
+        "400.000 DMZ Points (Rank Z)",
+        "320.000 DMZ Points (Rank S)",
+        "240.000 DMZ Points (Rank A)",
+        "160.000 DMZ Points (Rank B)",
+        "80.000 DMZ Points (Rank C)",
+        "Senzu Bean (Rank Z)"
+    ],
+    "win_conditions": [
+        "Derrotar Bacterian e Ranfan",
+        "Derrotar Jackie Chun Corrompido"
+    ],
+    "lose_conditions": [
+        "Tempo esgotado",
+        "Sua party inteira ser derrotada"
+    ],
+    "initial_stage": "fase1_torneio",
+    "stages": {
+        "fase1_torneio": {
+            "name": "Combate das Trapaças",
+            "type": "WAVE",
+            "arena_id": "arenatorneio",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "waves": [
+                {
+                    "enemies": [
+                        {
+                            "id": "tenkaichigeral:saga_bacterian",
+                            "quantidade": 1,
+                            "override_health": 25801.9,
+                            "override_damage": 484.1,
+                            "override_ki_damage": 802.6
+                        },
+                        {
+                            "id": "tenkaichigeral:saga_ranfan",
+                            "quantidade": 1,
+                            "override_health": 37513.2,
+                            "override_damage": 723.7,
+                            "override_ki_damage": 1199.7
+                        }
+                    ]
+                }
+            ],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "fase2_kamehouse",
+                    "coords": [
+                        0,
+                        1,
+                        15
+                    ]
+                }
+            ]
+        },
+        "fase2_kamehouse": {
+            "name": "Sombra de Jackie Chun",
+            "type": "BOSS",
+            "arena_id": "kamehouse",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "is_final": true,
+            "boss": {
+                "id": "tenkaichigeral:saga_jackie_chun_corrupted",
+                "override_health": 90559.4,
+                "override_damage": 1623.6,
+                "override_ki_damage": 2666.8
+            }
+        }
+    },
+    "rewards_by_rank": {
+        "C": {
+            "commands": [
+                "dmzpoints add 80000 %player%"
+            ]
+        },
+        "B": {
+            "commands": [
+                "dmzpoints add 160000 %player%"
+            ]
+        },
+        "A": {
+            "commands": [
+                "dmzpoints add 240000 %player%"
+            ]
+        },
+        "S": {
+            "commands": [
+                "dmzpoints add 320000 %player%"
+            ]
+        },
+        "Z": {
+            "commands": [
+                "dmzpoints add 400000 %player%",
+                "give %player% dragonminez:senzu_bean 5"
+            ]
+        }
+    }
+}

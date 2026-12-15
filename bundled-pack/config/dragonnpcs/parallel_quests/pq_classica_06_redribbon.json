@@ -1,0 +1,199 @@
+{
+    "id": "pq_classica_06_redribbon",
+    "number": 6,
+    "title": "QG da Red Ribbon",
+    "ui_bg_type": "orbs_red",
+    "description": "Invada a base militar da Red Ribbon. Limpe as rotas do General Blue e do Coronel Silver para abrir os portões do Comandante Red!",
+    "stars_difficulty": 3,
+    "difficulty_label": "NORMAL",
+    "time_limit_seconds": 800,
+    "unlock_requirement": "",
+    "rewards": [
+        "1.500.000 DMZ Points (Rank Z)",
+        "1.200.000 DMZ Points (Rank S)",
+        "900.000 DMZ Points (Rank A)",
+        "600.000 DMZ Points (Rank B)",
+        "300.000 DMZ Points (Rank C)",
+        "Conjunto Soldado Cooler Inquebrável (Rank S)",
+        "Senzu Bean (Rank Z)"
+    ],
+    "win_conditions": [
+        "Derrotar o General Blue",
+        "Derrotar o Coronel Silver",
+        "Derrotar o Comandante Red"
+    ],
+    "lose_conditions": [
+        "Tempo esgotado",
+        "Sua party inteira ser derrotada"
+    ],
+    "initial_stage": "hub_redribbon",
+    "stages": {
+        "hub_redribbon": {
+            "name": "Pátio Central do QG",
+            "type": "WAVE",
+            "arena_id": "redribbon",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "waves": [
+                {
+                    "enemies": [
+                        {
+                            "id": "dragonminez:red_ribbon_soldier",
+                            "quantidade": 6,
+                            "override_health": 2438.1,
+                            "override_damage": 101.6
+                        }
+                    ]
+                }
+            ],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "rota_blue",
+                    "coords": [
+                        15,
+                        1,
+                        0
+                    ]
+                },
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "rota_silver",
+                    "coords": [
+                        -15,
+                        1,
+                        0
+                    ]
+                },
+                {
+                    "type": "BOSS_FINAL",
+                    "target_stage": "boss_stage",
+                    "coords": [
+                        0,
+                        1,
+                        15
+                    ]
+                }
+            ]
+        },
+        "rota_blue": {
+            "name": "Base Subterrânea: General Blue",
+            "type": "WAVE",
+            "arena_id": "redribbon",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "waves": [
+                {
+                    "enemies": [
+                        {
+                            "id": "tenkaichigeral:saga_general_blue",
+                            "quantidade": 1,
+                            "override_health": 88288.1,
+                            "override_damage": 1907.7,
+                            "override_ki_damage": 3164.3
+                        }
+                    ]
+                }
+            ],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "hub_redribbon",
+                    "coords": [
+                        0,
+                        1,
+                        -15
+                    ]
+                }
+            ]
+        },
+        "rota_silver": {
+            "name": "Setor Norte: Coronel Silver",
+            "type": "WAVE",
+            "arena_id": "plains",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "waves": [
+                {
+                    "enemies": [
+                        {
+                            "id": "tenkaichigeral:saga_colonel_silver",
+                            "quantidade": 1,
+                            "override_health": 59851.1,
+                            "override_damage": 1217.7,
+                            "override_ki_damage": 2020.0
+                        }
+                    ]
+                }
+            ],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "hub_redribbon",
+                    "coords": [
+                        0,
+                        1,
+                        -15
+                    ]
+                }
+            ]
+        },
+        "boss_stage": {
+            "name": "Gabinete do Comando: Comandante Red",
+            "type": "BOSS",
+            "arena_id": "redribbon",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "is_final": true,
+            "boss": {
+                "id": "tenkaichigeral:saga_commander_red",
+                "override_health": 238709.5,
+                "override_damage": 5023.3,
+                "override_ki_damage": 8248.2
+            }
+        }
+    },
+    "rewards_by_rank": {
+        "C": {
+            "commands": [
+                "dmzpoints add 300000 %player%"
+            ]
+        },
+        "B": {
+            "commands": [
+                "dmzpoints add 600000 %player%"
+            ]
+        },
+        "A": {
+            "commands": [
+                "dmzpoints add 900000 %player%"
+            ]
+        },
+        "S": {
+            "commands": [
+                "dmzpoints add 1200000 %player%",
+                "give %player% dragonminez:cooler_soldier_armor_chestplate{Unbreakable:1b} 1",
+                "give %player% dragonminez:cooler_soldier_armor_leggings{Unbreakable:1b} 1",
+                "give %player% dragonminez:cooler_soldier_armor_boots{Unbreakable:1b} 1"
+            ]
+        },
+        "Z": {
+            "commands": [
+                "dmzpoints add 1500000 %player%",
+                "give %player% dragonminez:senzu_bean 5"
+            ]
+        }
+    }
+}

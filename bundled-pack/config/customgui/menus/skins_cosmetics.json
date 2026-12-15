@@ -1,0 +1,55 @@
+{
+  "id": "skins_cosmetics",
+  "title": "&8Cosméticos",
+  "rows": 3,
+  "locked": true,
+  "lockedItem": {
+    "item": "minecraft:barrier",
+    "name": "&cBloqueado",
+    "lore": [
+      "&7Você não tem permissão",
+      "&7para usar esta skin."
+    ]
+  },
+  "items": [
+    {
+      "slot": 10,
+      "item": "minecraft:diamond_helmet",
+      "name": "&bElmo de Gelo",
+      "lore": ["&7Clique para equipar"],
+      "permission": "customgui.skins.cosmetics.ice_helmet",
+      "actions": [
+        {
+          "type": "AW_APPLY_SKIN",
+          "value": "library/ice_helmet"
+        }
+      ]
+    },
+    {
+      "slot": 11,
+      "item": "minecraft:elytra",
+      "name": "&eAsas de Anjo",
+      "lore": ["&7Clique para equipar"],
+      "permission": "customgui.skins.cosmetics.angel_wings",
+      "actions": [
+        {
+          "type": "AW_APPLY_SKIN",
+          "value": "library/angel_wings"
+        }
+      ]
+    },
+    {
+      "slot": 12,
+      "item": "minecraft:diamond_helmet",
+      "name": "&cElmo de Fogo (Sem Permissão)",
+      "lore": ["&7Você não deveria ver isso!"],
+      "permission": "customgui.skins.cosmetics.fire_helmet_unobtainable",
+      "actions": [
+        {
+          "type": "AW_APPLY_SKIN",
+          "value": "library/fire_helmet"
+        }
+      ]
+    }
+  ]
+}

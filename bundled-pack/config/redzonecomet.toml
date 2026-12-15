@@ -1,0 +1,21 @@
+
+[RedZoneComet]
+	#Tempo entre a queda de cada cometa (em minutos)
+	tempo_evento_minutos = 60
+	#ID da dimensão onde o evento ocorrerá
+	dimensao_evento = "multiworld:redzone"
+	#Coordenada X do centro da zona de spawn do cometa
+	centro_x = 0
+	#Coordenada Z do centro da zona de spawn do cometa
+	centro_z = 0
+	#Raio máximo (em blocos) a partir do centro configurado onde o cometa pode cair
+	raio_maximo_x_z = 750
+	#Altura Y em relação ao solo em que o Cometa vai spawnar e começar a cair
+	altura_queda_cometa = 80
+	#Tempo necessário para capturar o Altar (em segundos)
+	tempo_captura_segundos = 15
+	#Lista de itens gerados dentro do baú quando o cometa cai.
+	#Formato: modid:item;quantidade
+	#Exemplo: minecraft:diamond;64 ou tenkaichigeral:super_esfera;1
+	itens_recompensa = ["minecraft:diamond;64", "tenkaichigeral:super_esfera;1"]
+

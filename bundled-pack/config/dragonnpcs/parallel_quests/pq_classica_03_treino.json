@@ -1,0 +1,122 @@
+{
+    "id": "pq_classica_03_treino",
+    "number": 3,
+    "title": "O Desafio do Mestre Roshi",
+    "ui_bg_type": "warp_blue",
+    "description": "Mestre Roshi colocará você à prova com treinos de velocidade e concentração!",
+    "stars_difficulty": 2,
+    "difficulty_label": "NORMAL",
+    "time_limit_seconds": 600,
+    "unlock_requirement": "",
+    "rewards": [
+        "200.000 DMZ Points (Rank Z)",
+        "160.000 DMZ Points (Rank S)",
+        "120.000 DMZ Points (Rank A)",
+        "80.000 DMZ Points (Rank B)",
+        "40.000 DMZ Points (Rank C)",
+        "Conjunto Roupa Goku Inquebrável (Rank S)",
+        "Senzu Bean (Rank Z)"
+    ],
+    "win_conditions": [
+        "Apanhar o Bubbles",
+        "Completar o Simon Says",
+        "Derrotar o Mestre Roshi"
+    ],
+    "lose_conditions": [
+        "Tempo esgotado",
+        "Sua party inteira ser derrotada"
+    ],
+    "initial_stage": "fase1_bubbles",
+    "stages": {
+        "fase1_bubbles": {
+            "name": "Treino de Agilidade: Apanha o Bubbles",
+            "type": "CATCH_BUBBLES",
+            "arena_id": "plains",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "fase2_simon",
+                    "coords": [
+                        5,
+                        1,
+                        0
+                    ]
+                }
+            ]
+        },
+        "fase2_simon": {
+            "name": "Treino de Foco: Simon Says",
+            "type": "SIMON_SAYS",
+            "arena_id": "plains",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "boss_stage",
+                    "coords": [
+                        0,
+                        1,
+                        15
+                    ]
+                }
+            ]
+        },
+        "boss_stage": {
+            "name": "Duelo de Graduação com Mestre Roshi",
+            "type": "BOSS",
+            "arena_id": "kamehouse",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "is_final": true,
+            "boss": {
+                "id": "tenkaichigeral:saga_master_roshi",
+                "override_health": 16492.4,
+                "override_damage": 303.9,
+                "override_ki_damage": 503.7
+            }
+        }
+    },
+    "rewards_by_rank": {
+        "C": {
+            "commands": [
+                "dmzpoints add 40000 %player%"
+            ]
+        },
+        "B": {
+            "commands": [
+                "dmzpoints add 80000 %player%"
+            ]
+        },
+        "A": {
+            "commands": [
+                "dmzpoints add 120000 %player%"
+            ]
+        },
+        "S": {
+            "commands": [
+                "dmzpoints add 160000 %player%",
+                "give %player% dragonminez:goku_armor_chestplate{Unbreakable:1b} 1",
+                "give %player% dragonminez:goku_armor_leggings{Unbreakable:1b} 1",
+                "give %player% dragonminez:goku_armor_boots{Unbreakable:1b} 1"
+            ]
+        },
+        "Z": {
+            "commands": [
+                "dmzpoints add 200000 %player%",
+                "give %player% dragonminez:senzu_bean 5"
+            ]
+        }
+    }
+}

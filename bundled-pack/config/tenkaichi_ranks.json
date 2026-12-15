@@ -1,0 +1,144 @@
+{
+  "ranks": {
+    "membro": {
+      "displayName": "Membro",
+      "prefix": "§7[Membro]",
+      "colorRgb": 11184810,
+      "weight": 0,
+      "vip": false,
+      "staff": false,
+      "orbMultiplier": 1.0,
+      "permissions": []
+    },
+    "vip1": {
+      "displayName": "VIP I - Yamcha",
+      "prefix": "§6[Yamcha]",
+      "colorRgb": 15176205,
+      "weight": 11,
+      "vip": true,
+      "staff": false,
+      "orbMultiplier": 1.0,
+      "permissions": [
+        "orbsdmz.autoorb",
+        "orbsdmz.userorb",
+        "orbsdmz.stats",
+        "orbsdmz.vip_orb"
+      ]
+    },
+    "vip2": {
+      "displayName": "VIP II - Piccolo",
+      "prefix": "§2[Piccolo]",
+      "colorRgb": 3120708,
+      "weight": 12,
+      "vip": true,
+      "staff": false,
+      "orbMultiplier": 1.0,
+      "permissions": [
+        "orbsdmz.autoorb",
+        "orbsdmz.userorb",
+        "orbsdmz.stats",
+        "orbsdmz.vip_orb",
+        "tenkaichi.vip.plus"
+      ]
+    },
+    "vip3": {
+      "displayName": "VIP III - Goku",
+      "prefix": "§e[Goku]",
+      "colorRgb": 16755200,
+      "weight": 13,
+      "vip": true,
+      "staff": false,
+      "orbMultiplier": 1.0,
+      "permissions": [
+        "orbsdmz.*",
+        "tenkaichi.vip.plus"
+      ]
+    },
+    "vip4": {
+      "displayName": "VIP IV - Bills",
+      "prefix": "§5[Bills]",
+      "colorRgb": 10170623,
+      "weight": 14,
+      "vip": true,
+      "staff": false,
+      "orbMultiplier": 1.0,
+      "permissions": [
+        "orbsdmz.*",
+        "tenkaichi.vip.plus",
+        "tenkaichi.vip.mvp"
+      ]
+    },
+    "vip5": {
+      "displayName": "VIP V - Zeno",
+      "prefix": "§d[Zeno]",
+      "colorRgb": 16733695,
+      "weight": 15,
+      "vip": true,
+      "staff": false,
+      "orbMultiplier": 1.0,
+      "permissions": [
+        "orbsdmz.*",
+        "tenkaichi.vip.plus",
+        "tenkaichi.vip.mvp"
+      ]
+    },
+    "mod": {
+      "displayName": "MOD",
+      "prefix": "§2[MOD]",
+      "colorRgb": 43520,
+      "weight": 80,
+      "vip": true,
+      "staff": true,
+      "orbMultiplier": 1.0,
+      "permissions": [
+        "orbsdmz.*",
+        "zenkai.*",
+        "tenkaichi.correio.send"
+      ]
+    },
+    "adm": {
+      "displayName": "ADM",
+      "prefix": "§c[ADM]",
+      "colorRgb": 16733525,
+      "weight": 90,
+      "vip": true,
+      "staff": true,
+      "orbMultiplier": 1.0,
+      "permissions": [
+        "*"
+      ]
+    },
+    "dona": {
+      "displayName": "DONA",
+      "prefix": "§5[DONA]",
+      "colorRgb": 13047173,
+      "weight": 100,
+      "vip": true,
+      "staff": true,
+      "orbMultiplier": 1.0,
+      "permissions": [
+        "*"
+      ]
+    },
+    "dono": {
+      "displayName": "DONO",
+      "prefix": "§c[DONO]",
+      "colorRgb": 14689316,
+      "weight": 100,
+      "vip": true,
+      "staff": true,
+      "orbMultiplier": 1.0,
+      "permissions": [
+        "*"
+      ]
+    }
+  },
+  "players": {
+    "bcb9a996-c11d-4a90-a2a0-ead7526fa789": {
+      "rankId": "vip4",
+      "expiresAtMs": 1803334451111,
+      "extraPermissions": [],
+      "deniedPermissions": []
+    }
+  }
+}

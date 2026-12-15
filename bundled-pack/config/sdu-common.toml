@@ -1,0 +1,11 @@
+#If true, only operators (or the NPC's owner) may open the NPC editor and change stats/abilities.
+requireOpToEdit = true
+#Upper bound the editor will allow for an NPC's max health.
+#Range: 1 ~ 1000000
+maxNpcHealth = 2000
+#If true, scale NPC combat stats/damage through DragonMine Z's ki-stat system when DMZ is present.
+enableDmzIntegration = true
+#If true, render a form's extra 'aura layers' (the Aura tab) on top of DMZ's aura.
+#Set false as a safety switch if stacked auras ever misbehave when transforming.
+enableAuraStacking = true
+

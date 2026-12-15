@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wiki Oficial Tenkaichi DMZ</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 text-sm">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Header + Global Search -->
+    <header class="sticky top-0 z-20 bg-[var(--card)] border-b border-[var(--border)] px-4 py-3">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base font-bold tracking-tight text-[var(--foreground)]">Wiki Oficial Tenkaichi DMZ</h1>
+            <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] font-mono">Forge 1.20.1</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Guia completo de Sagas, Combate PvP, Raças, Classes, Zenkai, Sala do Tempo, Clãs e Comandos</p>
+        </div>
+
+        <div class="relative w-full sm:w-80">
+          <input id="global-search" type="text" oninput="handleSearch(this.value)" placeholder="Buscar raça, forma, golpe, comando..." class="w-full px-3 py-1.5 rounded-lg bg-[var(--background)] text-[var(--foreground)] placeholder-[var(--placeholder)] border border-[var(--border)] text-xs focus:outline-none focus:border-[var(--primary)]" />
+          <div id="search-results" class="hidden absolute left-0 right-0 mt-1 rounded-lg bg-[var(--card)] border border-[var(--border)] shadow-lg max-h-72 overflow-y-auto z-30"></div>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Pills -->
+      <nav id="mobile-nav" class="max-w-6xl mx-auto mt-2.5 flex lg:hidden items-center gap-1.5 overflow-x-auto pb-1"></nav>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="max-w-6xl w-full mx-auto flex-1 flex gap-5 px-4 py-5">
+      <!-- Desktop Sidebar -->
+      <aside class="hidden lg:block w-56 shrink-0">
+        <div class="sticky top-24 space-y-1 bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5">
+          <div class="px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Navegação</div>
+          <nav id="desktop-nav" class="space-y-1"></nav>
+        </div>
+      </aside>
+
+      <!-- Section Viewport -->
+      <main id="wiki-main" class="flex-1 min-w-0 space-y-5">
+
+        <!-- 1. INÍCIO & VISÃO GERAL -->
+        <section id="sec-home" class="wiki-section space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-bold">Trilha do Guerreiro (Do Zero ao Meta)</h2>
+              <span class="text-xs px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">TenkaichiGeral • 11 Módulos</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Siga esta ordem para evoluir rápido no servidor sem perder tempo:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+                <div class="font-semibold text-[var(--primary)]">1. Criar Personagem & Raça</div>
+                <p class="text-[var(--muted-foreground)]">Escolha Raça e Classe pensando no seu estilo (PvP melee = Warrior/Martial; Ki = Spiritualist). Pelo Launcher oficial o login é automático.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+                <div class="font-semibold text-[var(--primary)]">2. Sagas em [V] (Kaioshin 3D)</div>
+                <p class="text-[var(--muted-foreground)]">Aperte <span class="font-mono font-semibold text-[var(--foreground)]">[V]</span> para ir até a Kaioshin do Tempo e iniciar a Saga Clássica, Z ou GT.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+                <div class="font-semibold text-[var(--primary)]">3. Farm Ativo de TP</div>
+                <p class="text-[var(--muted-foreground)]">Ficar parado não dá TP! Bata em mobs/bosses (<span class="font-mono">+2 TP/hit</span>), use gravidade, pesos e faça missões.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+                <div class="font-semibold text-[var(--primary)]">4. Sala do Tempo (/saladotempo)</div>
+                <p class="text-[var(--muted-foreground)]">Treine Maestria de forma contra a Sombra (<span class="font-mono">1.75x TP</span> + bônus de regen de Ki de até <span class="font-mono">5.0x</span>).</p>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+                <div class="font-semibold text-[var(--primary)]">5. Desbloquear Zenkai (Até 100k)</div>
+                <p class="text-[var(--muted-foreground)]">O limite base é <span class="font-mono">10.000</span>. Suba Zenkai 1 (<span class="font-mono">20k</span>), 2 (<span class="font-mono">40k</span>) e 3 (<span class="font-mono">100k</span>) com Zenis.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+                <div class="font-semibold text-[var(--primary)]">6. Clã, RedZone & PvP</div>
+                <p class="text-[var(--muted-foreground)]">Entre em um Clã (até +15% dano PvE), dispute a Super Esfera no Cometa RedZone e domine Parry/Z-Vanish.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-sm">Como Ganhar TP (Sem AFK!)</h3>
+                <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--warning)] border border-[var(--border)] font-mono">TP Parado = 0</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)]">O ganho passivo parado foi <strong>100% removido</strong> (<span class="font-mono">DisablePassiveTpMixin</span>). Todas as fontes exigem jogar ativamente:</p>
+              <ul class="text-xs space-y-1.5 text-[var(--foreground)]">
+                <li>• <strong>Hits em Combate:</strong> <span class="font-mono text-[var(--success)]">+2 TP</span> base por golpe conectado</li>
+                <li>• <strong>Treino Dinâmico:</strong> multiplicador <span class="font-mono text-[var(--success)]">2.0x</span> usando habilidades, stamina e ki</li>
+                <li>• <strong>Sala do Tempo (HTC):</strong> bônus <span class="font-mono text-[var(--success)]">1.75x</span> de TP em todas as ações</li>
+                <li>• <strong>Sagas & Party:</strong> quests em grupo dão <span class="font-mono">1.45x</span> recompensa e compartilham <span class="font-mono">50%</span> de TP</li>
+                <li>• <strong>Movimento & Mineração:</strong> <span class="font-mono">1 TP</span> a cada 20 blocos, bloco minerado ou item craftado</li>
+              </ul>
+            </div>
+
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+              <h3 class="font-bold text-sm">Os 11 Módulos do Modpack (`TenkaichiGeral`)</h3>
+              <div class="grid grid-cols-2 gap-1.5 text-xs">
+                <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><strong>Core:</strong> Orbs, FloatingDamage, Sagas (46 NPCs), Senzu stack 64</div>
+                <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><strong>ImpactCombat:</strong> Luta XV2/BT3 + 10 estilos + IA</div>
+                <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><strong>CustomGUI:</strong> Menus, Kaioshin 3D, PQs e Torre</div>
+                <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><strong>CustomPassives:</strong> Passivas raciais, Zenkai 100k, Sala do Tempo</div>
+                <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><strong>TenkaichiClan:</strong> Clãs Lv 0–30 + buffs PvE</div>
+                <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><strong>TenkaichiMarket:</strong> Mercado Direto, Leilão e Armazém</div>
+                <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><strong>RedZoneComet:</strong> Evento PvP + Super Esfera</div>
+                <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><strong>DMZPesca:</strong> Spots, peixes raros e venda</div>
+                <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><strong>TenkaichiWarp:</strong> GUI de Warps e Dimensões</div>
+                <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><strong>Auth & Visuals:</strong> Auto-Login Launcher, Auras, Shaders & Nametags</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. SAGAS & PROGRESSÃO -->
+        <section id="sec-sagas" class="wiki-section hidden space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-bold">Sistema de Sagas, Arenas & Kaioshin do Tempo</h2>
+              <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] border border-[var(--border)] font-mono">Tecla [V]</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Ao apertar <strong class="text-[var(--foreground)]">[V]</strong>, abre a tela com a <strong class="text-[var(--foreground)]">Kaioshin do Tempo em 3D</strong> para ir até o mundo da história. Todas as <strong class="text-[var(--foreground)]">41 arenas da Saga Clássica</strong> estão conectadas automaticamente na host.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold">Saga Clássica</span>
+                  <span class="font-mono text-[var(--success)]">Disponível</span>
+                </div>
+                <p class="text-[var(--muted-foreground)]">ID: <span class="font-mono">saga_classica</span> • 46 entidades customizadas (Pilaf, Tao Pai Pai, Piccolo Daimaoh, Kami-Sama, Oozaru Goku, etc.).</p>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold">Saga Z</span>
+                  <span class="font-mono text-[var(--warning)]">Progressão</span>
+                </div>
+                <p class="text-[var(--muted-foreground)]">ID: <span class="font-mono">saga_z</span> • Saiyajins, Freeza, Androides, Cell e Majin Boo após concluir a linha clássica.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold">Saga GT</span>
+                  <span class="font-mono text-[var(--muted-foreground)]">Avançada</span>
+                </div>
+                <p class="text-[var(--muted-foreground)]">ID: <span class="font-mono">saga_gt</span> • Desbloqueada avançando na história principal das sagas anteriores.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs">
+              <h3 class="font-bold text-sm">Auto-Retorno & Reset de Saga</h3>
+              <ul class="space-y-2 text-[var(--foreground)]">
+                <li>• <strong>Volta Automática:</strong> ao derrotar o boss e concluir qualquer missão de saga, você e sua party são teleportados após <strong>1,5 segundo (30 ticks)</strong> de volta <strong>de frente para a Kaioshin do Tempo</strong>.</li>
+                <li>• <strong>Resetar Todas as Sagas:</strong> use <span class="font-mono px-1.5 py-0.5 rounded bg-[var(--secondary)]">/reset saga</span> no chat para reiniciar todo o progresso da história e refazer desde o início.</li>
+                <li>• <strong>Resetar Saga Específica:</strong> <span class="font-mono px-1.5 py-0.5 rounded bg-[var(--secondary)]">/reset saga saga_classica</span> (ou <span class="font-mono">saga_z</span> / <span class="font-mono">saga_gt</span>).</li>
+                <li>• <strong>Staff (Admin):</strong> <span class="font-mono">/reset saga player &lt;nick&gt; [sagaId]</span> ou <span class="font-mono">/saga reset &lt;nick&gt; [sagaId]</span>.</li>
+              </ul>
+            </div>
+
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs">
+              <h3 class="font-bold text-sm">Dificuldade & Multiplicadores em Grupo (Party)</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                      <th class="py-1.5 pr-2">Modo</th>
+                      <th class="py-1.5 px-2">HP Boss</th>
+                      <th class="py-1.5 px-2">Dano Boss</th>
+                      <th class="py-1.5 pl-2">TP / Recompensa</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--card-border)]">
+                    <tr><td class="py-1.5 pr-2 font-medium">Easy</td><td class="py-1.5 px-2 font-mono">0.75x</td><td class="py-1.5 px-2 font-mono">0.50x</td><td class="py-1.5 pl-2 font-mono">1.25x TP / 1.0x</td></tr>
+                    <tr><td class="py-1.5 pr-2 font-medium">Normal</td><td class="py-1.5 px-2 font-mono">1.00x</td><td class="py-1.5 px-2 font-mono">1.00x</td><td class="py-1.5 pl-2 font-mono">1.00x TP / 1.0x</td></tr>
+                    <tr><td class="py-1.5 pr-2 font-medium">Hard</td><td class="py-1.5 px-2 font-mono">2.00x</td><td class="py-1.5 px-2 font-mono">1.50x</td><td class="py-1.5 pl-2 font-mono text-[var(--success)]">1.25x TP / 1.25x</td></tr>
+                    <tr><td class="py-1.5 pr-2 font-medium">Party</td><td class="py-1.5 px-2 font-mono">+25%/player</td><td class="py-1.5 px-2 font-mono">+10%/player</td><td class="py-1.5 pl-2 font-mono">1.45x Quest / 50% share</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="text-[var(--muted-foreground)]">Party permite membros ilimitados com diferença máxima de nível de <span class="font-mono">500</span>.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. COMBATE & PVP -->
+        <section id="sec-combat" class="wiki-section hidden space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+              <h2 class="text-base font-bold">Sistema de Combate & PvP (`ImpactCombat`)</h2>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="setCombatSub('controls')" id="csub-controls" class="csub-btn px-2.5 py-1 rounded text-xs font-semibold">Controles</button>
+                <button onclick="setCombatSub('counters')" id="csub-counters" class="csub-btn px-2.5 py-1 rounded text-xs font-semibold">Como Counterar</button>
+                <button onclick="setCombatSub('timing')" id="csub-timing" class="csub-btn px-2.5 py-1 rounded text-xs font-semibold">Treino de Timing</button>
+                <button onclick="setCombatSub('styles')" id="csub-styles" class="csub-btn px-2.5 py-1 rounded text-xs font-semibold">Estilos & RedZone</button>
+              </div>
+            </div>
+
+            <!-- Sub-tab: Controles -->
+            <div id="cpanel-controls" class="space-y-3">
+              <div id="moves-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5"></div>
+              <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-3 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="md-title" class="font-bold text-sm"></span>
+                  <span id="md-keys" class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]"></span>
+                </div>
+                <p id="md-how" class="text-xs"></p>
+                <p id="md-effect" class="text-xs text-[var(--muted-foreground)]"></p>
+                <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
+                  <span id="md-cost" class="font-mono text-[var(--warning)]"></span>
+                  <span class="text-[var(--card-border)]">•</span>
+                  <span id="md-tip" class="text-[var(--success)]"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-tab: Como Counterar -->
+            <div id="cpanel-counters" class="hidden space-y-3">
+              <div id="situations-list" class="grid grid-cols-1 sm:grid-cols-5 gap-1.5"></div>
+              <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-3 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="cd-title" class="font-bold text-sm"></span>
+                  <span id="cd-keys" class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]"></span>
+                </div>
+                <p id="cd-answer" class="text-xs"></p>
+                <p id="cd-why" class="text-xs text-[var(--muted-foreground)]"></p>
+              </div>
+            </div>
+
+            <!-- Sub-tab: Treino de Timing -->
+            <div id="cpanel-timing" class="hidden space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-1.5">
+                  <button id="mode-parry" onclick="setTimingMode('parry')" class="px-2.5 py-1 rounded border font-medium">Parry / Vanish (0,4s • 8t)</button>
+                  <button id="mode-super" onclick="setTimingMode('super')" class="px-2.5 py-1 rounded border font-medium">Super Counter (0,2s • 4t)</button>
+                </div>
+                <div class="font-mono text-xs text-[var(--muted-foreground)]">Sequência: <span id="streak-val" class="text-[var(--foreground)] font-bold">0</span></div>
+              </div>
+              <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-3 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+                  <span>Aperte "Reagir!" quando o cursor entrar na zona verde (janela real do servidor).</span>
+                  <span id="timing-result" class="font-semibold text-[var(--foreground)]">Pronto</span>
+                </div>
+                <div class="relative h-7 rounded bg-[var(--secondary)] border border-[var(--border)] overflow-hidden">
+                  <div id="sweet-spot" class="absolute top-0 bottom-0 opacity-35" style="background: var(--success);"></div>
+                  <div id="sweet-border" class="absolute top-0 bottom-0 border-x-2" style="border-color: var(--success);"></div>
+                  <div id="cursor" class="absolute top-0 bottom-0 w-1.5 rounded-sm" style="left: 0%; background: var(--primary);"></div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <button id="btn-start-sim" onclick="startTimingRound()" class="px-3 py-1.5 rounded text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Iniciar Golpe</button>
+                    <button id="btn-react" onclick="reactTiming()" disabled class="px-3 py-1.5 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] disabled:opacity-40">Reagir! [Espaço / Clique]</button>
+                  </div>
+                  <span class="text-xs text-[var(--muted-foreground)] font-mono">1 tick = 50ms</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-tab: 10 Estilos + RedZoneComet -->
+            <div id="cpanel-styles" class="hidden space-y-3">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-2">
+                  <div class="font-bold text-sm">10 Estilos de Luta (5 Combos Cada)</div>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <div><span class="font-mono text-[var(--primary)]">goku</span> — Mestre Tartaruga</div>
+                    <div><span class="font-mono text-[var(--primary)]">vegeta</span> — Orgulho Saiyajin</div>
+                    <div><span class="font-mono text-[var(--primary)]">broly</span> — LSSJ Brutal</div>
+                    <div><span class="font-mono text-[var(--primary)]">hit</span> — Assassino Lendário</div>
+                    <div><span class="font-mono text-[var(--primary)]">piccolo</span> — Estratégia Namek</div>
+                    <div><span class="font-mono text-[var(--primary)]">vegetto</span> — Fusão Potara</div>
+                    <div><span class="font-mono text-[var(--primary)]">sword_agile</span> — Espada Ágil</div>
+                    <div><span class="font-mono text-[var(--primary)]">greatsword</span> — Montante</div>
+                    <div><span class="font-mono text-[var(--primary)]">scythe</span> — Foice Sombria</div>
+                    <div><span class="font-mono text-[var(--primary)]">hammer_axe</span> — Machado/Martelo</div>
+                  </div>
+                </div>
+                <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-sm">Evento PvP: RedZoneComet</span>
+                    <span class="font-mono text-[var(--warning)]">/esferas</span>
+                  </div>
+                  <ul class="space-y-1 text-[var(--muted-foreground)]">
+                    <li>• <strong>Intervalo:</strong> cai a cada <strong class="text-[var(--foreground)]">60 minutos</strong></li>
+                    <li>• <strong>Local:</strong> dimensão <span class="font-mono">multiworld:redzone</span> (raio <span class="font-mono">750</span> blocos)</li>
+                    <li>• <strong>Captura do Altar:</strong> <strong class="text-[var(--foreground)]">15 segundos</strong> (combate interrompe!)</li>
+                    <li>• <strong>Loot:</strong> <span class="font-mono text-[var(--success)]">1x Super Esfera</span> + <span class="font-mono">64x Diamante</span> para desejos em <span class="font-mono">/esferas</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. RAÇAS & FORMAS -->
+        <section id="sec-races" class="wiki-section hidden space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-bold">Raças, Transformações & Tier List Meta</h2>
+              <span class="text-xs text-[var(--muted-foreground)]">Clique na raça para ver todas as formas e passivas</span>
+            </div>
+
+            <div id="race-selector" class="grid grid-cols-2 sm:grid-cols-6 gap-1.5"></div>
+            <div id="race-detail" class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-3.5 space-y-3"></div>
+          </div>
+
+          <!-- Ranking & Shared Forms -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+              <h3 class="font-bold text-sm">Qual é a Raça Mais Forte? (Builds Meta)</h3>
+              <ul class="space-y-1.5">
+                <li>• <strong>#1 PvP 1v1 & Sustain — Majin (<span class="font-mono">superdemon</span>):</strong> <span class="font-mono">5.0x</span> dano com <strong class="text-[var(--success)]">0.0 drain</strong>, <span class="font-mono">15%</span> Lifesteal + Absorção + Revive.</li>
+                <li>• <strong>#1 Burst / Virada — Saiyan (<span class="font-mono">ssjfullpower</span>):</strong> <span class="font-mono">5.0x</span> + Zenkai <span class="font-mono">+22.5%</span> + Fúria <span class="font-mono">+30%</span> dano abaixo de 30% HP.</li>
+                <li>• <strong>#1 Dano Bruto Constante — Bio-Android (<span class="font-mono">xenomax</span>):</strong> único <span class="font-mono">5.1x</span> mantendo velocidade de ataque <span class="font-mono">1.0</span>.</li>
+                <li>• <strong>#1 Farm TP & Ki — Frost Demon (<span class="font-mono">metal / metalcore</span>):</strong> <span class="font-mono">+25% TP</span> racial + formas Metal que <strong class="text-[var(--success)]">regeneram Ki</strong>.</li>
+                <li>• <strong>#1 Base Permanente — Namekian (<span class="font-mono">buffednamek</span>):</strong> Assimilação stacka 4x (<span class="font-mono">+30%</span> STR/SKP/PWR base).</li>
+              </ul>
+            </div>
+
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+              <h3 class="font-bold text-sm">Formas Compartilhadas (Todas as Raças)</h3>
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                    <th class="py-1">Forma</th>
+                    <th class="py-1">STR / SKP / PWR</th>
+                    <th class="py-1">Max Mastery</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--card-border)] font-mono">
+                  <tr><td class="py-1 font-sans">Kaioken x2</td><td>1.10x</td><td>100</td></tr>
+                  <tr><td class="py-1 font-sans">Kaioken x3</td><td>1.20x</td><td>100</td></tr>
+                  <tr><td class="py-1 font-sans">Kaioken x4</td><td>1.35x</td><td>100</td></tr>
+                  <tr><td class="py-1 font-sans">Kaioken x10</td><td>1.50x</td><td>100</td></tr>
+                  <tr><td class="py-1 font-sans">Kaioken x20</td><td class="text-[var(--warning)]">1.65x</td><td>100</td></tr>
+                  <tr><td class="py-1 font-sans font-bold">Ultimate</td><td class="text-[var(--success)]">2.00x</td><td>0 (fixo)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. CLASSES, ZENKAI & CALCULADORA -->
+        <section id="sec-classes" class="wiki-section hidden space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <h2 class="text-base font-bold">Zenkai (Cap 100k), Curva Exponencial & Calculadora</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">Base (Zenkai 0)</div><div class="font-bold font-mono text-sm">Cap 10.000</div><div>Custo: Grátis</div></div>
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">Zenkai 1</div><div class="font-bold font-mono text-sm">Cap 20.000</div><div>100.000 Zenis</div></div>
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">Zenkai 2</div><div class="font-bold font-mono text-sm">Cap 40.000</div><div>300.000 Zenis</div></div>
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">Zenkai 3 (Máx)</div><div class="font-bold font-mono text-sm text-[var(--success)]">Cap 100.000</div><div>1.000.000 Zenis</div></div>
+            </div>
+
+            <!-- Interactive Stat Calculator -->
+            <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-3.5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-bold text-sm">Simulador de Status Efetivo + Postura</h3>
+                <span class="font-mono text-xs text-[var(--muted-foreground)]">base * (1 + 0.22 * (base/1000)^0.45 * m) * forma</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <label class="space-y-1">
+                  <span class="text-[var(--muted-foreground)]">Classe</span>
+                  <select id="calc-class" onchange="updateCalc()" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]"></select>
+                </label>
+                <label class="space-y-1">
+                  <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Atributo Base</span><span id="calc-base-lbl" class="font-mono font-bold">100.000</span></div>
+                  <input id="calc-base" type="range" min="100" max="100000" step="100" value="100000" oninput="updateCalc()" class="w-full accent-[var(--primary)]" />
+                </label>
+                <label class="space-y-1">
+                  <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Multiplicador Forma</span><span id="calc-form-lbl" class="font-mono font-bold">5.0x</span></div>
+                  <input id="calc-form" type="range" min="1.0" max="5.1" step="0.05" value="5.0" oninput="updateCalc()" class="w-full accent-[var(--primary)]" />
+                </label>
+              </div>
+              <div id="calc-output" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. SALA DO TEMPO -->
+        <section id="sec-saladotempo" class="wiki-section hidden space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-bold">Sala do Tempo (`/saladotempo` ou `/saladetempo`)</h2>
+              <div class="flex items-center gap-1.5 text-xs">
+                <button id="sdt-solo-btn" onclick="setSdtMode('solo')" class="px-2.5 py-1 rounded border font-semibold">Modo Solo (Sombra)</button>
+                <button id="sdt-duo-btn" onclick="setSdtMode('duo')" class="px-2.5 py-1 rounded border font-semibold">Modo Duo (Grupo)</button>
+              </div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Usa a estrutura oficial do DMZ (<span class="font-mono">dragonminez:time_chamber</span>) com <strong class="text-[var(--foreground)]">1.75x de ganho de TP</strong>. Se usar <span class="font-mono">/warp</span>, trocar de dimensão ou sair mais de <span class="font-mono">256</span> blocos da área, a sessão encerra e o timer para na hora sem te puxar de volta.</p>
+
+            <div id="sdt-content" class="space-y-3"></div>
+          </div>
+        </section>
+
+        <!-- 7. CLÃS, ECONOMIA & COMANDOS -->
+        <section id="sec-commands" class="wiki-section hidden space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+              <h3 class="font-bold text-sm">Clãs (`TenkaichiClan` • Lv 0–30)</h3>
+              <ul class="space-y-1 text-[var(--foreground)]">
+                <li>• <strong>Fúria PvE:</strong> até <span class="font-mono text-[var(--success)]">+15% dano PvE</span> (5 níveis)</li>
+                <li>• <strong>Guarda PvE:</strong> até <span class="font-mono text-[var(--success)]">+12.5% redução dano PvE</span> (5 níveis)</li>
+                <li>• <strong>Sabedoria do Clã:</strong> até <span class="font-mono text-[var(--success)]">+25% bônus EXP de clã</span> (5 níveis)</li>
+                <li>• <strong>Saque de Zeni:</strong> até <span class="font-mono text-[var(--success)]">+20% Zeni em mobs</span> (4 níveis)</li>
+                <li>• <strong>Ponto de Encontro:</strong> teleporte direto para a base do clã + Medalha Lv <span class="font-mono">25</span></li>
+              </ul>
+            </div>
+
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+              <h3 class="font-bold text-sm">Ranks VIP & Economia (`TenkaichiServer`)</h3>
+              <p class="text-[var(--muted-foreground)]">Ordem dos VIPs: <span class="font-mono text-[var(--foreground)]">Yamcha (vip1)</span> → <span class="font-mono text-[var(--foreground)]">Piccolo (vip2)</span> → <span class="font-mono text-[var(--foreground)]">Goku (vip3)</span> → <span class="font-mono text-[var(--foreground)]">Bills (vip4)</span> → <span class="font-mono text-[var(--foreground)]">Zeno (vip5)</span>.</p>
+              <p class="text-[var(--muted-foreground)]">Sistemas integrados: <strong>Mercado Direto & Leilão</strong> (<span class="font-mono">/mercado</span>, <span class="font-mono">/leilao</span>), <strong>Auto-Orb</strong> (<span class="font-mono">/autoorb</span>), <strong>Pesca</strong> (<span class="font-mono">/peixe</span>), <strong>Correio</strong> (<span class="font-mono">/correio</span>) e <strong>Warps</strong> (<span class="font-mono">/warp</span>).</p>
+            </div>
+          </div>
+
+          <!-- Command Directory -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-bold">Lista Completa de Comandos (Clique para copiar)</h2>
+              <select id="cmd-cat" onchange="renderCommands()" class="px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)] text-xs">
+                <option value="all">Todas as categorias</option>
+                <option value="Sagas">Sagas & História</option>
+                <option value="Treino">Treino & Zenkai</option>
+                <option value="Economia">Economia, Mercado & Pesca</option>
+                <option value="Social">Clãs, Warps & VIP</option>
+              </select>
+            </div>
+            <div id="cmd-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const SECTIONS = [
+      { id: 'home', label: 'Início & Trilha' },
+      { id: 'sagas', label: 'Sagas & Arenas' },
+      { id: 'combat', label: 'Combate & PvP' },
+      { id: 'races', label: 'Raças & Formas' },
+      { id: 'classes', label: 'Classes & Calc' },
+      { id: 'saladotempo', label: 'Sala do Tempo' },
+      { id: 'commands', label: 'Clãs & Comandos' }
+    ];
+
+    const MOVES = [
+      { id: 'combo', label: 'Combo 5 Hits', keys: 'Clique Esq. (LMB)', how: 'Clique em sequência (até 5 golpes). Buffer de 6 ticks facilita emendar hits.', effect: 'Trava o alvo no hitstun (10 ticks/hit) seguindo os 5 combos do seu Estilo.', cost: '+2 TP por hit em combate', tip: 'Aperte Espaço no meio do combo para subir pro ar.' },
+      { id: 'airlaunch', label: 'Lançar pro Ar', keys: 'Espaço no combo', how: 'Aperte Pular (Espaço) logo após acertar um golpe (até 18 ticks).', effect: 'Joga o inimigo pro alto e ativa flutuação aérea (45 ticks) para continuar batendo no céu.', cost: 'Cooldown: 18 ticks (0,9s)', tip: 'Finalize mandando longe e use Chase Dash.' },
+      { id: 'guard', label: 'Guarda', keys: 'Segurar B / RMB', how: 'Segure B ou Botão Direito (sem item usável na mão).', effect: 'Bloqueia ataques frontais usando Postura (150 base até 650 com VIT+RES).', cost: '0,085% Ki + 0,22% Stam/t | Hit: 0,75% Ki + 10% Stam', tip: 'Golpes pesados dão 1,4x dano na Postura.' },
+      { id: 'parry', label: 'Perfect Parry', keys: 'B / RMB na hora', how: 'Aperte Defesa no momento exato que o golpe encostar (janela de 8 ticks = 0,4s).', effect: 'Zera o dano e rebate até projéteis!', cost: 'Recupera +3% Ki e +12% Stamina (CD 18t)', tip: 'Melhor jeito de recuperar Stamina no meio da luta.' },
+      { id: 'push', label: 'Guard Push', keys: 'B/RMB + LMB', how: 'Enquanto estiver segurando Defesa, clique com o Botão Esquerdo.', effect: 'Empurra o oponente para longe para respirar ou recarregar Ki.', cost: '3,0% de Ki', tip: 'Use antes da barra de Postura quebrar.' },
+      { id: 'vanish', label: 'Z-Vanish', keys: 'B/RMB tomando hit', how: 'Aperte B/RMB durante hitstun, ou Correr + A/S/D + B/RMB para Z-Step.', effect: 'Teleporta atrás do rival! Gera Vanish War de até 6 trocas seguidas.', cost: 'Vanish: 4% Ki + 12% Stam | Escape: 22% Stam', tip: 'Segure A, S ou D para escolher o lado.' },
+      { id: 'super', label: 'Super Counter', keys: 'W + LMB no hit', how: 'Tomando combo, segure W (Frente) e clique LMB no timing exato.', effect: 'Quebra o combo inimigo imediatamente sem gastar Stamina de Vanish.', cost: 'Janela: 4 ticks (0,2s) | Erro = 20t CD', tip: 'Salva quando você estiver zerado de Stamina.' },
+      { id: 'chase', label: 'Chase Dash', keys: 'W + B/RMB', how: 'Quando jogar o inimigo longe e aparecer o prompt, segure W + B/RMB.', effect: 'Voa em alta velocidade direto até o alvo para estender o combo.', cost: '2,5% de Ki', tip: 'Quem apanhou pode apertar B/RMB para Aerial Recovery.' },
+      { id: 'clash', label: 'Clash', keys: 'Spam LMB rápido', how: 'Quando golpes colidirem ao mesmo tempo, clique LMB sem parar por 1,5s.', effect: 'Vencedor empurra o adversário e abre janela de ataque.', cost: 'Sem custo extra', tip: 'Mínimo de 2 ticks entre cliques conta como válido.' },
+      { id: 'styles', label: 'Estilos & [V]', keys: 'K / V', how: 'Aperte K para abrir o menu radial de estilos; V abre a Kaioshin 3D.', effect: 'Troque livremente entre 10 estilos de luta (5 combos cada).', cost: 'Sem custo', tip: 'Teste todos no Dojo/Codex.' }
+    ];
+
+    const COUNTERS = [
+      { id: 'hit', label: 'Tomando Combo', title: 'Como escapar quando está apanhando', keys: 'B/RMB ou W + LMB', answer: 'Com Stamina (22%) + Ki (4%), aperte B/RMB para dar Z-Vanish atrás do inimigo. Sem Stamina, use W + LMB na janela de 0,2s para Super Counter.', why: 'Não precisa spammar clique: o combo trava em no máx 5 hits e o timing exato evita cooldown.' },
+      { id: 'turtle', label: 'Inimigo Defendendo', title: 'Como quebrar quem só segura Guarda', keys: 'Pesado / Z-Step', answer: 'Bata pesado para causar 1,4x de dano na Postura até dar Guard Break, ou use Correr + A/S/D + B para flanquear com Z-Step.', why: 'A guarda só protege a frente e drena Ki/Stamina de quem bloqueia.' },
+      { id: 'knockback', label: 'Voei Longe', title: 'Como evitar dano extra ao ser lançado', keys: 'B / RMB no ar', answer: 'Aperte B ou RMB no ar para fazer Aerial Recovery antes de bater na parede ou levar Chase Dash.', why: 'Evita dano adicional de Wall Bounce e tira tempo livre do atacante.' },
+      { id: 'vanishwar', label: 'Levou Z-Vanish', title: 'Como responder ao teleporte nas suas costas', keys: 'B/RMB em até 0,4s', answer: 'Quando ele aparecer atrás de você, aperte B/RMB rápido (janela de 8 ticks) para iniciar a Vanish War.', why: 'Até 6 teleportes seguidos — vence quem tiver mais Ki (4%) e Stamina (12%) sobrando.' },
+      { id: 'clash_sit', label: 'Colisão (Clash)', title: 'Como vencer a disputa de força', keys: 'Spam LMB por 1,5s', answer: 'Assim que o Clash travar a tela (30 ticks), clique LMB no ritmo máximo possível.', why: 'O servidor conta até 1 input a cada 2 ticks durante os 1,5s.' }
+    ];
+
+    const RACES = [
+      {
+        id: 'majin', name: 'Majin', badge: '#1 Meta PvP / Sustain',
+        racialDmz: 'Absorção (até 3x +4% STR/SKP/PWR + 30% HP) + Revive racial (CD 3600s, 25% HP).',
+        customPassive: 'vampiric_strike — Cura 15% de TODO dano melee causado.',
+        verdict: 'Mais completa do servidor: 5.0x de multiplicador com 0.0 de dreno de Ki, lifesteal infinito no melee e segunda vida.',
+        build: 'Warrior ou Martial Artist',
+        forms: [
+          ['kid (pureforms)', '1.75x', '1.75x', '1.75x', '1.50x', '0.0', '1.0'],
+          ['evil (pureforms)', '2.25x', '2.25x', '2.25x', '2.00x', '0.0', '1.0'],
+          ['super (pureforms)', '3.00x', '3.00x', '3.00x', '2.56x', '0.0', '1.0'],
+          ['ultra (pureforms)', '3.75x', '3.75x', '3.75x', '3.00x', '0.22', '1.0'],
+          ['innocencedemon (legendary)', '3.40x', '3.40x', '3.40x', '2.625x', '0.0', '1.0'],
+          ['giantinnocencedemon (legendary)', '4.30x', '4.30x', '4.30x', '3.25x', '0.25', '0.25'],
+          ['superdemon (legendary)', '5.00x', '5.00x', '5.00x', '3.625x', '0.0', '1.0']
+        ]
+      },
+      {
+        id: 'saiyan', name: 'Saiyan', badge: '#1 Burst / Virada',
+        racialDmz: 'Zenkai DMZ (3x +7.5% = +22.5% STR/SKP/PWR permanente + 20% cura, CD 900s).',
+        customPassive: 'battle_fury — +30% de dano causado quando HP <= 30%.',
+        verdict: 'Maior explosão de dano do jogo com pouca vida: 5.0x + Zenkai +22.5% + Fúria +30%.',
+        build: 'Warrior ou Berserker',
+        forms: [
+          ['supersaiyan (ssgrades)', '1.50x', '1.50x', '1.50x', '1.31x', '0.08', '1.0'],
+          ['supersaiyangrade2', '1.75x', '1.75x', '1.75x', '1.50x', '0.12', '1.0'],
+          ['supersaiyangrade3', '2.75x', '2.75x', '2.75x', '2.00x', '0.48', '0.75'],
+          ['supersaiyanmastered', '1.75x', '1.75x', '1.75x', '1.44x', '0.03', '1.0'],
+          ['supersaiyan2', '2.25x', '2.25x', '2.25x', '1.81x', '0.16', '1.0'],
+          ['supersaiyan3', '3.00x', '3.00x', '3.00x', '2.44x', '0.34', '1.0'],
+          ['supersaiyan4 / oozaru', '3.75x', '3.75x', '3.75x', '2.88x', '0.24', '1.0'],
+          ['ikari (legendary)', '3.40x', '3.40x', '3.40x', '2.625x', '0.10', '1.0'],
+          ['ssjhybrid (legendary)', '4.30x', '4.30x', '4.30x', '3.25x', '0.16', '1.0'],
+          ['ssjfullpower (legendary)', '5.00x', '5.00x', '5.00x', '3.625x', '0.26', '1.0']
+        ]
+      },
+      {
+        id: 'bioandroid', name: 'Bio-Android', badge: '#1 Dano Bruto (5.1x)',
+        racialDmz: 'Bio-Drain (absorve 25% de energia/vida em combate, CD 180s).',
+        customPassive: 'Nenhuma atribuída por padrão no config atual.',
+        verdict: 'Única raça com multiplicador 5.1x mantendo 1.0 de velocidade de ataque. Excelente em Bosses e dano bruto constante.',
+        build: 'Warrior (foco melee + vida)',
+        forms: [
+          ['semiperfect', '1.75x', '1.75x', '1.75x', '1.50x', '0.0', '1.0'],
+          ['perfect', '2.40x', '2.40x', '2.40x', '2.06x', '0.0', '1.0'],
+          ['superperfect', '3.05x', '3.05x', '3.05x', '2.44x', '0.16', '1.0'],
+          ['ultraperfect', '3.90x', '3.90x', '3.90x', '3.00x', '0.28', '0.55'],
+          ['xeno (legendary)', '3.50x', '3.50x', '3.50x', '2.69x', '0.06', '1.0'],
+          ['xenofp (legendary)', '4.40x', '4.40x', '4.40x', '3.31x', '0.16', '1.0'],
+          ['xenomax (legendary)', '5.10x', '5.10x', '5.10x', '3.69x', '0.22', '1.0']
+        ]
+      },
+      {
+        id: 'frostdemon', name: 'Frost Demon', badge: '#1 Farm TP & Ki',
+        racialDmz: 'Prodigy TP (+25% ganho de TP em todas as fontes).',
+        customPassive: 'Atenção: config usa chave frieza_race:iron_skin (ID interno é frostdemon).',
+        verdict: 'Melhor raça para farmar TP rápido e soltar poderes de Ki sem parar — formas Metal regeneram Ki em vez de gastar.',
+        build: 'Spiritualist (metalcore 5.1x) ou Warrior (metal 4.4x)',
+        forms: [
+          ['second', '1.65x', '1.65x', '1.65x', '1.38x', '0.0', '1.0'],
+          ['third', '2.10x', '2.10x', '2.10x', '1.81x', '0.0', '1.0'],
+          ['final', '2.60x', '2.60x', '2.60x', '2.19x', '0.0', '1.0'],
+          ['fullpower', '3.15x', '3.15x', '3.15x', '2.50x', '0.22', '0.75'],
+          ['fifth', '3.90x', '3.90x', '3.90x', '3.00x', '0.28', '1.0'],
+          ['mecha (legendary)', '3.50x', '3.50x', '3.50x', '2.69x', '0.0', '1.0'],
+          ['metal (legendary)', '4.40x', '4.40x', '4.40x', '3.31x', '-0.05', '1.0'],
+          ['metalcore (legendary)', '5.10x', '5.10x', '5.10x', '3.69x', '-0.10', '0.25']
+        ]
+      },
+      {
+        id: 'namekian', name: 'Namekian', badge: '#1 Stats Base (Assimilação)',
+        racialDmz: 'Assimilação (4x +7.5% = +30% STR/SKP/PWR permanente + 35% HP).',
+        customPassive: 'swift_recovery — Regenera +15 Ki fixo por segundo.',
+        verdict: 'Quando completa as 4 assimilações em NPCs Namek, supera até o Saiyajin em atributo base puro antes de transformar.',
+        build: 'Warrior ou Paladin',
+        forms: [
+          ['giant', '2.00x', '2.00x', '2.00x', '1.75x', '0.09', '0.25'],
+          ['fullpower', '2.85x', '2.85x', '2.85x', '2.31x', '0.18', '1.0'],
+          ['supernamekian', '3.75x', '3.75x', '3.75x', '2.88x', '0.27', '1.0'],
+          ['evilnamek (legendary)', '3.40x', '3.40x', '3.40x', '2.625x', '0.18', '1.0'],
+          ['evilgiantnamek (legendary)', '4.30x', '4.30x', '4.30x', '3.25x', '0.25', '0.25'],
+          ['buffednamek (legendary)', '5.00x', '5.00x', '5.00x', '3.625x', '0.24', '1.0']
+        ]
+      },
+      {
+        id: 'human', name: 'Human', badge: 'Especialista Ki / Android',
+        racialDmz: 'Ki Regen Boost (+40% regeneração de Ki natural).',
+        customPassive: 'tenacious_will — +4 RES e +4 VIT fixos (forte no começo do jogo).',
+        verdict: 'Versátil: segue linha Solaris/Chou Shiyoken (5.0x) ou Android (fusedandroid com 4.2x PWR e 0.0 dreno).',
+        build: 'Spiritualist (fusedandroid) ou Martial Artist',
+        forms: [
+          ['buffed (superforms)', '1.60x', '1.75x', '1.45x', '1.38x', '0.08', '1.0'],
+          ['fullpower (superforms)', '2.10x', '2.25x', '1.90x', '1.81x', '0.16', '1.0'],
+          ['overdrive (superforms)', '2.85x', '3.00x', '2.60x', '2.44x', '0.34', '1.0'],
+          ['solaris (superforms)', '3.60x', '3.75x', '3.25x', '2.88x', '0.22', '1.0'],
+          ['androidbase', '2.00x', '2.00x', '2.30x', '1.75x', '0.0', '1.0'],
+          ['superandroid', '2.90x', '2.90x', '3.30x', '2.38x', '0.0', '1.0'],
+          ['fusedandroid', '3.70x', '3.70x', '4.20x', '3.00x', '0.0', '0.85'],
+          ['shiyoken / shin / chou (legendary)', '3.4 -> 5.0x', '3.4 -> 5.0x', '3.4 -> 5.0x', '2.6 -> 3.6x', '0.22 -> 0.34', '1.0']
+        ]
+      }
+    ];
+
+    const CLASSES = [
+      { id: 'warrior', name: 'Warrior (Equilíbrio Melee)', str: 1.00, skp: 0.55, pwr: 0.25, res: 0.55, vit: 1.00, ene: 0.25, stm: 1.00 },
+      { id: 'berserker', name: 'Berserker (Dano Físico Máx)', str: 1.00, skp: 1.00, pwr: 0.55, res: 0.25, vit: 0.25, ene: 0.55, stm: 1.00 },
+      { id: 'martialartist', name: 'Martial Artist (Strike + Postura)', str: 0.55, skp: 1.00, pwr: 0.25, res: 1.00, vit: 0.55, ene: 0.25, stm: 1.00 },
+      { id: 'paladin', name: 'Paladin (Bruiser Tanque)', str: 0.25, skp: 1.00, pwr: 0.25, res: 1.00, vit: 0.55, ene: 0.55, stm: 0.55 },
+      { id: 'tank', name: 'Tank (Defesa Máxima)', str: 0.25, skp: 0.25, pwr: 0.55, res: 1.00, vit: 1.00, ene: 0.55, stm: 0.55 },
+      { id: 'spiritualist', name: 'Spiritualist (Explosão Ki)', str: 0.25, skp: 0.55, pwr: 1.00, res: 0.55, vit: 0.25, ene: 1.00, stm: 0.25 },
+      { id: 'cleric', name: 'Cleric (Ki + Vida)', str: 0.25, skp: 0.25, pwr: 1.00, res: 0.55, vit: 1.00, ene: 0.55, stm: 0.25 }
+    ];
+
+    const COMMANDS = [
+      { cat: 'Sagas', cmd: '/reset saga', desc: 'Reseta todas as suas sagas para refazer do zero.' },
+      { cat: 'Sagas', cmd: '/reset saga saga_classica', desc: 'Reseta apenas uma saga (saga_classica, saga_z ou saga_gt).' },
+      { cat: 'Sagas', cmd: '/menu', desc: 'Abre o menu principal de interface do servidor.' },
+      { cat: 'Sagas', cmd: '/missoes', desc: 'Abre as missões paralelas (PQs).' },
+      { cat: 'Sagas', cmd: '/sair', desc: 'Sai da missão/arena atual.' },
+      { cat: 'Treino', cmd: '/saladotempo', desc: 'Abre o menu da Sala do Tempo (alias: /saladetempo).' },
+      { cat: 'Treino', cmd: '/zenkai', desc: 'Verifica e evolui seu limite Zenkai (20k / 40k / 100k).' },
+      { cat: 'Treino', cmd: '/autoorb', desc: 'Configura distribuição automática de Orbs/Status.' },
+      { cat: 'Treino', cmd: '/orb', desc: 'Usa/gerencia Orbs de atributos.' },
+      { cat: 'Treino', cmd: '/stats', desc: 'Mostra multiplicadores e resumo dos seus Orbs.' },
+      { cat: 'Economia', cmd: '/mercado', desc: 'Abre o mercado direto entre jogadores.' },
+      { cat: 'Economia', cmd: '/leilao', desc: 'Abre a casa de leilões.' },
+      { cat: 'Economia', cmd: '/vender <preço>', desc: 'Coloca o item da mão à venda no mercado.' },
+      { cat: 'Economia', cmd: '/armazem', desc: 'Retira itens comprados/ganhos no mercado ou pesca.' },
+      { cat: 'Economia', cmd: '/pay <nick> <valor>', desc: 'Transfere Zenis para outro jogador.' },
+      { cat: 'Economia', cmd: '/peixe', desc: 'Abre interface e ranking do DMZPesca.' },
+      { cat: 'Economia', cmd: '/esferas', desc: 'Resgata desejos da Super Esfera do RedZoneComet.' },
+      { cat: 'Social', cmd: '/clan', desc: 'Abre o menu do sistema de Clãs e upgrades PvE.' },
+      { cat: 'Social', cmd: '/warp', desc: 'Abre o menu de teleporte e dimensões.' },
+      { cat: 'Social', cmd: '/correio', desc: 'Abre sua caixa de correio / recompensas.' },
+      { cat: 'Social', cmd: '/vip', desc: 'Mostra informações do seu rank VIP.' },
+      { cat: 'Social', cmd: '/tag', desc: 'Seleciona sua tag exibida na nametag e no chat.' }
+    ];
+
+    let activeSection = 'home';
+    let selectedMove = MOVES[0].id;
+    let selectedCounter = COUNTERS[0].id;
+    let selectedRace = RACES[0].id;
+    let sdtMode = 'solo';
+
+    // Timing game state
+    let timingMode = 'parry';
+    let simRunning = false;
+    let simStartMs = 0;
+    let simAnimId = null;
+    let simHitStartPct = 60;
+    const simDurationMs = 1500;
+    let streak = 0;
+
+    function showSection(id) {
+      activeSection = id;
+      document.querySelectorAll('.wiki-section').forEach(el => {
+        el.classList.toggle('hidden', el.id !== 'sec-' + id);
+      });
+      renderNav();
+      document.getElementById('search-results').classList.add('hidden');
+    }
+
+    function renderNav() {
+      const desk = document.getElementById('desktop-nav');
+      const mob = document.getElementById('mobile-nav');
+      desk.innerHTML = SECTIONS.map(s => {
+        const active = s.id === activeSection;
+        return `<button onclick="showSection('${s.id}')" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors"
+          style="background:${active ? 'var(--primary)' : 'transparent'};color:${active ? 'var(--primary-foreground)' : 'var(--foreground)'};">
+          ${s.label}
+        </button>`;
+      }).join('');
+      mob.innerHTML = SECTIONS.map(s => {
+        const active = s.id === activeSection;
+        return `<button onclick="showSection('${s.id}')" class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors"
+          style="background:${active ? 'var(--primary)' : 'var(--background)'};color:${active ? 'var(--primary-foreground)' : 'var(--foreground)'};border-color:${active ? 'var(--primary)' : 'var(--border)'};">
+          ${s.label}
+        </button>`;
+      }).join('');
+    }
+
+    function setCombatSub(sub) {
+      ['controls', 'counters', 'timing', 'styles'].forEach(t => {
+        document.getElementById('cpanel-' + t).classList.toggle('hidden', t !== sub);
+        const btn = document.getElementById('csub-' + t);
+        const active = t === sub;
+        btn.style.background = active ? 'var(--primary)' : 'var(--secondary)';
+        btn.style.color = active ? 'var(--primary-foreground)' : 'var(--secondary-foreground)';
+      });
+    }
+
+    function renderMoves() {
+      const grid = document.getElementById('moves-grid');
+      grid.innerHTML = MOVES.map(m => {
+        const active = m.id === selectedMove;
+        return `<button onclick="selectedMove='${m.id}';renderMoves()" class="text-left px-2 py-1.5 rounded border text-xs font-semibold truncate"
+          style="background:${active ? 'var(--primary)' : 'var(--background)'};color:${active ? 'var(--primary-foreground)' : 'var(--foreground)'};border-color:${active ? 'var(--primary)' : 'var(--card-border)'};">${m.label}</button>`;
+      }).join('');
+      const m = MOVES.find(x => x.id === selectedMove);
+      document.getElementById('md-title').textContent = m.label;
+      document.getElementById('md-keys').textContent = m.keys;
+      document.getElementById('md-how').textContent = 'Como fazer: ' + m.how;
+      document.getElementById('md-effect').textContent = 'Efeito: ' + m.effect;
+      document.getElementById('md-cost').textContent = m.cost;
+      document.getElementById('md-tip').textContent = 'Dica: ' + m.tip;
+    }
+
+    function renderCounters() {
+      const list = document.getElementById('situations-list');
+      list.innerHTML = COUNTERS.map(c => {
+        const active = c.id === selectedCounter;
+        return `<button onclick="selectedCounter='${c.id}';renderCounters()" class="px-2 py-1.5 rounded border text-xs font-semibold truncate"
+          style="background:${active ? 'var(--primary)' : 'var(--background)'};color:${active ? 'var(--primary-foreground)' : 'var(--foreground)'};border-color:${active ? 'var(--primary)' : 'var(--card-border)'};">${c.label}</button>`;
+      }).join('');
+      const c = COUNTERS.find(x => x.id === selectedCounter);
+      document.getElementById('cd-title').textContent = c.title;
+      document.getElementById('cd-keys').textContent = c.keys;
+      document.getElementById('cd-answer').textContent = c.answer;
+      document.getElementById('cd-why').textContent = c.why;
+    }
+
+    function getSweetWidthPct() { return (timingMode === 'parry' ? 400 : 200) / simDurationMs * 100; }
+    function setTimingMode(mode) {
+      timingMode = mode;
+      const pBtn = document.getElementById('mode-parry');
+      const sBtn = document.getElementById('mode-super');
+      pBtn.style.background = mode === 'parry' ? 'var(--primary)' : 'var(--background)';
+      pBtn.style.color = mode === 'parry' ? 'var(--primary-foreground)' : 'var(--foreground)';
+      sBtn.style.background = mode === 'super' ? 'var(--primary)' : 'var(--background)';
+      sBtn.style.color = mode === 'super' ? 'var(--primary-foreground)' : 'var(--foreground)';
+      updateSweetSpot();
+    }
+    function updateSweetSpot() {
+      const w = getSweetWidthPct();
+      document.getElementById('sweet-spot').style.left = simHitStartPct + '%';
+      document.getElementById('sweet-spot').style.width = w + '%';
+      document.getElementById('sweet-border').style.left = simHitStartPct + '%';
+      document.getElementById('sweet-border').style.width = w + '%';
+    }
+    function startTimingRound() {
+      if (simAnimId) cancelAnimationFrame(simAnimId);
+      simHitStartPct = 46 + Math.random() * 24;
+      updateSweetSpot();
+      simRunning = true;
+      simStartMs = performance.now();
+      document.getElementById('btn-react').disabled = false;
+      const r = document.getElementById('timing-result');
+      r.textContent = 'Golpe vindo...'; r.style.color = 'var(--warning)';
+      function step(now) {
+        if (!simRunning) return;
+        const pct = ((now - simStartMs) / simDurationMs) * 100;
+        if (pct >= 100) { document.getElementById('cursor').style.left = '99%'; finishRound(false, 'Tarde demais!'); return; }
+        document.getElementById('cursor').style.left = pct + '%';
+        simAnimId = requestAnimationFrame(step);
+      }
+      simAnimId = requestAnimationFrame(step);
+    }
+    function reactTiming() {
+      if (!simRunning) return;
+      const pct = ((performance.now() - simStartMs) / simDurationMs) * 100;
+      const end = simHitStartPct + getSweetWidthPct();
+      if (pct >= simHitStartPct && pct <= end) finishRound(true, timingMode === 'parry' ? 'PERFECT PARRY / Z-VANISH!' : 'SUPER COUNTER!');
+      else if (pct < simHitStartPct) finishRound(false, 'Cedo demais!');
+      else finishRound(false, 'Tarde demais!');
+    }
+    function finishRound(won, msg) {
+      simRunning = false;
+      if (simAnimId) cancelAnimationFrame(simAnimId);
+      document.getElementById('btn-react').disabled = true;
+      streak = won ? streak + 1 : 0;
+      document.getElementById('streak-val').textContent = streak;
+      const r = document.getElementById('timing-result');
+      r.textContent = msg; r.style.color = won ? 'var(--success)' : 'var(--error)';
+    }
+
+    function renderRaces() {
+      const sel = document.getElementById('race-selector');
+      sel.innerHTML = RACES.map(r => {
+        const active = r.id === selectedRace;
+        return `<button onclick="selectedRace='${r.id}';renderRaces()" class="px-2.5 py-2 rounded-lg border text-xs font-semibold transition-colors"
+          style="background:${active ? 'var(--primary)' : 'var(--background)'};color:${active ? 'var(--primary-foreground)' : 'var(--foreground)'};border-color:${active ? 'var(--primary)' : 'var(--card-border)'};">${r.name}</button>`;
+      }).join('');
+      const r = RACES.find(x => x.id === selectedRace);
+      document.getElementById('race-detail').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold">${r.name}</h3>
+          <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--success)] border border-[var(--border)] font-semibold">${r.badge}</span>
+        </div>
+        <p class="text-xs text-[var(--foreground)]">${r.verdict}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <div class="p-2.5 rounded bg-[var(--card)] border border-[var(--border)]"><strong>Passiva DMZ:</strong> <span class="text-[var(--muted-foreground)]">${r.racialDmz}</span></div>
+          <div class="p-2.5 rounded bg-[var(--card)] border border-[var(--border)]"><strong>Passiva Custom:</strong> <span class="text-[var(--muted-foreground)]">${r.customPassive}</span></div>
+        </div>
+        <div class="text-xs"><strong>Classe Recomendada:</strong> <span class="font-mono text-[var(--primary)]">${r.build}</span></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-1.5 pr-2">Forma</th><th class="py-1.5 px-2">STR</th><th class="py-1.5 px-2">SKP</th><th class="py-1.5 px-2">PWR</th><th class="py-1.5 px-2">DEF</th><th class="py-1.5 px-2">Drain Ki</th><th class="py-1.5 pl-2">AtkSpd</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)] font-mono">
+              ${r.forms.map(f => `<tr><td class="py-1.5 pr-2 font-sans font-medium">${f[0]}</td><td class="py-1.5 px-2">${f[1]}</td><td class="py-1.5 px-2">${f[2]}</td><td class="py-1.5 px-2">${f[3]}</td><td class="py-1.5 px-2">${f[4]}</td><td class="py-1.5 px-2">${f[5]}</td><td class="py-1.5 pl-2">${f[6]}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function initCalc() {
+      const sel = document.getElementById('calc-class');
+      sel.innerHTML = CLASSES.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      updateCalc();
+    }
+
+    function calcStat(base, m, form) {
+      if (base <= 0) return 0;
+      const eff = base * (1.0 + 0.22 * Math.pow(base / 1000.0, 0.45) * m);
+      return Math.round(eff * form);
+    }
+
+    function updateCalc() {
+      const cls = CLASSES.find(c => c.id === document.getElementById('calc-class').value);
+      const base = parseInt(document.getElementById('calc-base').value, 10);
+      const form = parseFloat(document.getElementById('calc-form').value);
+      document.getElementById('calc-base-lbl').textContent = base.toLocaleString('pt-BR');
+      document.getElementById('calc-form-lbl').textContent = form.toFixed(2) + 'x';
+      const posturaEff = base * (1 + 0.22 * Math.pow(base / 1000, 0.45) * ((cls.vit + cls.res) / 2));
+      const multPostura = Math.min(650 / 150, 1 + 0.62 * Math.log10(1 + (posturaEff * 0.65 + posturaEff * 0.55) * 0.85));
+      const maxPosture = Math.min(650, Math.round(150 * multPostura));
+
+      const cards = [
+        ['STR Efetivo', calcStat(base, cls.str, form).toLocaleString('pt-BR'), `peso m=${cls.str}`],
+        ['SKP Efetivo', calcStat(base, cls.skp, form).toLocaleString('pt-BR'), `peso m=${cls.skp}`],
+        ['PWR Efetivo', calcStat(base, cls.pwr, form).toLocaleString('pt-BR'), `peso m=${cls.pwr}`],
+        ['Postura Máx', maxPosture + ' / 650', 'VIT+RES ImpactCombat']
+      ];
+      document.getElementById('calc-output').innerHTML = cards.map(c => `
+        <div class="p-2.5 rounded bg-[var(--card)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">${c[0]}</div>
+          <div class="font-bold font-mono text-sm text-[var(--primary)]">${c[1]}</div>
+          <div class="text-[var(--muted-foreground)]">${c[2]}</div>
+        </div>
+      `).join('');
+    }
+
+    function setSdtMode(mode) {
+      sdtMode = mode;
+      const soloB = document.getElementById('sdt-solo-btn');
+      const duoB = document.getElementById('sdt-duo-btn');
+      soloB.style.background = mode === 'solo' ? 'var(--primary)' : 'var(--background)';
+      soloB.style.color = mode === 'solo' ? 'var(--primary-foreground)' : 'var(--foreground)';
+      duoB.style.background = mode === 'duo' ? 'var(--primary)' : 'var(--background)';
+      duoB.style.color = mode === 'duo' ? 'var(--primary-foreground)' : 'var(--foreground)';
+
+      const rows = mode === 'solo'
+        ? [['15 minutos', '5.000 Zenis', '1.5x Ki Regen'], ['30 minutos', '10.000 Zenis', '3.0x Ki Regen'], ['60 minutos', '18.000 Zenis', '5.0x Ki Regen']]
+        : [['15 minutos', '7.000 Zenis', '1.5x Ki Regen'], ['30 minutos', '14.000 Zenis', '3.0x Ki Regen'], ['60 minutos', '25.000 Zenis', '5.0x Ki Regen']];
+      const extra = mode === 'solo'
+        ? '<strong>Maestria contra Sombra:</strong> +5 XP por hit, +150 Maestria por fase (Normal, Special, Ultimate, Survive, Counter) e +1.000 Maestria ao derrotar a Sombra.'
+        : '<strong>Treino em Dupla:</strong> +80 XP por objetivo concluído em equipe (dano percentual de 5% e respawn ao atingir 1% de HP).';
+
+      document.getElementById('sdt-content').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+          ${rows.map(r => `
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+              <div class="font-bold">${r[0]}</div>
+              <div class="font-mono text-[var(--warning)]">${r[1]}</div>
+              <div class="font-mono text-[var(--success)]">${r[2]}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs">${extra}</div>
+      `;
+    }
+
+    function copyCmd(txt, el) {
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      const prev = el.textContent;
+      el.textContent = 'Copiado!';
+      setTimeout(() => { el.textContent = prev; }, 900);
+    }
+
+    function renderCommands() {
+      const cat = document.getElementById('cmd-cat').value;
+      const list = COMMANDS.filter(c => cat === 'all' || c.cat === cat);
+      document.getElementById('cmd-list').innerHTML = list.map(c => `
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] flex items-start justify-between gap-2">
+          <div>
+            <div class="font-mono font-bold text-[var(--primary)]">${c.cmd}</div>
+            <div class="text-[var(--muted-foreground)]">${c.desc}</div>
+          </div>
+          <button onclick="copyCmd('${c.cmd}', this)" class="shrink-0 px-2 py-1 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Copiar</button>
+        </div>
+      `).join('');
+    }
+
+    // Global Search across races, moves, commands, sections
+    const SEARCH_INDEX = [
+      ...RACES.map(r => ({ label: `Raça: ${r.name} (${r.badge})`, sec: 'races', fn: () => { selectedRace = r.id; renderRaces(); } })),
+      ...MOVES.map(m => ({ label: `Combate: ${m.label} [${m.keys}]`, sec: 'combat', fn: () => { selectedMove = m.id; renderMoves(); setCombatSub('controls'); } })),
+      ...COMMANDS.map(c => ({ label: `Comando: ${c.cmd} — ${c.desc}`, sec: 'commands', fn: () => { document.getElementById('cmd-cat').value = 'all'; renderCommands(); } })),
+      { label: 'Sala do Tempo (/saladotempo, custos e maestria)', sec: 'saladotempo', fn: () => {} },
+      { label: 'RedZoneComet (/esferas, 60 min, Super Esfera)', sec: 'combat', fn: () => setCombatSub('styles') },
+      { label: 'Zenkai (Cap 20k / 40k / 100k) & Calculadora', sec: 'classes', fn: () => {} },
+      { label: 'Sagas (Clássica, Z, GT, Kaioshin 3D [V], /reset saga)', sec: 'sagas', fn: () => {} }
+    ];
+
+    function handleSearch(q) {
+      const box = document.getElementById('search-results');
+      const term = (q || '').trim().toLowerCase();
+      if (!term) { box.classList.add('hidden'); return; }
+      const hits = SEARCH_INDEX.filter(i => i.label.toLowerCase().includes(term)).slice(0, 8);
+      if (!hits.length) {
+        box.innerHTML = '<div class="p-2.5 text-xs text-[var(--muted-foreground)]">Nenhum resultado encontrado.</div>';
+      } else {
+        box.innerHTML = hits.map((h, idx) => `<button data-idx="${idx}" class="search-hit w-full text-left px-3 py-2 text-xs hover:bg-[var(--secondary)] border-b border-[var(--card-border)] last:border-0">${h.label}</button>`).join('');
+        box.querySelectorAll('.search-hit').forEach((btn, idx) => {
+          btn.onclick = () => {
+            showSection(hits[idx].sec);
+            hits[idx].fn();
+          };
+        });
+      }
+      box.classList.remove('hidden');
+    }
+
+    renderNav();
+    setCombatSub('controls');
+    renderMoves();
+    renderCounters();
+    setTimingMode('parry');
+    renderRaces();
+    initCalc();
+    setSdtMode('solo');
+    renderCommands();
+  </script>
+</body>
+</html>

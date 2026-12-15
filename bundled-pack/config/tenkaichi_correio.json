@@ -1,0 +1,22 @@
+{
+  "broadcasts": [
+    {
+      "broadcastId": "e4143c20",
+      "sender": "alogerf",
+      "title": "Aviso do Servidor",
+      "body": "oi",
+      "timestampMs": 1795489020970,
+      "rewardItemId": "",
+      "rewardCount": 0,
+      "rewardNbtSnbt": ""
+    }
+  ],
+  "deliveredBroadcasts": {
+    "bcb9a996-c11d-4a90-a2a0-ead7526fa789": [
+      "e4143c20"
+    ]
+  },
+  "inboxes": {
+    "bcb9a996-c11d-4a90-a2a0-ead7526fa789": []
+  }
+}

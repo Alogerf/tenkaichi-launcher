@@ -1,0 +1,139 @@
+{
+  "id": "clan_upgrade",
+  "title": "&8⚔ &6&lUpgrades do Clan &8⚔",
+  "rows": 6,
+  "locked": true,
+  "items": [
+
+    {
+      "slot": 4,
+      "item": "minecraft:shield",
+      "name": "&6&l%clan_name% &7[%clan_tag_colored%&7]",
+      "lore": [
+        "&8▸ &7Nível: &e&lNível %clan_level%",
+        "&8▸ &7Membros: &f%clan_members%&7/&f%clan_max_members%",
+        "&8▸ &7Cargo: &f%clan_rank%",
+        "&8▸ &7Dono: &f%clan_owner%",
+        "",
+        "&8Use os botões abaixo para",
+        "&8evoluir o seu clan."
+      ],
+      "decorative": true
+    },
+
+    {
+      "slot": 29,
+      "item": "minecraft:experience_bottle",
+      "name": "&a&l⬆ UPAR NÍVEL DO CLAN",
+      "lore": [
+        "&7Aumenta o nível geral do clan.",
+        "&7Clans de maior nível têm mais",
+        "&7benefícios e prestígio.",
+        "",
+        "&fRequisitos para o próximo nível:",
+        "&8 ├ &eNível 2: &f5 membros &8+ &f$20,000 &7riqueza total",
+        "&8 ├ &eNível 3: &f10 membros &8+ &f$50,000 &7riqueza total",
+        "&8 ├ &eNível 4: &f15 membros &8+ &f$100,000 &7riqueza total",
+        "&8 └ &eNível 5: &f20 membros &8+ &f$250,000 &7riqueza total",
+        "",
+        "&8⚠ &7A riqueza total é a soma do saldo",
+        "&7de todos os membros &fonline&7.",
+        "",
+        "&8⚠ &7Apenas o &fdono&7 do clan pode upar.",
+        "",
+        "&a▶ &fClique para tentar upar o nível!"
+      ],
+      "actions": [
+        { "type": "CLOSE_MENU", "value": "" },
+        { "type": "COMMAND_AS_PLAYER", "value": "clan upgrade level" }
+      ]
+    },
+
+    {
+      "slot": 33,
+      "item": "minecraft:player_head",
+      "name": "&b&l👥 AUMENTAR LIMITE DE MEMBROS",
+      "lore": [
+        "&7Compra um pacote de &f+5 slots&7 de",
+        "&7membros para o seu clan.",
+        "",
+        "&fCusto por pacote &8(baseado no nível do clan)&f:",
+        "&8 ├ &eNível 1: &f$7,500",
+        "&8 ├ &eNível 2: &f$10,000",
+        "&8 ├ &eNível 3: &f$15,000",
+        "&8 └ &eNível 4+: &f$20,000",
+        "",
+        "&7Limite atual: &f%clan_members%&7/&f%clan_max_members%",
+        "",
+        "&8⚠ &7Apenas o &fdono&7 do clan pode comprar.",
+        "",
+        "&b▶ &fClique para comprar +5 slots!"
+      ],
+      "actions": [
+        { "type": "CLOSE_MENU", "value": "" },
+        { "type": "COMMAND_AS_PLAYER", "value": "clan upgrade max_members" }
+      ]
+    },
+
+    {
+      "slot": 49,
+      "item": "minecraft:arrow",
+      "name": "&7&l« FECHAR",
+      "lore": [ "&7Fecha este menu." ],
+      "actions": [
+        { "type": "CLOSE_MENU", "value": "" }
+      ]
+    },
+
+    { "slot": 0,  "item": "minecraft:gray_stained_glass_pane",  "name": "&r", "lore": [], "decorative": true },
+    { "slot": 1,  "item": "minecraft:gray_stained_glass_pane",  "name": "&r", "lore": [], "decorative": true },
+    { "slot": 2,  "item": "minecraft:gray_stained_glass_pane",  "name": "&r", "lore": [], "decorative": true },
+    { "slot": 3,  "item": "minecraft:gray_stained_glass_pane",  "name": "&r", "lore": [], "decorative": true },
+    { "slot": 5,  "item": "minecraft:gray_stained_glass_pane",  "name": "&r", "lore": [], "decorative": true },
+    { "slot": 6,  "item": "minecraft:gray_stained_glass_pane",  "name": "&r", "lore": [], "decorative": true },
+    { "slot": 7,  "item": "minecraft:gray_stained_glass_pane",  "name": "&r", "lore": [], "decorative": true },
+    { "slot": 8,  "item": "minecraft:gray_stained_glass_pane",  "name": "&r", "lore": [], "decorative": true },
+    { "slot": 9,  "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 17, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 18, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 26, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 27, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 35, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 36, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 44, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 45, "item": "minecraft:gold_block", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 46, "item": "minecraft:gold_block", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 47, "item": "minecraft:gold_block", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 48, "item": "minecraft:gold_block", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 50, "item": "minecraft:gold_block", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 51, "item": "minecraft:gold_block", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 52, "item": "minecraft:gold_block", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 53, "item": "minecraft:gold_block", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 10, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 11, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 12, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 13, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 14, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 15, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 16, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 19, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 20, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 21, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 22, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 23, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 24, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 25, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 28, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 30, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 31, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 32, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 34, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 37, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 38, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 39, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 40, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 41, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 42, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true },
+    { "slot": 43, "item": "minecraft:black_stained_glass_pane", "name": "&r", "lore": [], "decorative": true }
+  ]
+}

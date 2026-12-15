@@ -1,0 +1,14 @@
+
+[cinematic]
+	#Proporção da altura de cada barra de letterbox (padrão 0.115 = 11.5%)
+	#Range: 0.05 ~ 0.35
+	letterboxBarRatio = 0.115
+	#Ocultar HUD durante cutscenes e letterbox ativo
+	hideHudDuringCinema = true
+	#Habilitar tremor de câmera cinematográfico
+	cameraShakeEnabled = true
+	#Desativar pós-processamento de tela cheia se um shaderpack externo (Oculus/Iris) estiver em uso
+	disablePostWhenShaderpack = true
+	#Ativar modo ambiente cinematográfico contínuo com calibração Warriors quando nenhum shaderpack externo estiver em uso
+	ambientGradeEnabled = true
+

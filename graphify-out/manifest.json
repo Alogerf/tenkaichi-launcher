@@ -1,0 +1,3260 @@
+{
+  "bundled-pack/config/addon_sala_do_tempo.json": {
+    "mtime": 1791078773.8111506,
+    "seen": 1795817482.781395,
+    "ast_hash": "03b2ae5ebf6861871e7d61ff069a2d23",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/addon_zenkai.json": {
+    "mtime": 1791078773.805915,
+    "seen": 1795817482.7814033,
+    "ast_hash": "656dd18c03ee1cb1b71294ddc1552baf",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/customgui/menus/clan_upgrade.json": {
+    "mtime": 1791078811.8015168,
+    "seen": 1795817482.781407,
+    "ast_hash": "2c9f86224730cf64fe7628fee2176e42",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/customgui/menus/colors.json": {
+    "mtime": 1791078811.8014503,
+    "seen": 1795817482.7814095,
+    "ast_hash": "a2fee34d5d5e9c8fa768b54aa2d69789",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/customgui/menus/cores.json": {
+    "mtime": 1791078811.8013918,
+    "seen": 1795817482.781412,
+    "ast_hash": "d1bc27955388627a32417d263c60d25b",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/customgui/menus/skins_cosmetics.json": {
+    "mtime": 1791078811.801312,
+    "seen": 1795817482.7814133,
+    "ast_hash": "34d4f63f160caae429ce9a97581d3354",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/customgui/menus/skins_main.json": {
+    "mtime": 1791078811.8011167,
+    "seen": 1795817482.7814155,
+    "ast_hash": "10271c2fbb3456aafb6f060a6a92c163",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/customgui/sagas/dialogs/freeza_boss.json": {
+    "mtime": 1791078811.805276,
+    "seen": 1795817482.7814167,
+    "ast_hash": "df091495900e10bc95283006b4cd89e9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/customgui/sagas/dialogs/kaioshin_intro.json": {
+    "mtime": 1795572641.6508045,
+    "seen": 1795817482.7814178,
+    "ast_hash": "15fe9a0905a489f23173dd4a3648eafa",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/customgui/sagas/menus/saga_list.json": {
+    "mtime": 1791078811.805311,
+    "seen": 1795817482.781419,
+    "ast_hash": "9f9e43ba62ccba3225d6cfe88c6dc90e",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dmz_custom_passives/race_passives.json": {
+    "mtime": 1795558464.2079024,
+    "seen": 1795817482.7814202,
+    "ast_hash": "918901624f2f4dfdbc135a5136e7bad1",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dmz_layers/examples.json": {
+    "mtime": 1791078773.8469148,
+    "seen": 1795817482.781422,
+    "ast_hash": "de3e56b1bb8bdf75444193ff42d727a9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/combat.json": {
+    "mtime": 1795201159.2452753,
+    "seen": 1795817482.781423,
+    "ast_hash": "de2adb61cf1dbe90984565d44d66f4a9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/entities.json": {
+    "mtime": 1795201159.427275,
+    "seen": 1795817482.7814243,
+    "ast_hash": "f3c4e7810f31b1b710b7a6678c6816cc",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/forms/kaioken.json": {
+    "mtime": 1795201159.5552747,
+    "seen": 1795817482.7814255,
+    "ast_hash": "ae4f1c356ae54cc3ad2589266832a190",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/forms/ultimate.json": {
+    "mtime": 1795201159.5562747,
+    "seen": 1795817482.7814264,
+    "ast_hash": "9d0056190ecf0363b536eaa2f6316a1a",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/forms/ultraego.json": {
+    "mtime": 1795567976.4385388,
+    "seen": 1795817482.7814276,
+    "ast_hash": "7370bb50d40b63e502542b5d1b8491ba",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/forms/ultrainstinct.json": {
+    "mtime": 1795567976.4405386,
+    "seen": 1795817482.7814288,
+    "ast_hash": "64d23b025b0f2126393211b0975b3c39",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/general-server.json": {
+    "mtime": 1795568857.9872026,
+    "seen": 1795817482.7814298,
+    "ast_hash": "699c019b5e2e18d4a260f665f9807c15",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/general-user.json": {
+    "mtime": 1795640997.2514048,
+    "seen": 1795817482.7814307,
+    "ast_hash": "dea163b09d9bd7e1cabc7e39847f8515",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/hud_layout.json": {
+    "mtime": 1795460754.1965203,
+    "seen": 1795817482.781432,
+    "ast_hash": "e106c20b3b98160d95e8ebacb755c99d",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/combat.json": {
+    "mtime": 1791084808.4726708,
+    "seen": 1795817482.781433,
+    "ast_hash": "3d2b4c5e3c07ab0f15d4b157e9d458f4",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/entities.json": {
+    "mtime": 1791078769.9819407,
+    "seen": 1795817482.7814348,
+    "ast_hash": "2016ca3bca22f1457258fddc146b0b4b",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/forms/kaioken.json": {
+    "mtime": 1791078770.0199406,
+    "seen": 1795817482.7814364,
+    "ast_hash": "4b44f1b066129c0866479f011251b61b",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/forms/ultimate.json": {
+    "mtime": 1791078770.0199406,
+    "seen": 1795817482.7814374,
+    "ast_hash": "f19d841882a9886d9829910973982d7c",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/general-server.json": {
+    "mtime": 1791078769.805942,
+    "seen": 1795817482.7814384,
+    "ast_hash": "2c98659301a91c04e00e2e41d63b21cb",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/general-user.json": {
+    "mtime": 1791078769.7609422,
+    "seen": 1795817482.7814398,
+    "ast_hash": "1d529548ee888edd1066ba6514d2c790",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/bioandroid/character.json": {
+    "mtime": 1791078770.0119405,
+    "seen": 1795817482.781441,
+    "ast_hash": "ae01b37acd48c2757b0ad807fd4034a9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/bioandroid/forms/bioevolution.json": {
+    "mtime": 1791078770.0139406,
+    "seen": 1795817482.7814424,
+    "ast_hash": "551c1bbec7359484ba580f81932a76eb",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/bioandroid/forms/legendaryforms.json": {
+    "mtime": 1791078770.0139406,
+    "seen": 1795817482.7814436,
+    "ast_hash": "42b07f2c3b09d6b98de7d0a1cc2cc239",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/bioandroid/stats.json": {
+    "mtime": 1791078770.0129406,
+    "seen": 1795817482.7814445,
+    "ast_hash": "3e7ba5730a01f167771557f582e26dd2",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/frostdemon/character.json": {
+    "mtime": 1791078770.0089407,
+    "seen": 1795817482.7814457,
+    "ast_hash": "6275fe41e9ec3b81601339710549cc5e",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/frostdemon/forms/evolutionforms.json": {
+    "mtime": 1791078770.0109406,
+    "seen": 1795817482.7814467,
+    "ast_hash": "45232aff1b9c1694a45be79968efa04d",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/frostdemon/forms/legendaryforms.json": {
+    "mtime": 1791078770.0109406,
+    "seen": 1795817482.7814476,
+    "ast_hash": "195b97dd23d7123ce3ef255293b3107c",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/frostdemon/stats.json": {
+    "mtime": 1791078770.0099406,
+    "seen": 1795817482.7814488,
+    "ast_hash": "3e7ba5730a01f167771557f582e26dd2",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/human/character.json": {
+    "mtime": 1791078769.9849408,
+    "seen": 1795817482.78145,
+    "ast_hash": "80f1d83f3481a62419d43844496434fc",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/human/forms/androidforms.json": {
+    "mtime": 1791078769.9989407,
+    "seen": 1795817482.781451,
+    "ast_hash": "9709ad5dd1d7474d32bb98858115f3f1",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/human/forms/legendaryforms.json": {
+    "mtime": 1791078769.9979408,
+    "seen": 1795817482.781452,
+    "ast_hash": "f4c78868be4323e9bcc47fdac24aae74",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/human/forms/superforms.json": {
+    "mtime": 1791078769.9989407,
+    "seen": 1795817482.7814531,
+    "ast_hash": "f975d012355ae7933ab3f5e6c5916e58",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/human/stats.json": {
+    "mtime": 1791078769.9889407,
+    "seen": 1795817482.781454,
+    "ast_hash": "3e7ba5730a01f167771557f582e26dd2",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/majin/character.json": {
+    "mtime": 1791078770.0149405,
+    "seen": 1795817482.7814553,
+    "ast_hash": "e3a2d99f84f62409762a4499ae476a58",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/majin/forms/legendaryforms.json": {
+    "mtime": 1791078770.0169406,
+    "seen": 1795817482.7814565,
+    "ast_hash": "fe8dd631137291695c86c96802261425",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/majin/forms/pureforms.json": {
+    "mtime": 1791078770.0179405,
+    "seen": 1795817482.7814577,
+    "ast_hash": "94b145e756a35b87d74c7bd1cfeeabbe",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/majin/stats.json": {
+    "mtime": 1791078770.0159407,
+    "seen": 1795817482.7814598,
+    "ast_hash": "3e7ba5730a01f167771557f582e26dd2",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/namekian/character.json": {
+    "mtime": 1791078770.0049407,
+    "seen": 1795817482.781461,
+    "ast_hash": "9de0fbeded61479253cc2bc89d881002",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/namekian/forms/legendaryforms.json": {
+    "mtime": 1791078770.0069406,
+    "seen": 1795817482.781462,
+    "ast_hash": "9a9c3a0feae2feebf14b6e7a59e97c26",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/namekian/forms/superforms.json": {
+    "mtime": 1791078770.0079405,
+    "seen": 1795817482.7814631,
+    "ast_hash": "6f8675bcaecb2250be345bfdf770780b",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/namekian/stats.json": {
+    "mtime": 1791078770.0059407,
+    "seen": 1795817482.7814643,
+    "ast_hash": "3e7ba5730a01f167771557f582e26dd2",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/saiyan/character.json": {
+    "mtime": 1791078770.0009406,
+    "seen": 1795817482.7814653,
+    "ast_hash": "66de956b8856ebb6fe873d1b5a606e63",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/saiyan/forms/legendaryforms.json": {
+    "mtime": 1791078770.0029407,
+    "seen": 1795817482.7814665,
+    "ast_hash": "dd0b35b2644c15842adde6cab041b119",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/saiyan/forms/oozaru.json": {
+    "mtime": 1791078770.0039406,
+    "seen": 1795817482.7814674,
+    "ast_hash": "d1abf194fdfd64d451eb1caf10792455",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/saiyan/forms/ssgrades.json": {
+    "mtime": 1791078770.0039406,
+    "seen": 1795817482.7814686,
+    "ast_hash": "14e03fefe770cb77388f322bef3debba",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/saiyan/forms/supersaiyan.json": {
+    "mtime": 1791078770.0039406,
+    "seen": 1795817482.78147,
+    "ast_hash": "2a54c1cc35d160f46da21282da2c6ad6",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/races/saiyan/stats.json": {
+    "mtime": 1791078770.0019407,
+    "seen": 1795817482.781471,
+    "ast_hash": "3e7ba5730a01f167771557f582e26dd2",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/skills.json": {
+    "mtime": 1791078769.8849413,
+    "seen": 1795817482.781472,
+    "ast_hash": "9e258f1e3c760929aca31039ed50122a",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/techniques.json": {
+    "mtime": 1791078769.8969414,
+    "seen": 1795817482.781473,
+    "ast_hash": "5f2aa1dbeec4b41589c85ff16e17d6c7",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/oldBackup/training.json": {
+    "mtime": 1791078769.8749416,
+    "seen": 1795817482.781474,
+    "ast_hash": "7178186df3d43f6721963eaff0404811",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/bioandroid/character.json": {
+    "mtime": 1795201159.5192747,
+    "seen": 1795817482.7814753,
+    "ast_hash": "9c03dd744f878c9f7e6c990dc036d8f9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/bioandroid/forms/bioevolution.json": {
+    "mtime": 1795201159.5352747,
+    "seen": 1795817482.7814763,
+    "ast_hash": "5bf39ce72f120d88d988f7cc152f5bb6",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/bioandroid/forms/legendaryforms.json": {
+    "mtime": 1795201159.5292747,
+    "seen": 1795817482.7814777,
+    "ast_hash": "b3efb43babdb5cc261e9cf5618311774",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/bioandroid/stats.json": {
+    "mtime": 1795201159.5222747,
+    "seen": 1795817482.7814786,
+    "ast_hash": "e5246315cd42b00138e5647e4d946c88",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/frostdemon/character.json": {
+    "mtime": 1795201159.5052748,
+    "seen": 1795817482.7814798,
+    "ast_hash": "45c2136f1eb6d7ba741aa4054c3002c8",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/frostdemon/forms/evolutionforms.json": {
+    "mtime": 1795201159.5172746,
+    "seen": 1795817482.781481,
+    "ast_hash": "466f008d59a88401de477ea1c639510d",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/frostdemon/forms/legendaryforms.json": {
+    "mtime": 1795201159.5142748,
+    "seen": 1795817482.7814822,
+    "ast_hash": "8b1b75bfefe871c1576ac2c0643e56b6",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/frostdemon/stats.json": {
+    "mtime": 1795201159.5082748,
+    "seen": 1795817482.7814832,
+    "ast_hash": "e5246315cd42b00138e5647e4d946c88",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/glind/character.json": {
+    "mtime": 1795201159.5472746,
+    "seen": 1795817482.7814846,
+    "ast_hash": "67bf8f8b3d925e4e0a97101636640acb",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/glind/forms/legendaryforms.json": {
+    "mtime": 1795201159.5492747,
+    "seen": 1795817482.7814856,
+    "ast_hash": "3bc94c2d535f4e78102121335a5fa54d",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/glind/forms/superforms.json": {
+    "mtime": 1795201159.5492747,
+    "seen": 1795817482.7814867,
+    "ast_hash": "00701f6bf047bd2b4e88df3926633351",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/glind/stats.json": {
+    "mtime": 1795201159.5482748,
+    "seen": 1795817482.7814882,
+    "ast_hash": "719b6d7608cf1e7ddbdb288aaa188e70",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/human/character.json": {
+    "mtime": 1795201159.434275,
+    "seen": 1795817482.7814891,
+    "ast_hash": "3370801e777de26fe12e069d979ab734",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/human/forms/androidforms.json": {
+    "mtime": 1795201159.464275,
+    "seen": 1795817482.7814903,
+    "ast_hash": "d1fa86144a1b710d9d495025c097f128",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/human/forms/legendaryforms.json": {
+    "mtime": 1795201159.4562747,
+    "seen": 1795817482.7814915,
+    "ast_hash": "0288bd775cef9d8a3fd015064e0f31cc",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/human/forms/superforms.json": {
+    "mtime": 1795201159.460275,
+    "seen": 1795817482.7814925,
+    "ast_hash": "ce023b13022cfb801998b33b46317329",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/human/stats.json": {
+    "mtime": 1795201159.4392748,
+    "seen": 1795817482.7814934,
+    "ast_hash": "e5246315cd42b00138e5647e4d946c88",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/majin/character.json": {
+    "mtime": 1795201159.5382748,
+    "seen": 1795817482.7814949,
+    "ast_hash": "d3b202c0bd6013d077dd7973e3f2c05a",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/majin/forms/legendaryforms.json": {
+    "mtime": 1795201159.5442746,
+    "seen": 1795817482.7814958,
+    "ast_hash": "d4a931eecb35ce0b2002164a681a0e48",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/majin/forms/pureforms.json": {
+    "mtime": 1795201159.5472746,
+    "seen": 1795817482.781497,
+    "ast_hash": "f1783510b1dafc6dc51527d3b9b4801b",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/majin/stats.json": {
+    "mtime": 1795201159.5402746,
+    "seen": 1795817482.7814982,
+    "ast_hash": "e5246315cd42b00138e5647e4d946c88",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/namekian/character.json": {
+    "mtime": 1795201159.4902747,
+    "seen": 1795817482.7814994,
+    "ast_hash": "3c6fd902f5d5c9ec7b537359e3ad10fc",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/namekian/forms/legendaryforms.json": {
+    "mtime": 1795201159.4992747,
+    "seen": 1795817482.7815006,
+    "ast_hash": "60c01a85f49c6adb8ba8504162f93ef2",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/namekian/forms/superforms.json": {
+    "mtime": 1795201159.5022748,
+    "seen": 1795817482.781502,
+    "ast_hash": "2fe1e17ad2ae3230fbd4d43c62194533",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/namekian/stats.json": {
+    "mtime": 1795201159.4932747,
+    "seen": 1795817482.781503,
+    "ast_hash": "e5246315cd42b00138e5647e4d946c88",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/saiyan/character.json": {
+    "mtime": 1795201159.4662747,
+    "seen": 1795817482.7815042,
+    "ast_hash": "6141f544264254ad0ce24ce6733cc32d",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/saiyan/forms/falseform.json": {
+    "mtime": 1795201159.4782748,
+    "seen": 1795817482.7815053,
+    "ast_hash": "c902c3eeb1d64aac5621aeeec7388af5",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/saiyan/forms/godritual.json": {
+    "mtime": 1795201159.4882748,
+    "seen": 1795817482.7815065,
+    "ast_hash": "c98268c9361ffb4d04fc2480efd598a4",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/saiyan/forms/legendaryforms.json": {
+    "mtime": 1795201159.4782748,
+    "seen": 1795817482.7815077,
+    "ast_hash": "eebb058100716547c4f60965c42cca45",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/saiyan/forms/oozaru.json": {
+    "mtime": 1795201159.4812748,
+    "seen": 1795817482.7815104,
+    "ast_hash": "230e38171ef5dfc75529a2d58ca996aa",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/saiyan/forms/ssgrades.json": {
+    "mtime": 1795201159.4882748,
+    "seen": 1795817482.781512,
+    "ast_hash": "5433ecee5f923f856b2c0e23ec936216",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/saiyan/forms/supersaiyan.json": {
+    "mtime": 1795201159.4852748,
+    "seen": 1795817482.781513,
+    "ast_hash": "88eb5776b9fcc3fa5b22adb3f4df9cfe",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/races/saiyan/stats.json": {
+    "mtime": 1795201159.4692748,
+    "seen": 1795817482.7815142,
+    "ast_hash": "e5246315cd42b00138e5647e4d946c88",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/raids/frieza_invasion.json": {
+    "mtime": 1795201159.5622747,
+    "seen": 1795817482.7815154,
+    "ast_hash": "b925caa174e37336a90c5b7858436acf",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/raids/gomah_assault.json": {
+    "mtime": 1795201159.5632746,
+    "seen": 1795817482.7815166,
+    "ast_hash": "5a44bca35ac86543920e08d2328cb51c",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/raids/red_ribbon_assault.json": {
+    "mtime": 1795201159.5642745,
+    "seen": 1795817482.7815177,
+    "ast_hash": "07e5223a9580bcc620898ad0b19a4afd",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/raids/saiyan_assault.json": {
+    "mtime": 1795201159.5632746,
+    "seen": 1795817482.781519,
+    "ast_hash": "fc5363d6e9a4a0ebc797b2a4cd4f377b",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/skills.json": {
+    "mtime": 1795567976.297539,
+    "seen": 1795817482.7815201,
+    "ast_hash": "af26d3937075d6fa119783916b74743e",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/techniques.json": {
+    "mtime": 1795201159.350275,
+    "seen": 1795817482.7815213,
+    "ast_hash": "f739d519b064f768ec174cd79f29586a",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/tournaments/baba.json": {
+    "mtime": 1795201159.5692747,
+    "seen": 1795817482.7815225,
+    "ast_hash": "9ec2b8f872b15a7cb96f8d838a7b9c3e",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/tournaments/budokai.json": {
+    "mtime": 1795201159.5702746,
+    "seen": 1795817482.7815237,
+    "ast_hash": "49d70f3eaf1f9e8651de4cdb336b7f3c",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/tournaments/cell.json": {
+    "mtime": 1795201159.5702746,
+    "seen": 1795817482.7815247,
+    "ast_hash": "db41d192ac2b905bcd875be6479c753f",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/tournaments/otherworld.json": {
+    "mtime": 1795201159.5702746,
+    "seen": 1795817482.7815259,
+    "ast_hash": "76a64fb35e43ecff867074f000cf2ab0",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonminez/training.json": {
+    "mtime": 1795201159.2922752,
+    "seen": 1795817482.781527,
+    "ast_hash": "f511f2994b8f9ea7bf2217e9ea61fd9c",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_01_inicio.json": {
+    "mtime": 1795710551.3510547,
+    "seen": 1795817482.781528,
+    "ast_hash": "2def9605ad2d13ed215d886cd73a11fe",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_02_pilaf.json": {
+    "mtime": 1795710551.35109,
+    "seen": 1795817482.7815294,
+    "ast_hash": "9e94b63f78f1ce237b550b08c2e118b1",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_03_treino.json": {
+    "mtime": 1795710551.351108,
+    "seen": 1795817482.7815304,
+    "ast_hash": "6910708b003da68d968e5859b61619ee",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_04_torneio21.json": {
+    "mtime": 1795710551.3511205,
+    "seen": 1795817482.7815316,
+    "ast_hash": "9334af68cd41950792e769b2efe5d2d8",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_05_muscle.json": {
+    "mtime": 1795710551.3511333,
+    "seen": 1795817482.7815328,
+    "ast_hash": "7a3cc5b5a51eb680a35685829c91cf8e",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_06_redribbon.json": {
+    "mtime": 1795710551.3511477,
+    "seen": 1795817482.7815337,
+    "ast_hash": "23b7121233c8942678b349dcad92b139",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_07_taopai.json": {
+    "mtime": 1795710551.3511658,
+    "seen": 1795817482.7815347,
+    "ast_hash": "796e2435bc4ce7c7f37711346ecf8311",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_08_uranai.json": {
+    "mtime": 1795710551.3511782,
+    "seen": 1795817482.781536,
+    "ast_hash": "c9744144ff08fbfdeecd74ff5af13580",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_09_daimaoh.json": {
+    "mtime": 1795710551.3511915,
+    "seen": 1795817482.781537,
+    "ast_hash": "9861451b44b3ab55512576b760600d4c",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_10_kami.json": {
+    "mtime": 1795710551.3512056,
+    "seen": 1795817482.781538,
+    "ast_hash": "fc0bddf1c2145e730d57da54f4b516cc",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dragonnpcs/pq_arenas.json": {
+    "mtime": 1795662280.4456062,
+    "seen": 1795817482.7815394,
+    "ast_hash": "c6e734a0ca871cfc39510babe90d8f16",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/dynamic_fps.json": {
+    "mtime": 1791079665.5696502,
+    "seen": 1795817482.7815404,
+    "ast_hash": "8a80554c91d9fca8acb82f023de02f11",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/embeddium-fingerprint.json": {
+    "mtime": 1791078769.8819416,
+    "seen": 1795817482.7815413,
+    "ast_hash": "d9b9a5bf6b2755824cc10a2d07fa9ecb",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/embeddium-options.json": {
+    "mtime": 1795648992.6591733,
+    "seen": 1795817482.7815425,
+    "ast_hash": "79fdcf35a3761767eae55a844ffff8b8",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica.json": {
+    "mtime": 1795649277.8930202,
+    "seen": 1795817482.7815437,
+    "ast_hash": "c40207ecd566b53f2d041d29a54195a6",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_novo_mundo.json": {
+    "mtime": 1795558464.1479976,
+    "seen": 1795817482.781545,
+    "ast_hash": "909c5fc6e45a9192364c7e32ee776ae1",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_novo_mundo_dim_dmzplus_universe_7_deep_space.json": {
+    "mtime": 1792551818.3206468,
+    "seen": 1795817482.7815459,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_novo_mundo_dim_dmzplus_vampa.json": {
+    "mtime": 1791406117.7466218,
+    "seen": 1795817482.7815473,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_novo_mundo_dim_dragonminez_namek.json": {
+    "mtime": 1791417209.420247,
+    "seen": 1795817482.7815483,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_novo_mundo_dim_dragonminez_otherworld.json": {
+    "mtime": 1795291194.8528512,
+    "seen": 1795817482.7815495,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_novo_mundo_dim_minecraft_overworld.json": {
+    "mtime": 1795558464.1459024,
+    "seen": 1795817482.781551,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_sd-br6.blazebr.com_29184.json": {
+    "mtime": 1791931501.7235696,
+    "seen": 1795817482.7815518,
+    "ast_hash": "909c5fc6e45a9192364c7e32ee776ae1",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_sd-br6.blazebr.com_29184_dim_dmzplus_universe_7_deep_space.json": {
+    "mtime": 1791931501.7228289,
+    "seen": 1795817482.7815533,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_sd-br6.blazebr.com_29184_dim_minecraft_overworld.json": {
+    "mtime": 1791931480.4416454,
+    "seen": 1795817482.7815542,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693.json": {
+    "mtime": 1795649277.8241417,
+    "seen": 1795817482.7815552,
+    "ast_hash": "909c5fc6e45a9192364c7e32ee776ae1",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_dragonminez_otherworld.json": {
+    "mtime": 1795569261.7745907,
+    "seen": 1795817482.7815561,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_dragonminez_time_chamber.json": {
+    "mtime": 1795649184.9337146,
+    "seen": 1795817482.7815576,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_minecraft_overworld.json": {
+    "mtime": 1795647568.7185454,
+    "seen": 1795817482.7815585,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_dim_torres.json": {
+    "mtime": 1795568120.9611862,
+    "seen": 1795817482.7815595,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_mundo_saga.json": {
+    "mtime": 1795568151.4403431,
+    "seen": 1795817482.781561,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_redzone.json": {
+    "mtime": 1795563974.4074433,
+    "seen": 1795817482.7815619,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_saga_world.json": {
+    "mtime": 1795570989.7714045,
+    "seen": 1795817482.7815628,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_voidsagas.json": {
+    "mtime": 1795649270.9231892,
+    "seen": 1795817482.7815642,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_voidwarps.json": {
+    "mtime": 1795649277.82302,
+    "seen": 1795817482.7815652,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_warps.json": {
+    "mtime": 1795569358.070286,
+    "seen": 1795817482.7815664,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_warps_certo.json": {
+    "mtime": 1795563983.9703634,
+    "seen": 1795817482.7815676,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/gravitychanger.json": {
+    "mtime": 1795648993.014173,
+    "seen": 1795817482.7815688,
+    "ast_hash": "7f7a532fb685092942e5f8dc4d077526",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/jade/hide-blocks.json": {
+    "mtime": 1791078775.1697693,
+    "seen": 1795817482.7815697,
+    "ast_hash": "da56a1383649dd1ebbbf41d9cfddb0da",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/jade/hide-entities.json": {
+    "mtime": 1791078775.168906,
+    "seen": 1795817482.7815711,
+    "ast_hash": "7b674db14cfdc978fa9786641eec8df6",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/jade/jade.json": {
+    "mtime": 1791078775.9609008,
+    "seen": 1795817482.781572,
+    "ast_hash": "bfdbc8df70932e88399bd6c039163be0",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/jade/plugins.json": {
+    "mtime": 1791078775.1730244,
+    "seen": 1795817482.7815733,
+    "ast_hash": "f99f1eeda46a4842a7fd240362e19d2c",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/jade/sort-order.json": {
+    "mtime": 1791078775.165906,
+    "seen": 1795817482.7815745,
+    "ast_hash": "3c43c6437150579ff89f4b31bb1cec6b",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/mafglib.json": {
+    "mtime": 1795649277.8950906,
+    "seen": 1795817482.7815754,
+    "ast_hash": "d8d1ab2efbaf17749531cb75dc7ad330",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/sdu/generated_lang.json": {
+    "mtime": 1795201173.00825,
+    "seen": 1795817482.7815766,
+    "ast_hash": "8d1641ada9522843a5b494849a0838b5",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/sdu/npcs/example_warrior.json": {
+    "mtime": 1791078811.8096604,
+    "seen": 1795817482.7815778,
+    "ast_hash": "03f80ffa04251628a31cfe9c0186f5f7",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/tenkaichi_auth/accounts.json": {
+    "mtime": 1795558464.2099025,
+    "seen": 1795817482.7815788,
+    "ast_hash": "79b292e019e3c148c2deb092cc2b465f",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/tenkaichi_autostatus.json": {
+    "mtime": 1795558464.2069025,
+    "seen": 1795817482.7815797,
+    "ast_hash": "cacc57cd34553458aefb4b74c99e7c7a",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/tenkaichi_clans.json": {
+    "mtime": 1795558464.2119024,
+    "seen": 1795817482.7815812,
+    "ast_hash": "d0323c49971a3748e9bee5a2ed6f5246",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/tenkaichi_codes.json": {
+    "mtime": 1795558464.2059026,
+    "seen": 1795817482.781582,
+    "ast_hash": "79924ae23ccde11248c25215a3fb661b",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/tenkaichi_correio.json": {
+    "mtime": 1795558464.2029026,
+    "seen": 1795817482.7815833,
+    "ast_hash": "01858694d65a605bb2c312ed2848247d",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/tenkaichi_economy.json": {
+    "mtime": 1795558464.2039025,
+    "seen": 1795817482.7815845,
+    "ast_hash": "dcc896135e933b09c80b06785590a640",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/tenkaichi_market.json": {
+    "mtime": 1795558464.2149024,
+    "seen": 1795817482.7815855,
+    "ast_hash": "be5173aaa2dc035056002821f0b9a721",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/tenkaichi_menu.json": {
+    "mtime": 1795640935.9184458,
+    "seen": 1795817482.7815864,
+    "ast_hash": "2cdff5b82f5a01daa79e4f3da7e188bf",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/tenkaichi_ranks.json": {
+    "mtime": 1795558464.1999025,
+    "seen": 1795817482.7815876,
+    "ast_hash": "a469a2cba6fca7e1dc29b23105fe458e",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/tenkaichi_titles.json": {
+    "mtime": 1795558464.2149024,
+    "seen": 1795817482.7815888,
+    "ast_hash": "2e81b1c1a84946173a40483893db8a0b",
+    "semantic_hash": ""
+  },
+  "bundled-pack/config/tenkaichigeral_autoorb.json": {
+    "mtime": 1795558464.2069025,
+    "seen": 1795817482.78159,
+    "ast_hash": "ef138f763c044225f7f297445fdfdf21",
+    "semantic_hash": ""
+  },
+  "config/tenkaichi.config.json": {
+    "mtime": 1795654156.6251948,
+    "seen": 1795817482.781591,
+    "ast_hash": "f9582a52cf3229ea344c55f7d21f2c06",
+    "semantic_hash": ""
+  },
+  "dist-electron/auth-server/authEngine.js": {
+    "mtime": 1795653672.1934829,
+    "seen": 1795817482.7815921,
+    "ast_hash": "b4f4fce2f9266c35234d0256b2d5b2cc",
+    "semantic_hash": ""
+  },
+  "dist-electron/auth-server/mailer.js": {
+    "mtime": 1795653672.183483,
+    "seen": 1795817482.781593,
+    "ast_hash": "bb70e176147371c977780a2f5523cbad",
+    "semantic_hash": ""
+  },
+  "dist-electron/auth-server/security.js": {
+    "mtime": 1795653672.187483,
+    "seen": 1795817482.7815943,
+    "ast_hash": "e305e1aa1bb8e2fc5d43ff574f2c8e93",
+    "semantic_hash": ""
+  },
+  "dist-electron/auth-server/server.js": {
+    "mtime": 1795653672.205483,
+    "seen": 1795817482.7815955,
+    "ast_hash": "9f861469b64872fbff4d932a547a5ff4",
+    "semantic_hash": ""
+  },
+  "dist-electron/electron/auth/accountStore.js": {
+    "mtime": 1795820053.1398308,
+    "seen": 1795820055.3780334,
+    "ast_hash": "98f616445b28e5c16ec97e438df229aa",
+    "semantic_hash": ""
+  },
+  "dist-electron/electron/auth/localVault.js": {
+    "mtime": 1795820053.1448307,
+    "seen": 1795820055.3780353,
+    "ast_hash": "bebd7072d21ae6595d70435e692d1dde",
+    "semantic_hash": ""
+  },
+  "dist-electron/electron/auth/microsoft.js": {
+    "mtime": 1795820053.1318307,
+    "seen": 1795820055.3780363,
+    "ast_hash": "db5f22f4b8cf7613f5d88d42ca49affb",
+    "semantic_hash": ""
+  },
+  "dist-electron/electron/auth/offline.js": {
+    "mtime": 1795820053.1248307,
+    "seen": 1795820055.3780372,
+    "ast_hash": "fa9527c7e56078d6de051e183e167272",
+    "semantic_hash": ""
+  },
+  "dist-electron/electron/launcher/bundledPackSync.js": {
+    "mtime": 1795820053.1508307,
+    "seen": 1795820055.3780382,
+    "ast_hash": "4c3ce0e8109b8c73adfa6d53390e410b",
+    "semantic_hash": ""
+  },
+  "dist-electron/electron/launcher/gameRunner.js": {
+    "mtime": 1795820053.1798308,
+    "seen": 1795820055.3780396,
+    "ast_hash": "e88030264b7329e9b53ef5a0fbc5ea8a",
+    "semantic_hash": ""
+  },
+  "dist-electron/electron/launcher/javaManager.js": {
+    "mtime": 1795820053.1598308,
+    "seen": 1795820055.3780403,
+    "ast_hash": "edd7a823ac4bbdbaf68e5382bf6a1c6d",
+    "semantic_hash": ""
+  },
+  "dist-electron/electron/launcher/launcherBridge.js": {
+    "mtime": 1795820053.1608307,
+    "seen": 1795820055.3780413,
+    "ast_hash": "1a97d881ee6a24766876f41f7da7c026",
+    "semantic_hash": ""
+  },
+  "dist-electron/electron/launcher/minecraftDownloader.js": {
+    "mtime": 1795820053.1738307,
+    "seen": 1795820055.3780422,
+    "ast_hash": "5fa3a48d6bd419c51cd5b74a732b5f73",
+    "semantic_hash": ""
+  },
+  "dist-electron/electron/main.js": {
+    "mtime": 1795820053.1898308,
+    "seen": 1795820055.378043,
+    "ast_hash": "bfa60ce1e111541f553083cb25d7e214",
+    "semantic_hash": ""
+  },
+  "dist-electron/electron/network/httpClient.js": {
+    "mtime": 1795820053.1548307,
+    "seen": 1795820055.3780437,
+    "ast_hash": "d52c50fd495453fb1bcdcac195766b32",
+    "semantic_hash": ""
+  },
+  "dist-electron/electron/network/serverPing.js": {
+    "mtime": 1795820053.1838307,
+    "seen": 1795820055.3780446,
+    "ast_hash": "49fbe240fd40ac3322bbb035efdd3800",
+    "semantic_hash": ""
+  },
+  "dist-electron/electron/preload.js": {
+    "mtime": 1795820053.1918306,
+    "seen": 1795820055.3780456,
+    "ast_hash": "80a1ebb3263594162a287abf35d21f25",
+    "semantic_hash": ""
+  },
+  "dist-electron/shared/types.js": {
+    "mtime": 1795820053.1208308,
+    "seen": 1795820055.3780465,
+    "ast_hash": "8963201168a2449f79025884824955f2",
+    "semantic_hash": ""
+  },
+  "electron/auth/accountStore.ts": {
+    "mtime": 1795654408.69703,
+    "seen": 1795817482.781622,
+    "ast_hash": "7abe3371138e18f03dd98c847411381e",
+    "semantic_hash": ""
+  },
+  "electron/auth/localVault.ts": {
+    "mtime": 1795654157.753194,
+    "seen": 1795817482.7816231,
+    "ast_hash": "402215e23ee22fc979aecb210802c3df",
+    "semantic_hash": ""
+  },
+  "electron/auth/microsoft.ts": {
+    "mtime": 1795654161.237192,
+    "seen": 1795817482.7816243,
+    "ast_hash": "38b00faf39f53fbac86229a962990b58",
+    "semantic_hash": ""
+  },
+  "electron/auth/offline.ts": {
+    "mtime": 1795654158.8331933,
+    "seen": 1795817482.7816253,
+    "ast_hash": "6b1de476619a9a702a8f70653eba3917",
+    "semantic_hash": ""
+  },
+  "electron/launcher/bundledPackSync.ts": {
+    "mtime": 1795817359.0766623,
+    "seen": 1795817482.7816265,
+    "ast_hash": "2986822c1392d36bc5c4a357d0881458",
+    "semantic_hash": ""
+  },
+  "electron/launcher/gameRunner.ts": {
+    "mtime": 1795820020.9038887,
+    "seen": 1795820055.378052,
+    "ast_hash": "902d6c3f8cef08086f8182f7de9ac1ac",
+    "semantic_hash": ""
+  },
+  "electron/launcher/javaManager.ts": {
+    "mtime": 1795665607.2760246,
+    "seen": 1795817482.7816288,
+    "ast_hash": "dc54187d548f0960d90c52da3112cfac",
+    "semantic_hash": ""
+  },
+  "electron/launcher/launcherBridge.ts": {
+    "mtime": 1795655744.815334,
+    "seen": 1795817482.78163,
+    "ast_hash": "00b1ab13238d8666e112c03e9ff0276d",
+    "semantic_hash": ""
+  },
+  "electron/launcher/minecraftDownloader.ts": {
+    "mtime": 1795817442.1215134,
+    "seen": 1795817482.7816312,
+    "ast_hash": "b819174a8e7f40f5d890e454df5b66a4",
+    "semantic_hash": ""
+  },
+  "electron/main.ts": {
+    "mtime": 1795820026.0078795,
+    "seen": 1795820055.3780563,
+    "ast_hash": "a6b2f820e32be3e919c77042b9a90015",
+    "semantic_hash": ""
+  },
+  "electron/network/httpClient.ts": {
+    "mtime": 1795665603.948027,
+    "seen": 1795817482.7816334,
+    "ast_hash": "1fc309c8e7c80881d4ee2f129c0396f2",
+    "semantic_hash": ""
+  },
+  "electron/network/serverPing.ts": {
+    "mtime": 1795650526.3223307,
+    "seen": 1795817482.7816343,
+    "ast_hash": "8158639d9ba38e6fb0a9180d9999c7ed",
+    "semantic_hash": ""
+  },
+  "electron/preload.ts": {
+    "mtime": 1795654285.3971121,
+    "seen": 1795817482.7816355,
+    "ast_hash": "a949043cf2d1cec2f4734cae04528df9",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1795654154.7091959,
+    "seen": 1795817482.7816367,
+    "ast_hash": "9e664f2512a8a09d4c9295e7834f7b1b",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/addon_sala_do_tempo.json": {
+    "mtime": 1795818666.3625948,
+    "seen": 1795820055.3780603,
+    "ast_hash": "03b2ae5ebf6861871e7d61ff069a2d23",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/addon_zenkai.json": {
+    "mtime": 1795818666.3618884,
+    "seen": 1795820055.3780613,
+    "ast_hash": "656dd18c03ee1cb1b71294ddc1552baf",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/customgui/menus/clan_upgrade.json": {
+    "mtime": 1795818666.4254355,
+    "seen": 1795820055.3780618,
+    "ast_hash": "2c9f86224730cf64fe7628fee2176e42",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/customgui/menus/colors.json": {
+    "mtime": 1795818666.425508,
+    "seen": 1795820055.3780625,
+    "ast_hash": "a2fee34d5d5e9c8fa768b54aa2d69789",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/customgui/menus/cores.json": {
+    "mtime": 1795818666.425508,
+    "seen": 1795820055.3780634,
+    "ast_hash": "d1bc27955388627a32417d263c60d25b",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/customgui/menus/skins_cosmetics.json": {
+    "mtime": 1795818666.425508,
+    "seen": 1795820055.3780642,
+    "ast_hash": "34d4f63f160caae429ce9a97581d3354",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/customgui/menus/skins_main.json": {
+    "mtime": 1795818666.425508,
+    "seen": 1795820055.378065,
+    "ast_hash": "10271c2fbb3456aafb6f060a6a92c163",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/customgui/sagas/dialogs/freeza_boss.json": {
+    "mtime": 1795818666.4244955,
+    "seen": 1795820055.3780658,
+    "ast_hash": "df091495900e10bc95283006b4cd89e9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/customgui/sagas/dialogs/kaioshin_intro.json": {
+    "mtime": 1795818666.4244955,
+    "seen": 1795820055.3780668,
+    "ast_hash": "15fe9a0905a489f23173dd4a3648eafa",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/customgui/sagas/menus/saga_list.json": {
+    "mtime": 1795818666.4237058,
+    "seen": 1795820055.3780675,
+    "ast_hash": "9f9e43ba62ccba3225d6cfe88c6dc90e",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dmz_custom_passives/race_passives.json": {
+    "mtime": 1795818666.4221954,
+    "seen": 1795820055.3780684,
+    "ast_hash": "918901624f2f4dfdbc135a5136e7bad1",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dmz_layers/examples.json": {
+    "mtime": 1795818666.4213974,
+    "seen": 1795820055.3780692,
+    "ast_hash": "de3e56b1bb8bdf75444193ff42d727a9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/combat.json": {
+    "mtime": 1795818666.383568,
+    "seen": 1795820055.3780699,
+    "ast_hash": "de2adb61cf1dbe90984565d44d66f4a9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/entities.json": {
+    "mtime": 1795818666.3836148,
+    "seen": 1795820055.3780708,
+    "ast_hash": "f3c4e7810f31b1b710b7a6678c6816cc",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/forms/kaioken.json": {
+    "mtime": 1795818666.4203348,
+    "seen": 1795820055.3780713,
+    "ast_hash": "ae4f1c356ae54cc3ad2589266832a190",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/forms/ultimate.json": {
+    "mtime": 1795818666.4203348,
+    "seen": 1795820055.378072,
+    "ast_hash": "9d0056190ecf0363b536eaa2f6316a1a",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/forms/ultraego.json": {
+    "mtime": 1795818666.4203348,
+    "seen": 1795820055.3780727,
+    "ast_hash": "7370bb50d40b63e502542b5d1b8491ba",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/forms/ultrainstinct.json": {
+    "mtime": 1795818666.4203348,
+    "seen": 1795820055.3780737,
+    "ast_hash": "64d23b025b0f2126393211b0975b3c39",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/general-server.json": {
+    "mtime": 1795818666.3837302,
+    "seen": 1795820055.3780744,
+    "ast_hash": "699c019b5e2e18d4a260f665f9807c15",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/general-user.json": {
+    "mtime": 1795818666.3837302,
+    "seen": 1795820055.3780751,
+    "ast_hash": "dea163b09d9bd7e1cabc7e39847f8515",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/hud_layout.json": {
+    "mtime": 1795818666.3837302,
+    "seen": 1795820055.3780758,
+    "ast_hash": "e106c20b3b98160d95e8ebacb755c99d",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/combat.json": {
+    "mtime": 1795818666.4029186,
+    "seen": 1795820055.3780766,
+    "ast_hash": "3d2b4c5e3c07ab0f15d4b157e9d458f4",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/entities.json": {
+    "mtime": 1795818666.4032328,
+    "seen": 1795820055.3780775,
+    "ast_hash": "2016ca3bca22f1457258fddc146b0b4b",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/forms/kaioken.json": {
+    "mtime": 1795818666.4194841,
+    "seen": 1795820055.3780782,
+    "ast_hash": "4b44f1b066129c0866479f011251b61b",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/forms/ultimate.json": {
+    "mtime": 1795818666.4194841,
+    "seen": 1795820055.378079,
+    "ast_hash": "f19d841882a9886d9829910973982d7c",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/general-server.json": {
+    "mtime": 1795818666.403068,
+    "seen": 1795820055.3780797,
+    "ast_hash": "2c98659301a91c04e00e2e41d63b21cb",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/general-user.json": {
+    "mtime": 1795818666.4032328,
+    "seen": 1795820055.3780806,
+    "ast_hash": "1d529548ee888edd1066ba6514d2c790",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/bioandroid/character.json": {
+    "mtime": 1795818666.4173474,
+    "seen": 1795820055.3780816,
+    "ast_hash": "ae01b37acd48c2757b0ad807fd4034a9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/bioandroid/forms/bioevolution.json": {
+    "mtime": 1795818666.4184833,
+    "seen": 1795820055.3780825,
+    "ast_hash": "551c1bbec7359484ba580f81932a76eb",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/bioandroid/forms/legendaryforms.json": {
+    "mtime": 1795818666.4184833,
+    "seen": 1795820055.3780832,
+    "ast_hash": "42b07f2c3b09d6b98de7d0a1cc2cc239",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/bioandroid/stats.json": {
+    "mtime": 1795818666.4173474,
+    "seen": 1795820055.3780844,
+    "ast_hash": "3e7ba5730a01f167771557f582e26dd2",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/frostdemon/character.json": {
+    "mtime": 1795818666.4133384,
+    "seen": 1795820055.3780851,
+    "ast_hash": "6275fe41e9ec3b81601339710549cc5e",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/frostdemon/forms/evolutionforms.json": {
+    "mtime": 1795818666.4155204,
+    "seen": 1795820055.3780859,
+    "ast_hash": "45232aff1b9c1694a45be79968efa04d",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/frostdemon/forms/legendaryforms.json": {
+    "mtime": 1795818666.4155204,
+    "seen": 1795820055.3780866,
+    "ast_hash": "195b97dd23d7123ce3ef255293b3107c",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/frostdemon/stats.json": {
+    "mtime": 1795818666.4133384,
+    "seen": 1795820055.3780875,
+    "ast_hash": "3e7ba5730a01f167771557f582e26dd2",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/human/character.json": {
+    "mtime": 1795818666.410667,
+    "seen": 1795820055.378088,
+    "ast_hash": "80f1d83f3481a62419d43844496434fc",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/human/forms/androidforms.json": {
+    "mtime": 1795818666.4119442,
+    "seen": 1795820055.3780887,
+    "ast_hash": "9709ad5dd1d7474d32bb98858115f3f1",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/human/forms/legendaryforms.json": {
+    "mtime": 1795818666.4119442,
+    "seen": 1795820055.3780897,
+    "ast_hash": "f4c78868be4323e9bcc47fdac24aae74",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/human/forms/superforms.json": {
+    "mtime": 1795818666.4119442,
+    "seen": 1795820055.3780901,
+    "ast_hash": "f975d012355ae7933ab3f5e6c5916e58",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/human/stats.json": {
+    "mtime": 1795818666.410667,
+    "seen": 1795820055.378091,
+    "ast_hash": "3e7ba5730a01f167771557f582e26dd2",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/majin/character.json": {
+    "mtime": 1795818666.4091156,
+    "seen": 1795820055.3780918,
+    "ast_hash": "e3a2d99f84f62409762a4499ae476a58",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/majin/forms/legendaryforms.json": {
+    "mtime": 1795818666.4098303,
+    "seen": 1795820055.3780925,
+    "ast_hash": "fe8dd631137291695c86c96802261425",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/majin/forms/pureforms.json": {
+    "mtime": 1795818666.4098303,
+    "seen": 1795820055.3780932,
+    "ast_hash": "94b145e756a35b87d74c7bd1cfeeabbe",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/majin/stats.json": {
+    "mtime": 1795818666.4091156,
+    "seen": 1795820055.3780942,
+    "ast_hash": "3e7ba5730a01f167771557f582e26dd2",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/namekian/character.json": {
+    "mtime": 1795818666.4071116,
+    "seen": 1795820055.3780947,
+    "ast_hash": "9de0fbeded61479253cc2bc89d881002",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/namekian/forms/legendaryforms.json": {
+    "mtime": 1795818666.407941,
+    "seen": 1795820055.3780954,
+    "ast_hash": "9a9c3a0feae2feebf14b6e7a59e97c26",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/namekian/forms/superforms.json": {
+    "mtime": 1795818666.407941,
+    "seen": 1795820055.378096,
+    "ast_hash": "6f8675bcaecb2250be345bfdf770780b",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/namekian/stats.json": {
+    "mtime": 1795818666.4071116,
+    "seen": 1795820055.3780968,
+    "ast_hash": "3e7ba5730a01f167771557f582e26dd2",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/saiyan/character.json": {
+    "mtime": 1795818666.4050379,
+    "seen": 1795820055.3780978,
+    "ast_hash": "66de956b8856ebb6fe873d1b5a606e63",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/saiyan/forms/legendaryforms.json": {
+    "mtime": 1795818666.4060006,
+    "seen": 1795820055.3780982,
+    "ast_hash": "dd0b35b2644c15842adde6cab041b119",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/saiyan/forms/oozaru.json": {
+    "mtime": 1795818666.4060006,
+    "seen": 1795820055.378099,
+    "ast_hash": "d1abf194fdfd64d451eb1caf10792455",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/saiyan/forms/ssgrades.json": {
+    "mtime": 1795818666.4060006,
+    "seen": 1795820055.3780997,
+    "ast_hash": "14e03fefe770cb77388f322bef3debba",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/saiyan/forms/supersaiyan.json": {
+    "mtime": 1795818666.4060006,
+    "seen": 1795820055.3781004,
+    "ast_hash": "2a54c1cc35d160f46da21282da2c6ad6",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/saiyan/stats.json": {
+    "mtime": 1795818666.4050379,
+    "seen": 1795820055.3781013,
+    "ast_hash": "3e7ba5730a01f167771557f582e26dd2",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/skills.json": {
+    "mtime": 1795818666.4033177,
+    "seen": 1795820055.3781018,
+    "ast_hash": "9e258f1e3c760929aca31039ed50122a",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/techniques.json": {
+    "mtime": 1795818666.4033177,
+    "seen": 1795820055.3781025,
+    "ast_hash": "5f2aa1dbeec4b41589c85ff16e17d6c7",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/training.json": {
+    "mtime": 1795818666.403068,
+    "seen": 1795820055.3781033,
+    "ast_hash": "7178186df3d43f6721963eaff0404811",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/bioandroid/character.json": {
+    "mtime": 1795818666.400624,
+    "seen": 1795820055.3781042,
+    "ast_hash": "9c03dd744f878c9f7e6c990dc036d8f9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/bioandroid/forms/bioevolution.json": {
+    "mtime": 1795818666.4015775,
+    "seen": 1795820055.3781052,
+    "ast_hash": "5bf39ce72f120d88d988f7cc152f5bb6",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/bioandroid/forms/legendaryforms.json": {
+    "mtime": 1795818666.4015775,
+    "seen": 1795820055.3781059,
+    "ast_hash": "b3efb43babdb5cc261e9cf5618311774",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/bioandroid/stats.json": {
+    "mtime": 1795818666.400624,
+    "seen": 1795820055.3781066,
+    "ast_hash": "e5246315cd42b00138e5647e4d946c88",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/frostdemon/character.json": {
+    "mtime": 1795818666.3988574,
+    "seen": 1795820055.3781073,
+    "ast_hash": "45c2136f1eb6d7ba741aa4054c3002c8",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/frostdemon/forms/evolutionforms.json": {
+    "mtime": 1795818666.399643,
+    "seen": 1795820055.3781083,
+    "ast_hash": "466f008d59a88401de477ea1c639510d",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/frostdemon/forms/legendaryforms.json": {
+    "mtime": 1795818666.399643,
+    "seen": 1795820055.378109,
+    "ast_hash": "8b1b75bfefe871c1576ac2c0643e56b6",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/frostdemon/stats.json": {
+    "mtime": 1795818666.3988574,
+    "seen": 1795820055.3781097,
+    "ast_hash": "e5246315cd42b00138e5647e4d946c88",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/glind/character.json": {
+    "mtime": 1795818666.396547,
+    "seen": 1795820055.3781104,
+    "ast_hash": "67bf8f8b3d925e4e0a97101636640acb",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/glind/forms/legendaryforms.json": {
+    "mtime": 1795818666.3976898,
+    "seen": 1795820055.3781116,
+    "ast_hash": "3bc94c2d535f4e78102121335a5fa54d",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/glind/forms/superforms.json": {
+    "mtime": 1795818666.3976898,
+    "seen": 1795820055.3781126,
+    "ast_hash": "00701f6bf047bd2b4e88df3926633351",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/glind/stats.json": {
+    "mtime": 1795818666.396547,
+    "seen": 1795820055.3781133,
+    "ast_hash": "719b6d7608cf1e7ddbdb288aaa188e70",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/human/character.json": {
+    "mtime": 1795818666.3933177,
+    "seen": 1795820055.3781142,
+    "ast_hash": "3370801e777de26fe12e069d979ab734",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/human/forms/androidforms.json": {
+    "mtime": 1795818666.3953865,
+    "seen": 1795820055.3781152,
+    "ast_hash": "d1fa86144a1b710d9d495025c097f128",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/human/forms/legendaryforms.json": {
+    "mtime": 1795818666.3953865,
+    "seen": 1795820055.378116,
+    "ast_hash": "0288bd775cef9d8a3fd015064e0f31cc",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/human/forms/superforms.json": {
+    "mtime": 1795818666.3953865,
+    "seen": 1795820055.3781166,
+    "ast_hash": "ce023b13022cfb801998b33b46317329",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/human/stats.json": {
+    "mtime": 1795818666.3933177,
+    "seen": 1795820055.3781176,
+    "ast_hash": "e5246315cd42b00138e5647e4d946c88",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/majin/character.json": {
+    "mtime": 1795818666.3910604,
+    "seen": 1795820055.3781185,
+    "ast_hash": "d3b202c0bd6013d077dd7973e3f2c05a",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/majin/forms/legendaryforms.json": {
+    "mtime": 1795818666.3918624,
+    "seen": 1795820055.3781192,
+    "ast_hash": "d4a931eecb35ce0b2002164a681a0e48",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/majin/forms/pureforms.json": {
+    "mtime": 1795818666.3918624,
+    "seen": 1795820055.37812,
+    "ast_hash": "f1783510b1dafc6dc51527d3b9b4801b",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/majin/stats.json": {
+    "mtime": 1795818666.3910604,
+    "seen": 1795820055.3781207,
+    "ast_hash": "e5246315cd42b00138e5647e4d946c88",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/namekian/character.json": {
+    "mtime": 1795818666.3894887,
+    "seen": 1795820055.3781216,
+    "ast_hash": "3c6fd902f5d5c9ec7b537359e3ad10fc",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/namekian/forms/legendaryforms.json": {
+    "mtime": 1795818666.3903255,
+    "seen": 1795820055.3781226,
+    "ast_hash": "60c01a85f49c6adb8ba8504162f93ef2",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/namekian/forms/superforms.json": {
+    "mtime": 1795818666.3903255,
+    "seen": 1795820055.378123,
+    "ast_hash": "2fe1e17ad2ae3230fbd4d43c62194533",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/namekian/stats.json": {
+    "mtime": 1795818666.3894887,
+    "seen": 1795820055.3781238,
+    "ast_hash": "e5246315cd42b00138e5647e4d946c88",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/saiyan/character.json": {
+    "mtime": 1795818666.3870058,
+    "seen": 1795820055.3781245,
+    "ast_hash": "6141f544264254ad0ce24ce6733cc32d",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/saiyan/forms/falseform.json": {
+    "mtime": 1795818666.3879545,
+    "seen": 1795820055.3781254,
+    "ast_hash": "c902c3eeb1d64aac5621aeeec7388af5",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/saiyan/forms/godritual.json": {
+    "mtime": 1795818666.3883517,
+    "seen": 1795820055.3781261,
+    "ast_hash": "c98268c9361ffb4d04fc2480efd598a4",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/saiyan/forms/legendaryforms.json": {
+    "mtime": 1795818666.3884318,
+    "seen": 1795820055.3781266,
+    "ast_hash": "eebb058100716547c4f60965c42cca45",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/saiyan/forms/oozaru.json": {
+    "mtime": 1795818666.3883517,
+    "seen": 1795820055.3781273,
+    "ast_hash": "230e38171ef5dfc75529a2d58ca996aa",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/saiyan/forms/ssgrades.json": {
+    "mtime": 1795818666.3884318,
+    "seen": 1795820055.378128,
+    "ast_hash": "5433ecee5f923f856b2c0e23ec936216",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/saiyan/forms/supersaiyan.json": {
+    "mtime": 1795818666.3883517,
+    "seen": 1795820055.378129,
+    "ast_hash": "88eb5776b9fcc3fa5b22adb3f4df9cfe",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/races/saiyan/stats.json": {
+    "mtime": 1795818666.3870058,
+    "seen": 1795820055.37813,
+    "ast_hash": "e5246315cd42b00138e5647e4d946c88",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/raids/frieza_invasion.json": {
+    "mtime": 1795818666.3857696,
+    "seen": 1795820055.3781307,
+    "ast_hash": "b925caa174e37336a90c5b7858436acf",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/raids/gomah_assault.json": {
+    "mtime": 1795818666.3857696,
+    "seen": 1795820055.3781314,
+    "ast_hash": "5a44bca35ac86543920e08d2328cb51c",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/raids/red_ribbon_assault.json": {
+    "mtime": 1795818666.3857696,
+    "seen": 1795820055.378132,
+    "ast_hash": "07e5223a9580bcc620898ad0b19a4afd",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/raids/saiyan_assault.json": {
+    "mtime": 1795818666.3857696,
+    "seen": 1795820055.378133,
+    "ast_hash": "fc5363d6e9a4a0ebc797b2a4cd4f377b",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/skills.json": {
+    "mtime": 1795818666.3837302,
+    "seen": 1795820055.3781338,
+    "ast_hash": "af26d3937075d6fa119783916b74743e",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/techniques.json": {
+    "mtime": 1795818666.3836148,
+    "seen": 1795820055.3781345,
+    "ast_hash": "f739d519b064f768ec174cd79f29586a",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/tournaments/baba.json": {
+    "mtime": 1795818666.3848653,
+    "seen": 1795820055.3781352,
+    "ast_hash": "9ec2b8f872b15a7cb96f8d838a7b9c3e",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/tournaments/budokai.json": {
+    "mtime": 1795818666.3848653,
+    "seen": 1795820055.3781362,
+    "ast_hash": "49d70f3eaf1f9e8651de4cdb336b7f3c",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/tournaments/cell.json": {
+    "mtime": 1795818666.3848653,
+    "seen": 1795820055.3781369,
+    "ast_hash": "db41d192ac2b905bcd875be6479c753f",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/tournaments/otherworld.json": {
+    "mtime": 1795818666.3848653,
+    "seen": 1795820055.3781376,
+    "ast_hash": "76a64fb35e43ecff867074f000cf2ab0",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonminez/training.json": {
+    "mtime": 1795818666.3835156,
+    "seen": 1795820055.3781383,
+    "ast_hash": "f511f2994b8f9ea7bf2217e9ea61fd9c",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_01_inicio.json": {
+    "mtime": 1795818666.3813305,
+    "seen": 1795820055.3781397,
+    "ast_hash": "2def9605ad2d13ed215d886cd73a11fe",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_02_pilaf.json": {
+    "mtime": 1795818666.3814702,
+    "seen": 1795820055.3781402,
+    "ast_hash": "9e94b63f78f1ce237b550b08c2e118b1",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_03_treino.json": {
+    "mtime": 1795818666.381412,
+    "seen": 1795820055.378141,
+    "ast_hash": "6910708b003da68d968e5859b61619ee",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_04_torneio21.json": {
+    "mtime": 1795818666.3815553,
+    "seen": 1795820055.3781416,
+    "ast_hash": "9334af68cd41950792e769b2efe5d2d8",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_05_muscle.json": {
+    "mtime": 1795818666.3816533,
+    "seen": 1795820055.3781424,
+    "ast_hash": "7a3cc5b5a51eb680a35685829c91cf8e",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_06_redribbon.json": {
+    "mtime": 1795818666.3816533,
+    "seen": 1795820055.3781433,
+    "ast_hash": "23b7121233c8942678b349dcad92b139",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_07_taopai.json": {
+    "mtime": 1795818666.3816533,
+    "seen": 1795820055.378144,
+    "ast_hash": "796e2435bc4ce7c7f37711346ecf8311",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_08_uranai.json": {
+    "mtime": 1795818666.3816533,
+    "seen": 1795820055.3781447,
+    "ast_hash": "c9744144ff08fbfdeecd74ff5af13580",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_09_daimaoh.json": {
+    "mtime": 1795818666.3821404,
+    "seen": 1795820055.3781455,
+    "ast_hash": "9861451b44b3ab55512576b760600d4c",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_10_kami.json": {
+    "mtime": 1795818666.3821404,
+    "seen": 1795820055.3781464,
+    "ast_hash": "fc0bddf1c2145e730d57da54f4b516cc",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dragonnpcs/pq_arenas.json": {
+    "mtime": 1795818666.3800552,
+    "seen": 1795820055.3781471,
+    "ast_hash": "c6e734a0ca871cfc39510babe90d8f16",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/dynamic_fps.json": {
+    "mtime": 1795818666.365762,
+    "seen": 1795820055.3781478,
+    "ast_hash": "8a80554c91d9fca8acb82f023de02f11",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/embeddium-fingerprint.json": {
+    "mtime": 1795818666.365762,
+    "seen": 1795820055.3781486,
+    "ast_hash": "d9b9a5bf6b2755824cc10a2d07fa9ecb",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/embeddium-options.json": {
+    "mtime": 1795818666.365762,
+    "seen": 1795820055.3781493,
+    "ast_hash": "79fdcf35a3761767eae55a844ffff8b8",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica.json": {
+    "mtime": 1795818666.3652601,
+    "seen": 1795820055.3781502,
+    "ast_hash": "c40207ecd566b53f2d041d29a54195a6",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_novo_mundo.json": {
+    "mtime": 1795818666.3762007,
+    "seen": 1795820055.378151,
+    "ast_hash": "909c5fc6e45a9192364c7e32ee776ae1",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_novo_mundo_dim_dmzplus_universe_7_deep_space.json": {
+    "mtime": 1795818666.3763125,
+    "seen": 1795820055.3781517,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_novo_mundo_dim_dmzplus_vampa.json": {
+    "mtime": 1795818666.3763125,
+    "seen": 1795820055.3781526,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_novo_mundo_dim_dragonminez_namek.json": {
+    "mtime": 1795818666.3763773,
+    "seen": 1795820055.3781536,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_novo_mundo_dim_dragonminez_otherworld.json": {
+    "mtime": 1795818666.3763773,
+    "seen": 1795820055.3781543,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_novo_mundo_dim_minecraft_overworld.json": {
+    "mtime": 1795818666.3763773,
+    "seen": 1795820055.3781552,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br6.blazebr.com_29184.json": {
+    "mtime": 1795818666.3763773,
+    "seen": 1795820055.378156,
+    "ast_hash": "909c5fc6e45a9192364c7e32ee776ae1",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br6.blazebr.com_29184_dim_dmzplus_universe_7_deep_space.json": {
+    "mtime": 1795818666.3779354,
+    "seen": 1795820055.3781571,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br6.blazebr.com_29184_dim_minecraft_overworld.json": {
+    "mtime": 1795818666.3779354,
+    "seen": 1795820055.3781579,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693.json": {
+    "mtime": 1795818666.3777125,
+    "seen": 1795820055.3781583,
+    "ast_hash": "909c5fc6e45a9192364c7e32ee776ae1",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_dragonminez_otherworld.json": {
+    "mtime": 1795818666.3779354,
+    "seen": 1795820055.3781593,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_dragonminez_time_chamber.json": {
+    "mtime": 1795818666.3777125,
+    "seen": 1795820055.3781602,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_minecraft_overworld.json": {
+    "mtime": 1795818666.3772554,
+    "seen": 1795820055.3781607,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_dim_torres.json": {
+    "mtime": 1795818666.3772554,
+    "seen": 1795820055.3781614,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_mundo_saga.json": {
+    "mtime": 1795818666.3772554,
+    "seen": 1795820055.3781621,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_redzone.json": {
+    "mtime": 1795818666.3772554,
+    "seen": 1795820055.3781629,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_saga_world.json": {
+    "mtime": 1795818666.376938,
+    "seen": 1795820055.378164,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_voidsagas.json": {
+    "mtime": 1795818666.3771713,
+    "seen": 1795820055.3781648,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_voidwarps.json": {
+    "mtime": 1795818666.376938,
+    "seen": 1795820055.3781655,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_warps.json": {
+    "mtime": 1795818666.376938,
+    "seen": 1795820055.3781662,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_warps_certo.json": {
+    "mtime": 1795818666.3762007,
+    "seen": 1795820055.3781674,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/gravitychanger.json": {
+    "mtime": 1795818666.3650002,
+    "seen": 1795820055.378168,
+    "ast_hash": "7f7a532fb685092942e5f8dc4d077526",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/jade/hide-blocks.json": {
+    "mtime": 1795818666.37488,
+    "seen": 1795820055.3781686,
+    "ast_hash": "da56a1383649dd1ebbbf41d9cfddb0da",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/jade/hide-entities.json": {
+    "mtime": 1795818666.37488,
+    "seen": 1795820055.3781693,
+    "ast_hash": "7b674db14cfdc978fa9786641eec8df6",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/jade/jade.json": {
+    "mtime": 1795818666.374983,
+    "seen": 1795820055.3781703,
+    "ast_hash": "bfdbc8df70932e88399bd6c039163be0",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/jade/plugins.json": {
+    "mtime": 1795818666.374983,
+    "seen": 1795820055.3781712,
+    "ast_hash": "f99f1eeda46a4842a7fd240362e19d2c",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/jade/sort-order.json": {
+    "mtime": 1795818666.374983,
+    "seen": 1795820055.3781717,
+    "ast_hash": "3c43c6437150579ff89f4b31bb1cec6b",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/mafglib.json": {
+    "mtime": 1795818666.3650002,
+    "seen": 1795820055.3781724,
+    "ast_hash": "d8d1ab2efbaf17749531cb75dc7ad330",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/sdu/generated_lang.json": {
+    "mtime": 1795818666.369608,
+    "seen": 1795820055.3781734,
+    "ast_hash": "8d1641ada9522843a5b494849a0838b5",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/sdu/npcs/example_warrior.json": {
+    "mtime": 1795818666.3705719,
+    "seen": 1795820055.3781743,
+    "ast_hash": "03f80ffa04251628a31cfe9c0186f5f7",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/tenkaichi_auth/accounts.json": {
+    "mtime": 1795818666.3687778,
+    "seen": 1795820055.3781753,
+    "ast_hash": "79b292e019e3c148c2deb092cc2b465f",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/tenkaichi_autostatus.json": {
+    "mtime": 1795818666.3637712,
+    "seen": 1795820055.378176,
+    "ast_hash": "cacc57cd34553458aefb4b74c99e7c7a",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/tenkaichi_clans.json": {
+    "mtime": 1795818666.3633177,
+    "seen": 1795820055.378177,
+    "ast_hash": "d0323c49971a3748e9bee5a2ed6f5246",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/tenkaichi_codes.json": {
+    "mtime": 1795818666.3632283,
+    "seen": 1795820055.378178,
+    "ast_hash": "79924ae23ccde11248c25215a3fb661b",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/tenkaichi_correio.json": {
+    "mtime": 1795818666.3632283,
+    "seen": 1795820055.3781788,
+    "ast_hash": "01858694d65a605bb2c312ed2848247d",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/tenkaichi_economy.json": {
+    "mtime": 1795818666.3633177,
+    "seen": 1795820055.3781796,
+    "ast_hash": "dcc896135e933b09c80b06785590a640",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/tenkaichi_market.json": {
+    "mtime": 1795818666.363039,
+    "seen": 1795820055.3781805,
+    "ast_hash": "be5173aaa2dc035056002821f0b9a721",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/tenkaichi_menu.json": {
+    "mtime": 1795818666.363086,
+    "seen": 1795820055.3781815,
+    "ast_hash": "2cdff5b82f5a01daa79e4f3da7e188bf",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/tenkaichi_ranks.json": {
+    "mtime": 1795818666.3627965,
+    "seen": 1795820055.3781822,
+    "ast_hash": "a469a2cba6fca7e1dc29b23105fe458e",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/tenkaichi_titles.json": {
+    "mtime": 1795818666.3627965,
+    "seen": 1795820055.378183,
+    "ast_hash": "2e81b1c1a84946173a40483893db8a0b",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/config/tenkaichigeral_autoorb.json": {
+    "mtime": 1795818666.3625948,
+    "seen": 1795820055.3781836,
+    "ast_hash": "ef138f763c044225f7f297445fdfdf21",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/vk_swiftshader_icd.json": {
+    "mtime": 1795818663.3343232,
+    "seen": 1795820055.3781846,
+    "ast_hash": "c85ec806c575220afc0c3378c6653dd8",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/addon_sala_do_tempo.json": {
+    "mtime": 1795818675.8263843,
+    "seen": 1795820055.3781857,
+    "ast_hash": "03b2ae5ebf6861871e7d61ff069a2d23",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/addon_zenkai.json": {
+    "mtime": 1795818675.8270128,
+    "seen": 1795820055.3781865,
+    "ast_hash": "656dd18c03ee1cb1b71294ddc1552baf",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/customgui/menus/clan_upgrade.json": {
+    "mtime": 1795818676.0349808,
+    "seen": 1795820055.3781872,
+    "ast_hash": "2c9f86224730cf64fe7628fee2176e42",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/customgui/menus/colors.json": {
+    "mtime": 1795818676.0376275,
+    "seen": 1795820055.3781881,
+    "ast_hash": "a2fee34d5d5e9c8fa768b54aa2d69789",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/customgui/menus/cores.json": {
+    "mtime": 1795818676.0376275,
+    "seen": 1795820055.378189,
+    "ast_hash": "d1bc27955388627a32417d263c60d25b",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/customgui/menus/skins_cosmetics.json": {
+    "mtime": 1795818676.0376275,
+    "seen": 1795820055.3781898,
+    "ast_hash": "34d4f63f160caae429ce9a97581d3354",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/customgui/menus/skins_main.json": {
+    "mtime": 1795818676.0376275,
+    "seen": 1795820055.3781908,
+    "ast_hash": "10271c2fbb3456aafb6f060a6a92c163",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/customgui/sagas/dialogs/freeza_boss.json": {
+    "mtime": 1795818676.034099,
+    "seen": 1795820055.3781915,
+    "ast_hash": "df091495900e10bc95283006b4cd89e9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/customgui/sagas/dialogs/kaioshin_intro.json": {
+    "mtime": 1795818676.034099,
+    "seen": 1795820055.3781924,
+    "ast_hash": "15fe9a0905a489f23173dd4a3648eafa",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/customgui/sagas/menus/saga_list.json": {
+    "mtime": 1795818676.032795,
+    "seen": 1795820055.3781934,
+    "ast_hash": "9f9e43ba62ccba3225d6cfe88c6dc90e",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dmz_custom_passives/race_passives.json": {
+    "mtime": 1795818676.03084,
+    "seen": 1795820055.378194,
+    "ast_hash": "918901624f2f4dfdbc135a5136e7bad1",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dmz_layers/examples.json": {
+    "mtime": 1795818676.0299103,
+    "seen": 1795820055.378195,
+    "ast_hash": "de3e56b1bb8bdf75444193ff42d727a9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/combat.json": {
+    "mtime": 1795818675.8970332,
+    "seen": 1795820055.3781958,
+    "ast_hash": "de2adb61cf1dbe90984565d44d66f4a9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/entities.json": {
+    "mtime": 1795818675.8970332,
+    "seen": 1795820055.3781962,
+    "ast_hash": "f3c4e7810f31b1b710b7a6678c6816cc",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/forms/kaioken.json": {
+    "mtime": 1795818676.0280454,
+    "seen": 1795820055.3781972,
+    "ast_hash": "ae4f1c356ae54cc3ad2589266832a190",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/forms/ultimate.json": {
+    "mtime": 1795818676.0280454,
+    "seen": 1795820055.3781977,
+    "ast_hash": "9d0056190ecf0363b536eaa2f6316a1a",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/forms/ultraego.json": {
+    "mtime": 1795818676.0280454,
+    "seen": 1795820055.3781989,
+    "ast_hash": "7370bb50d40b63e502542b5d1b8491ba",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/forms/ultrainstinct.json": {
+    "mtime": 1795818676.0280454,
+    "seen": 1795820055.3781996,
+    "ast_hash": "64d23b025b0f2126393211b0975b3c39",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/general-server.json": {
+    "mtime": 1795818675.8973007,
+    "seen": 1795820055.3782005,
+    "ast_hash": "699c019b5e2e18d4a260f665f9807c15",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/general-user.json": {
+    "mtime": 1795818675.8970332,
+    "seen": 1795820055.3782012,
+    "ast_hash": "dea163b09d9bd7e1cabc7e39847f8515",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/hud_layout.json": {
+    "mtime": 1795818675.8973007,
+    "seen": 1795820055.3782022,
+    "ast_hash": "e106c20b3b98160d95e8ebacb755c99d",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/combat.json": {
+    "mtime": 1795818676.0025003,
+    "seen": 1795820055.378203,
+    "ast_hash": "3d2b4c5e3c07ab0f15d4b157e9d458f4",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/entities.json": {
+    "mtime": 1795818676.0021834,
+    "seen": 1795820055.3782036,
+    "ast_hash": "2016ca3bca22f1457258fddc146b0b4b",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/forms/kaioken.json": {
+    "mtime": 1795818676.0270734,
+    "seen": 1795820055.3782046,
+    "ast_hash": "4b44f1b066129c0866479f011251b61b",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/forms/ultimate.json": {
+    "mtime": 1795818676.0270734,
+    "seen": 1795820055.3782055,
+    "ast_hash": "f19d841882a9886d9829910973982d7c",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/general-server.json": {
+    "mtime": 1795818676.0025933,
+    "seen": 1795820055.3782065,
+    "ast_hash": "2c98659301a91c04e00e2e41d63b21cb",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/general-user.json": {
+    "mtime": 1795818676.0025933,
+    "seen": 1795820055.3782074,
+    "ast_hash": "1d529548ee888edd1066ba6514d2c790",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/bioandroid/character.json": {
+    "mtime": 1795818676.024684,
+    "seen": 1795820055.3782084,
+    "ast_hash": "ae01b37acd48c2757b0ad807fd4034a9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/bioandroid/forms/bioevolution.json": {
+    "mtime": 1795818676.0262227,
+    "seen": 1795820055.3782094,
+    "ast_hash": "551c1bbec7359484ba580f81932a76eb",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/bioandroid/forms/legendaryforms.json": {
+    "mtime": 1795818676.0262227,
+    "seen": 1795820055.37821,
+    "ast_hash": "42b07f2c3b09d6b98de7d0a1cc2cc239",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/bioandroid/stats.json": {
+    "mtime": 1795818676.024684,
+    "seen": 1795820055.3782108,
+    "ast_hash": "3e7ba5730a01f167771557f582e26dd2",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/frostdemon/character.json": {
+    "mtime": 1795818676.0213006,
+    "seen": 1795820055.3782115,
+    "ast_hash": "6275fe41e9ec3b81601339710549cc5e",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/frostdemon/forms/evolutionforms.json": {
+    "mtime": 1795818676.0235791,
+    "seen": 1795820055.3782125,
+    "ast_hash": "45232aff1b9c1694a45be79968efa04d",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/frostdemon/forms/legendaryforms.json": {
+    "mtime": 1795818676.0235791,
+    "seen": 1795820055.3782132,
+    "ast_hash": "195b97dd23d7123ce3ef255293b3107c",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/frostdemon/stats.json": {
+    "mtime": 1795818676.0213006,
+    "seen": 1795820055.3782141,
+    "ast_hash": "3e7ba5730a01f167771557f582e26dd2",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/human/character.json": {
+    "mtime": 1795818676.012203,
+    "seen": 1795820055.3782148,
+    "ast_hash": "80f1d83f3481a62419d43844496434fc",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/human/forms/androidforms.json": {
+    "mtime": 1795818676.0193005,
+    "seen": 1795820055.3782158,
+    "ast_hash": "9709ad5dd1d7474d32bb98858115f3f1",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/human/forms/legendaryforms.json": {
+    "mtime": 1795818676.0193005,
+    "seen": 1795820055.3782165,
+    "ast_hash": "f4c78868be4323e9bcc47fdac24aae74",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/human/forms/superforms.json": {
+    "mtime": 1795818676.0193005,
+    "seen": 1795820055.3782172,
+    "ast_hash": "f975d012355ae7933ab3f5e6c5916e58",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/human/stats.json": {
+    "mtime": 1795818676.012203,
+    "seen": 1795820055.3782182,
+    "ast_hash": "3e7ba5730a01f167771557f582e26dd2",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/majin/character.json": {
+    "mtime": 1795818676.0099022,
+    "seen": 1795820055.378219,
+    "ast_hash": "e3a2d99f84f62409762a4499ae476a58",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/majin/forms/legendaryforms.json": {
+    "mtime": 1795818676.0110486,
+    "seen": 1795820055.3782196,
+    "ast_hash": "fe8dd631137291695c86c96802261425",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/majin/forms/pureforms.json": {
+    "mtime": 1795818676.0110486,
+    "seen": 1795820055.3782203,
+    "ast_hash": "94b145e756a35b87d74c7bd1cfeeabbe",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/majin/stats.json": {
+    "mtime": 1795818676.0099022,
+    "seen": 1795820055.378221,
+    "ast_hash": "3e7ba5730a01f167771557f582e26dd2",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/namekian/character.json": {
+    "mtime": 1795818676.0076942,
+    "seen": 1795820055.3782218,
+    "ast_hash": "9de0fbeded61479253cc2bc89d881002",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/namekian/forms/legendaryforms.json": {
+    "mtime": 1795818676.0088513,
+    "seen": 1795820055.3782227,
+    "ast_hash": "9a9c3a0feae2feebf14b6e7a59e97c26",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/namekian/forms/superforms.json": {
+    "mtime": 1795818676.0088513,
+    "seen": 1795820055.3782234,
+    "ast_hash": "6f8675bcaecb2250be345bfdf770780b",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/namekian/stats.json": {
+    "mtime": 1795818676.0076942,
+    "seen": 1795820055.3782241,
+    "ast_hash": "3e7ba5730a01f167771557f582e26dd2",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/saiyan/character.json": {
+    "mtime": 1795818676.004419,
+    "seen": 1795820055.3782248,
+    "ast_hash": "66de956b8856ebb6fe873d1b5a606e63",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/saiyan/forms/legendaryforms.json": {
+    "mtime": 1795818676.0062885,
+    "seen": 1795820055.3782253,
+    "ast_hash": "dd0b35b2644c15842adde6cab041b119",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/saiyan/forms/oozaru.json": {
+    "mtime": 1795818676.0063004,
+    "seen": 1795820055.3782265,
+    "ast_hash": "d1abf194fdfd64d451eb1caf10792455",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/saiyan/forms/ssgrades.json": {
+    "mtime": 1795818676.0063004,
+    "seen": 1795820055.3782272,
+    "ast_hash": "14e03fefe770cb77388f322bef3debba",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/saiyan/forms/supersaiyan.json": {
+    "mtime": 1795818676.0062885,
+    "seen": 1795820055.3782282,
+    "ast_hash": "2a54c1cc35d160f46da21282da2c6ad6",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/races/saiyan/stats.json": {
+    "mtime": 1795818676.004419,
+    "seen": 1795820055.378229,
+    "ast_hash": "3e7ba5730a01f167771557f582e26dd2",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/skills.json": {
+    "mtime": 1795818676.0025933,
+    "seen": 1795820055.3782296,
+    "ast_hash": "9e258f1e3c760929aca31039ed50122a",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/techniques.json": {
+    "mtime": 1795818676.0025933,
+    "seen": 1795820055.3782303,
+    "ast_hash": "5f2aa1dbeec4b41589c85ff16e17d6c7",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/oldBackup/training.json": {
+    "mtime": 1795818676.0021834,
+    "seen": 1795820055.378231,
+    "ast_hash": "7178186df3d43f6721963eaff0404811",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/bioandroid/character.json": {
+    "mtime": 1795818676.0000112,
+    "seen": 1795820055.378232,
+    "ast_hash": "9c03dd744f878c9f7e6c990dc036d8f9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/bioandroid/forms/bioevolution.json": {
+    "mtime": 1795818676.0010278,
+    "seen": 1795820055.3782327,
+    "ast_hash": "5bf39ce72f120d88d988f7cc152f5bb6",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/bioandroid/forms/legendaryforms.json": {
+    "mtime": 1795818676.0010278,
+    "seen": 1795820055.3782337,
+    "ast_hash": "b3efb43babdb5cc261e9cf5618311774",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/bioandroid/stats.json": {
+    "mtime": 1795818676.0000112,
+    "seen": 1795820055.3782344,
+    "ast_hash": "e5246315cd42b00138e5647e4d946c88",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/frostdemon/character.json": {
+    "mtime": 1795818675.996902,
+    "seen": 1795820055.378235,
+    "ast_hash": "45c2136f1eb6d7ba741aa4054c3002c8",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/frostdemon/forms/evolutionforms.json": {
+    "mtime": 1795818675.998542,
+    "seen": 1795820055.3782356,
+    "ast_hash": "466f008d59a88401de477ea1c639510d",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/frostdemon/forms/legendaryforms.json": {
+    "mtime": 1795818675.998542,
+    "seen": 1795820055.3782365,
+    "ast_hash": "8b1b75bfefe871c1576ac2c0643e56b6",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/frostdemon/stats.json": {
+    "mtime": 1795818675.996902,
+    "seen": 1795820055.3782372,
+    "ast_hash": "e5246315cd42b00138e5647e4d946c88",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/glind/character.json": {
+    "mtime": 1795818675.9926217,
+    "seen": 1795820055.378238,
+    "ast_hash": "67bf8f8b3d925e4e0a97101636640acb",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/glind/forms/legendaryforms.json": {
+    "mtime": 1795818675.9947054,
+    "seen": 1795820055.3782387,
+    "ast_hash": "3bc94c2d535f4e78102121335a5fa54d",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/glind/forms/superforms.json": {
+    "mtime": 1795818675.9947054,
+    "seen": 1795820055.3782394,
+    "ast_hash": "00701f6bf047bd2b4e88df3926633351",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/glind/stats.json": {
+    "mtime": 1795818675.9926217,
+    "seen": 1795820055.3782403,
+    "ast_hash": "719b6d7608cf1e7ddbdb288aaa188e70",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/human/character.json": {
+    "mtime": 1795818675.9720666,
+    "seen": 1795820055.378241,
+    "ast_hash": "3370801e777de26fe12e069d979ab734",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/human/forms/androidforms.json": {
+    "mtime": 1795818675.9913006,
+    "seen": 1795820055.3782418,
+    "ast_hash": "d1fa86144a1b710d9d495025c097f128",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/human/forms/legendaryforms.json": {
+    "mtime": 1795818675.9913006,
+    "seen": 1795820055.3782425,
+    "ast_hash": "0288bd775cef9d8a3fd015064e0f31cc",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/human/forms/superforms.json": {
+    "mtime": 1795818675.9913006,
+    "seen": 1795820055.378243,
+    "ast_hash": "ce023b13022cfb801998b33b46317329",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/human/stats.json": {
+    "mtime": 1795818675.9720666,
+    "seen": 1795820055.3782442,
+    "ast_hash": "e5246315cd42b00138e5647e4d946c88",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/majin/character.json": {
+    "mtime": 1795818675.9683006,
+    "seen": 1795820055.3782449,
+    "ast_hash": "d3b202c0bd6013d077dd7973e3f2c05a",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/majin/forms/legendaryforms.json": {
+    "mtime": 1795818675.9703007,
+    "seen": 1795820055.3782456,
+    "ast_hash": "d4a931eecb35ce0b2002164a681a0e48",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/majin/forms/pureforms.json": {
+    "mtime": 1795818675.9703007,
+    "seen": 1795820055.3782463,
+    "ast_hash": "f1783510b1dafc6dc51527d3b9b4801b",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/majin/stats.json": {
+    "mtime": 1795818675.9683006,
+    "seen": 1795820055.3782473,
+    "ast_hash": "e5246315cd42b00138e5647e4d946c88",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/namekian/character.json": {
+    "mtime": 1795818675.9654362,
+    "seen": 1795820055.378248,
+    "ast_hash": "3c6fd902f5d5c9ec7b537359e3ad10fc",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/namekian/forms/legendaryforms.json": {
+    "mtime": 1795818675.9667897,
+    "seen": 1795820055.3782487,
+    "ast_hash": "60c01a85f49c6adb8ba8504162f93ef2",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/namekian/forms/superforms.json": {
+    "mtime": 1795818675.9667897,
+    "seen": 1795820055.3782494,
+    "ast_hash": "2fe1e17ad2ae3230fbd4d43c62194533",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/namekian/stats.json": {
+    "mtime": 1795818675.9654362,
+    "seen": 1795820055.3782501,
+    "ast_hash": "e5246315cd42b00138e5647e4d946c88",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/saiyan/character.json": {
+    "mtime": 1795818675.9609814,
+    "seen": 1795820055.378251,
+    "ast_hash": "6141f544264254ad0ce24ce6733cc32d",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/saiyan/forms/falseform.json": {
+    "mtime": 1795818675.9625268,
+    "seen": 1795820055.3782518,
+    "ast_hash": "c902c3eeb1d64aac5621aeeec7388af5",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/saiyan/forms/godritual.json": {
+    "mtime": 1795818675.9637792,
+    "seen": 1795820055.3782525,
+    "ast_hash": "c98268c9361ffb4d04fc2480efd598a4",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/saiyan/forms/legendaryforms.json": {
+    "mtime": 1795818675.9635646,
+    "seen": 1795820055.378254,
+    "ast_hash": "eebb058100716547c4f60965c42cca45",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/saiyan/forms/oozaru.json": {
+    "mtime": 1795818675.9637792,
+    "seen": 1795820055.378255,
+    "ast_hash": "230e38171ef5dfc75529a2d58ca996aa",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/saiyan/forms/ssgrades.json": {
+    "mtime": 1795818675.9635646,
+    "seen": 1795820055.3782556,
+    "ast_hash": "5433ecee5f923f856b2c0e23ec936216",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/saiyan/forms/supersaiyan.json": {
+    "mtime": 1795818675.9635646,
+    "seen": 1795820055.378256,
+    "ast_hash": "88eb5776b9fcc3fa5b22adb3f4df9cfe",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/races/saiyan/stats.json": {
+    "mtime": 1795818675.9609814,
+    "seen": 1795820055.3782568,
+    "ast_hash": "e5246315cd42b00138e5647e4d946c88",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/raids/frieza_invasion.json": {
+    "mtime": 1795818675.9040153,
+    "seen": 1795820055.378258,
+    "ast_hash": "b925caa174e37336a90c5b7858436acf",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/raids/gomah_assault.json": {
+    "mtime": 1795818675.9040153,
+    "seen": 1795820055.378259,
+    "ast_hash": "5a44bca35ac86543920e08d2328cb51c",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/raids/red_ribbon_assault.json": {
+    "mtime": 1795818675.9040153,
+    "seen": 1795820055.3782597,
+    "ast_hash": "07e5223a9580bcc620898ad0b19a4afd",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/raids/saiyan_assault.json": {
+    "mtime": 1795818675.9040153,
+    "seen": 1795820055.3782604,
+    "ast_hash": "fc5363d6e9a4a0ebc797b2a4cd4f377b",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/skills.json": {
+    "mtime": 1795818675.8973007,
+    "seen": 1795820055.3782613,
+    "ast_hash": "af26d3937075d6fa119783916b74743e",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/techniques.json": {
+    "mtime": 1795818675.8973007,
+    "seen": 1795820055.3782618,
+    "ast_hash": "f739d519b064f768ec174cd79f29586a",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/tournaments/baba.json": {
+    "mtime": 1795818675.9013007,
+    "seen": 1795820055.3782628,
+    "ast_hash": "9ec2b8f872b15a7cb96f8d838a7b9c3e",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/tournaments/budokai.json": {
+    "mtime": 1795818675.9013007,
+    "seen": 1795820055.3782635,
+    "ast_hash": "49d70f3eaf1f9e8651de4cdb336b7f3c",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/tournaments/cell.json": {
+    "mtime": 1795818675.9013007,
+    "seen": 1795820055.3782644,
+    "ast_hash": "db41d192ac2b905bcd875be6479c753f",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/tournaments/otherworld.json": {
+    "mtime": 1795818675.9013007,
+    "seen": 1795820055.3782651,
+    "ast_hash": "76a64fb35e43ecff867074f000cf2ab0",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonminez/training.json": {
+    "mtime": 1795818675.8971221,
+    "seen": 1795820055.3782659,
+    "ast_hash": "f511f2994b8f9ea7bf2217e9ea61fd9c",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_01_inicio.json": {
+    "mtime": 1795818675.8762748,
+    "seen": 1795820055.3782668,
+    "ast_hash": "2def9605ad2d13ed215d886cd73a11fe",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_02_pilaf.json": {
+    "mtime": 1795818675.8762748,
+    "seen": 1795820055.3782678,
+    "ast_hash": "9e94b63f78f1ce237b550b08c2e118b1",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_03_treino.json": {
+    "mtime": 1795818675.8765512,
+    "seen": 1795820055.3782685,
+    "ast_hash": "6910708b003da68d968e5859b61619ee",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_04_torneio21.json": {
+    "mtime": 1795818675.8764932,
+    "seen": 1795820055.3782694,
+    "ast_hash": "9334af68cd41950792e769b2efe5d2d8",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_05_muscle.json": {
+    "mtime": 1795818675.8766649,
+    "seen": 1795820055.3782704,
+    "ast_hash": "7a3cc5b5a51eb680a35685829c91cf8e",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_06_redribbon.json": {
+    "mtime": 1795818675.8766649,
+    "seen": 1795820055.3782713,
+    "ast_hash": "23b7121233c8942678b349dcad92b139",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_07_taopai.json": {
+    "mtime": 1795818675.8766649,
+    "seen": 1795820055.378272,
+    "ast_hash": "796e2435bc4ce7c7f37711346ecf8311",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_08_uranai.json": {
+    "mtime": 1795818675.8766649,
+    "seen": 1795820055.3782728,
+    "ast_hash": "c9744144ff08fbfdeecd74ff5af13580",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_09_daimaoh.json": {
+    "mtime": 1795818675.8771932,
+    "seen": 1795820055.3782735,
+    "ast_hash": "9861451b44b3ab55512576b760600d4c",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonnpcs/parallel_quests/pq_classica_10_kami.json": {
+    "mtime": 1795818675.8771932,
+    "seen": 1795820055.3782742,
+    "ast_hash": "fc0bddf1c2145e730d57da54f4b516cc",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dragonnpcs/pq_arenas.json": {
+    "mtime": 1795818675.8751693,
+    "seen": 1795820055.3782752,
+    "ast_hash": "c6e734a0ca871cfc39510babe90d8f16",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/dynamic_fps.json": {
+    "mtime": 1795818675.855301,
+    "seen": 1795820055.3782759,
+    "ast_hash": "8a80554c91d9fca8acb82f023de02f11",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/embeddium-fingerprint.json": {
+    "mtime": 1795818675.8357058,
+    "seen": 1795820055.3782766,
+    "ast_hash": "d9b9a5bf6b2755824cc10a2d07fa9ecb",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/embeddium-options.json": {
+    "mtime": 1795818675.8350027,
+    "seen": 1795820055.3782773,
+    "ast_hash": "79fdcf35a3761767eae55a844ffff8b8",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica.json": {
+    "mtime": 1795818675.834138,
+    "seen": 1795820055.3782783,
+    "ast_hash": "c40207ecd566b53f2d041d29a54195a6",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_novo_mundo.json": {
+    "mtime": 1795818675.87032,
+    "seen": 1795820055.3782792,
+    "ast_hash": "909c5fc6e45a9192364c7e32ee776ae1",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_novo_mundo_dim_dmzplus_universe_7_deep_space.json": {
+    "mtime": 1795818675.8704133,
+    "seen": 1795820055.37828,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_novo_mundo_dim_dmzplus_vampa.json": {
+    "mtime": 1795818675.8706565,
+    "seen": 1795820055.3782806,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_novo_mundo_dim_dragonminez_namek.json": {
+    "mtime": 1795818675.8706565,
+    "seen": 1795820055.3782814,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_novo_mundo_dim_dragonminez_otherworld.json": {
+    "mtime": 1795818675.870834,
+    "seen": 1795820055.3782823,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_novo_mundo_dim_minecraft_overworld.json": {
+    "mtime": 1795818675.870834,
+    "seen": 1795820055.378283,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br6.blazebr.com_29184.json": {
+    "mtime": 1795818675.8709717,
+    "seen": 1795820055.3782837,
+    "ast_hash": "909c5fc6e45a9192364c7e32ee776ae1",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br6.blazebr.com_29184_dim_dmzplus_universe_7_deep_space.json": {
+    "mtime": 1795818675.8725185,
+    "seen": 1795820055.3782845,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br6.blazebr.com_29184_dim_minecraft_overworld.json": {
+    "mtime": 1795818675.8725185,
+    "seen": 1795820055.3782854,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693.json": {
+    "mtime": 1795818675.8722558,
+    "seen": 1795820055.3782861,
+    "ast_hash": "909c5fc6e45a9192364c7e32ee776ae1",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_dragonminez_otherworld.json": {
+    "mtime": 1795818675.8725185,
+    "seen": 1795820055.378287,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_dragonminez_time_chamber.json": {
+    "mtime": 1795818675.8722558,
+    "seen": 1795820055.378288,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_minecraft_overworld.json": {
+    "mtime": 1795818675.871983,
+    "seen": 1795820055.378289,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_dim_torres.json": {
+    "mtime": 1795818675.871983,
+    "seen": 1795820055.3782895,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_mundo_saga.json": {
+    "mtime": 1795818675.871983,
+    "seen": 1795820055.3782902,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_redzone.json": {
+    "mtime": 1795818675.8715582,
+    "seen": 1795820055.3782911,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_saga_world.json": {
+    "mtime": 1795818675.8715582,
+    "seen": 1795820055.378292,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_voidsagas.json": {
+    "mtime": 1795818675.8715582,
+    "seen": 1795820055.3782928,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_voidwarps.json": {
+    "mtime": 1795818675.8715582,
+    "seen": 1795820055.3782935,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_warps.json": {
+    "mtime": 1795818675.8709717,
+    "seen": 1795820055.3782945,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/forgematica/forgematica_sd-br9.blazebr.com_25693_dim_multiworld_warps_certo.json": {
+    "mtime": 1795818675.87032,
+    "seen": 1795820055.3782952,
+    "ast_hash": "c22a3660d8eb93921e0fb5e4563737c9",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/gravitychanger.json": {
+    "mtime": 1795818675.834138,
+    "seen": 1795820055.3782961,
+    "ast_hash": "7f7a532fb685092942e5f8dc4d077526",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/jade/hide-blocks.json": {
+    "mtime": 1795818675.8692124,
+    "seen": 1795820055.3782969,
+    "ast_hash": "da56a1383649dd1ebbbf41d9cfddb0da",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/jade/hide-entities.json": {
+    "mtime": 1795818675.8692124,
+    "seen": 1795820055.3782978,
+    "ast_hash": "7b674db14cfdc978fa9786641eec8df6",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/jade/jade.json": {
+    "mtime": 1795818675.8694541,
+    "seen": 1795820055.3782985,
+    "ast_hash": "bfdbc8df70932e88399bd6c039163be0",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/jade/plugins.json": {
+    "mtime": 1795818675.8694541,
+    "seen": 1795820055.3782995,
+    "ast_hash": "f99f1eeda46a4842a7fd240362e19d2c",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/jade/sort-order.json": {
+    "mtime": 1795818675.8692124,
+    "seen": 1795820055.3783002,
+    "ast_hash": "3c43c6437150579ff89f4b31bb1cec6b",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/mafglib.json": {
+    "mtime": 1795818675.833689,
+    "seen": 1795820055.3783011,
+    "ast_hash": "d8d1ab2efbaf17749531cb75dc7ad330",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/sdu/generated_lang.json": {
+    "mtime": 1795818675.86191,
+    "seen": 1795820055.3783019,
+    "ast_hash": "8d1641ada9522843a5b494849a0838b5",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/sdu/npcs/example_warrior.json": {
+    "mtime": 1795818675.864221,
+    "seen": 1795820055.3783028,
+    "ast_hash": "03f80ffa04251628a31cfe9c0186f5f7",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/tenkaichi_auth/accounts.json": {
+    "mtime": 1795818675.8597991,
+    "seen": 1795820055.3783035,
+    "ast_hash": "79b292e019e3c148c2deb092cc2b465f",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/tenkaichi_autostatus.json": {
+    "mtime": 1795818675.830719,
+    "seen": 1795820055.3783042,
+    "ast_hash": "cacc57cd34553458aefb4b74c99e7c7a",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/tenkaichi_clans.json": {
+    "mtime": 1795818675.830719,
+    "seen": 1795820055.378305,
+    "ast_hash": "d0323c49971a3748e9bee5a2ed6f5246",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/tenkaichi_codes.json": {
+    "mtime": 1795818675.830719,
+    "seen": 1795820055.3783057,
+    "ast_hash": "79924ae23ccde11248c25215a3fb661b",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/tenkaichi_correio.json": {
+    "mtime": 1795818675.8305926,
+    "seen": 1795820055.3783066,
+    "ast_hash": "01858694d65a605bb2c312ed2848247d",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/tenkaichi_economy.json": {
+    "mtime": 1795818675.8295166,
+    "seen": 1795820055.3783073,
+    "ast_hash": "dcc896135e933b09c80b06785590a640",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/tenkaichi_market.json": {
+    "mtime": 1795818675.8287349,
+    "seen": 1795820055.378308,
+    "ast_hash": "be5173aaa2dc035056002821f0b9a721",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/tenkaichi_menu.json": {
+    "mtime": 1795818675.828301,
+    "seen": 1795820055.3783088,
+    "ast_hash": "2cdff5b82f5a01daa79e4f3da7e188bf",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/tenkaichi_ranks.json": {
+    "mtime": 1795818675.828301,
+    "seen": 1795820055.3783097,
+    "ast_hash": "a469a2cba6fca7e1dc29b23105fe458e",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/tenkaichi_titles.json": {
+    "mtime": 1795818675.8282862,
+    "seen": 1795820055.3783107,
+    "ast_hash": "2e81b1c1a84946173a40483893db8a0b",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/config/tenkaichigeral_autoorb.json": {
+    "mtime": 1795818675.8282862,
+    "seen": 1795820055.3783114,
+    "ast_hash": "ef138f763c044225f7f297445fdfdf21",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/vk_swiftshader_icd.json": {
+    "mtime": 1795818670.2183108,
+    "seen": 1795820055.378312,
+    "ast_hash": "8642dd3a87e2de6e991fae08458e302b",
+    "semantic_hash": ""
+  },
+  "shared/types.ts": {
+    "mtime": 1795654284.2941127,
+    "seen": 1795817482.7819989,
+    "ast_hash": "b31bea39b0ac5bab2d254228add945a2",
+    "semantic_hash": ""
+  },
+  "src/App.tsx": {
+    "mtime": 1795817455.6084893,
+    "seen": 1795817482.782,
+    "ast_hash": "7fae29f51e7ccfeb30ee8c5cc031890d",
+    "semantic_hash": ""
+  },
+  "src/components/AuthGateScreen.tsx": {
+    "mtime": 1795654378.52605,
+    "seen": 1795817482.7820013,
+    "ast_hash": "3ae9ba34f4ee9dba489e2c6959f9ae3f",
+    "semantic_hash": ""
+  },
+  "src/components/SecondaryViews.tsx": {
+    "mtime": 1795661536.5629256,
+    "seen": 1795817482.7820024,
+    "ast_hash": "f9bbfe2f9db7cda8dca13a99946751fd",
+    "semantic_hash": ""
+  },
+  "src/components/SettingsView.tsx": {
+    "mtime": 1795820027.1088774,
+    "seen": 1795820055.3783174,
+    "ast_hash": "76a6a07c196b8558c0c0b629a1364741",
+    "semantic_hash": ""
+  },
+  "src/components/WikiView.tsx": {
+    "mtime": 1795662386.5681856,
+    "seen": 1795817482.782005,
+    "ast_hash": "d65ff9c2d8d572e2c71b590d3b9b1f43",
+    "semantic_hash": ""
+  },
+  "src/data/tenkaichiContent.ts": {
+    "mtime": 1795650607.381286,
+    "seen": 1795817482.7820063,
+    "ast_hash": "6fa1c708210fca2bc1c7b1854aef011a",
+    "semantic_hash": ""
+  },
+  "src/data/wikiData.ts": {
+    "mtime": 1795662334.0902257,
+    "seen": 1795817482.7820072,
+    "ast_hash": "ef84810af98cd4455c57f221b2161b7f",
+    "semantic_hash": ""
+  },
+  "src/lib/webFallbackApi.ts": {
+    "mtime": 1795654287.8961103,
+    "seen": 1795817482.7820086,
+    "ast_hash": "dde274f19d82bcaf29d6b11a8d7338c1",
+    "semantic_hash": ""
+  },
+  "src/main.tsx": {
+    "mtime": 1795650701.7722337,
+    "seen": 1795817482.7820096,
+    "ast_hash": "aa122bdcf833a2c00fdf9ca8e5348675",
+    "semantic_hash": ""
+  },
+  "src/vite-env.d.ts": {
+    "mtime": 1795650692.9272387,
+    "seen": 1795817482.7820106,
+    "ast_hash": "11f19b57d7ff22d1060d6d396ecddf4e",
+    "semantic_hash": ""
+  },
+  "tests/authSecurity.test.ts": {
+    "mtime": 1795654349.1230698,
+    "seen": 1795817482.782012,
+    "ast_hash": "06bcc65473c840914b3c7981ea36e35c",
+    "semantic_hash": ""
+  },
+  "tests/bun-test.d.ts": {
+    "mtime": 1795654411.1050286,
+    "seen": 1795817482.782013,
+    "ast_hash": "2b5e6fcef0e951c0a1e544a2255057fe",
+    "semantic_hash": ""
+  },
+  "tests/launcher.test.ts": {
+    "mtime": 1795817459.8214817,
+    "seen": 1795817482.7820141,
+    "ast_hash": "7bd572b9009f08a1a493bb0fc9b8ae34",
+    "semantic_hash": ""
+  },
+  "tsconfig.electron.json": {
+    "mtime": 1795654155.6541953,
+    "seen": 1795817482.7820153,
+    "ast_hash": "8c0656cbe10c645c3c3894d4b003d2d4",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1795650408.5963957,
+    "seen": 1795817482.7820165,
+    "ast_hash": "cb3d65b786efb4a6c55dd894796c0193",
+    "semantic_hash": ""
+  },
+  "vite.config.ts": {
+    "mtime": 1795817360.6426594,
+    "seen": 1795817482.7820175,
+    "ast_hash": "2dc6e05267a1a1296cdb27c2b9f11599",
+    "semantic_hash": ""
+  },
+  ".github/workflows/build.yml": {
+    "mtime": 1795651258.9959188,
+    "seen": 1795817482.782019,
+    "ast_hash": "d5e50ed4db76024bdbc82b65e1c1635e",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795650766.261198,
+    "seen": 1795817482.7820199,
+    "ast_hash": "b071bc032ceebd3f85b7dcbded5b3cfc",
+    "semantic_hash": ""
+  },
+  "bundled-pack/options.txt": {
+    "mtime": 1795655177.515158,
+    "seen": 1795817482.7820208,
+    "ast_hash": "90725143f417d29a50ec2003a7a4e927",
+    "semantic_hash": ""
+  },
+  "docs/GUIA_COMBATE_PLAYER.md": {
+    "mtime": 1795661039.6195285,
+    "seen": 1795817482.7820222,
+    "ast_hash": "d32d5a1a53a19c96e37f829a8e01aa0c",
+    "semantic_hash": ""
+  },
+  "docs/GUIA_COMPLETO_TENKAICHI.md": {
+    "mtime": 1795660456.2905233,
+    "seen": 1795817482.7820232,
+    "ast_hash": "c750ade24bae6d674658ef21ae1c19a2",
+    "semantic_hash": ""
+  },
+  "docs/wiki_tenkaichi.html": {
+    "mtime": 1795661284.7831488,
+    "seen": 1795817482.7820241,
+    "ast_hash": "84e8f0d438ba6066bbedc5f47edac2b2",
+    "semantic_hash": ""
+  },
+  "electron-builder.yml": {
+    "mtime": 1795652702.0500603,
+    "seen": 1795817482.782025,
+    "ast_hash": "f7c32c36191acb7b76c786a7866b49a6",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1795650604.7192874,
+    "seen": 1795817482.7820265,
+    "ast_hash": "e1381d0439d0d07d7edef3159b960765",
+    "semantic_hash": ""
+  },
+  "release/builder-debug.yml": {
+    "mtime": 1795818891.7119136,
+    "seen": 1795820055.3783357,
+    "ast_hash": "58ff1b5c5a3f6de3d9765b29adde5f1f",
+    "semantic_hash": ""
+  },
+  "release/builder-effective-config.yaml": {
+    "mtime": 1795818662.8703241,
+    "seen": 1795820055.3783364,
+    "ast_hash": "4c4aedae55ef2b946cbbe598095d6406",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/LICENSE.electron.txt": {
+    "mtime": 1795818663.2583234,
+    "seen": 1795820055.3783376,
+    "ast_hash": "4d42118d35941e0f664dddbd83f633c5",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/LICENSES.chromium.html": {
+    "mtime": 1795818663.421323,
+    "seen": 1795820055.3783383,
+    "ast_hash": "edaeffe92dbfd973958c9d2267201b32",
+    "semantic_hash": ""
+  },
+  "release/linux-unpacked/resources/bundled-pack/options.txt": {
+    "mtime": 1795818666.1049933,
+    "seen": 1795820055.378339,
+    "ast_hash": "90725143f417d29a50ec2003a7a4e927",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/LICENSE.electron.txt": {
+    "mtime": 1795818669.9503114,
+    "seen": 1795820055.3783398,
+    "ast_hash": "4d42118d35941e0f664dddbd83f633c5",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/LICENSES.chromium.html": {
+    "mtime": 1795818669.9693112,
+    "seen": 1795820055.3783407,
+    "ast_hash": "edaeffe92dbfd973958c9d2267201b32",
+    "semantic_hash": ""
+  },
+  "release/win-unpacked/resources/bundled-pack/options.txt": {
+    "mtime": 1795818675.232228,
+    "seen": 1795820055.3783414,
+    "ast_hash": "90725143f417d29a50ec2003a7a4e927",
+    "semantic_hash": ""
+  },
+  "src/assets/app-icon.png": {
+    "mtime": 1795817427.9755387,
+    "seen": 1795817482.7820368,
+    "ast_hash": "7f17469b68ff80ebf1d53b218e5902be",
+    "semantic_hash": ""
+  },
+  "src/assets/discord-character.png": {
+    "mtime": 1795817428.417538,
+    "seen": 1795817482.782038,
+    "ast_hash": "192618ad48d8688f6c9932fa08a86a1f",
+    "semantic_hash": ""
+  },
+  "src/assets/hero-bg.png": {
+    "mtime": 1795817428.6695375,
+    "seen": 1795817482.782039,
+    "ast_hash": "dda842bffca365ad09ae595a6db5e81c",
+    "semantic_hash": ""
+  },
+  "src/assets/news-season.png": {
+    "mtime": 1795817429.1505365,
+    "seen": 1795817482.78204,
+    "ast_hash": "0d72b4cb7a70d8caa30d9812b35f6180",
+    "semantic_hash": ""
+  }
+}

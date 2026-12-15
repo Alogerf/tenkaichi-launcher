@@ -1,0 +1,49 @@
+
+[dragonball_vfx]
+	#Overall visual quality preset: LOW, MEDIUM, HIGH, ULTRA (LOW recommended on 3-4 GB RAM PCs).
+	#Allowed Values: LOW, MEDIUM, HIGH, ULTRA
+	qualityPreset = "LOW"
+	#Enable brief anime impact frames & radial speedlines on heavy finishers and perfect parries.
+	enableImpactFrames = true
+	#Enable 3D super-speed afterimages during Z-Vanish dashes, evasions, and rapid strikes.
+	enableAfterimages = true
+	#Enable organic multi-layered animated Ki auras, lightning, and levitating pebbles.
+	enableDynamicAura = true
+	#Enable ground craters, cel-shaded dust shockwaves, and Yutapon flying rock debris.
+	enableEnvironmentalDebris = false
+	#Enable shock rings, ground dust wakes, and beam-clash flares on DMZ Ki attacks.
+	enableKiProjectileEnhancements = true
+	#Override maximum simultaneous 3D VFX slots (0 uses preset default; up to 48).
+	#Range: 0 ~ 48
+	maxSimultaneousVfxOverride = 0
+	#Enable depth-softened procedural GLSL VFX shaders (automatically skipped on LOW preset).
+	enableCustomShaders = false
+	#Enable 2-mip half-res selective HDR Ki bloom (active on HIGH/ULTRA presets).
+	enableSelectiveBloom = false
+	#Enable screen-space shockwave & heat-haze air refraction (active on HIGH/ULTRA presets).
+	enableSpatialDistortion = false
+	#Enable dynamic Ki point-light illumination on nearby terrain (active on ULTRA preset).
+	enableDynamicVfxLighting = false
+	#Enable continuous Catmull-Rom fist, weapon & Ki projectile motion trails.
+	enableMotionTrails = true
+	#Keep the 3rd-person crosshair centered instead of letting DMZ Over-the-Shoulder camera shift it off-center.
+	lockThirdPersonCrosshairCenter = true
+	#Presentation priority: PHYSICAL_CINEMATIC (physical motion, air pressure, cracks, restrained glow) or ANIME_KI_BALANCED.
+	#Allowed Values: PHYSICAL_CINEMATIC, ANIME_KI_BALANCED
+	visualMode = "PHYSICAL_CINEMATIC"
+	#Enable procedural weight lean, landing compression, hit recoil, and follow-through bone layer.
+	enablePhysicalMotionLayer = true
+	#Enable aerodynamic air pressure cones, shock rings, and flyby wind wake coupling.
+	enableAirPressureSystem = true
+
+[hud]
+	#Render Impact Combat's permanent side vitals HUD (HP, Ki, Stamina/Vigor, Posture, Style) and hide vanilla hearts.
+	enableSideVitalsHud = true
+	#Suppress DMZ's native player HUD (Xenoverse/Alternative/Modern/Minecraft) when the Impact Combat side HUD is active.
+	replaceDmzPlayerHud = true
+	#Render the mirrored right-side target HP plate when locked-on or engaging an enemy.
+	enableTargetSideHud = true
+	#Scale multiplier for the Impact Combat side vitals HUD (0.70 to 1.40).
+	#Range: 0.7 ~ 1.4
+	sideHudScale = 1.0
+

@@ -1,0 +1,12 @@
+{
+  "npcName": "Freeza",
+  "npcTexture": "",
+  "dialogLines": [
+    "Hm... Um Saiyajin? Que patético.",
+    "Vou-te destruir como fiz com o planeta Vegeta.",
+    "Prepara-te para a morte!"
+  ],
+  "choices": [
+    { "label": "Lutar!", "action": "start_freeza_saga" }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "id": "cores",
+  "title": "&8✎ Cor do Chat",
+  "rows": 4,
+  "locked": true,
+  "command": "cores",
+  "items": [
+
+    {
+      "slot": 10,
+      "item": "minecraft:red_wool",
+      "name": "&cVermelho",
+      "lore": [
+        "&7Clique para falar em &cvermelho&7."
+      ],
+      "decorative": false,
+      "actions": [
+        { "type": "COMMAND_AS_PLAYER", "value": "legendchat setformat &c" },
+        { "type": "CLOSE_MENU",        "value": "" }
+      ]
+    },
+
+    {
+      "slot": 11,
+      "item": "minecraft:orange_wool",
+      "name": "&6Laranja",
+      "lore": [
+        "&7Clique para falar em &6laranja&7."
+      ],
+      "decorative": false,
+      "actions": [
+        { "type": "COMMAND_AS_PLAYER", "value": "legendchat setformat &6" },
+        { "type": "CLOSE_MENU",        "value": "" }
+      ]
+    },
+
+    {
+      "slot": 12,
+      "item": "minecraft:yellow_wool",
+      "name": "&eAmarelo",
+      "lore": [
+        "&7Clique para falar em &eamarelo&7."
+      ],
+      "decorative": false,
+      "actions": [
+        { "type": "COMMAND_AS_PLAYER", "value": "legendchat setformat &e" },
+        { "type": "CLOSE_MENU",        "value": "" }
+      ]
+    },
+
+    {
+      "slot": 13,
+      "item": "minecraft:lime_wool",
+      "name": "&aVerde",
+      "lore": [
+        "&7Clique para falar em &averde&7."
+      ],
+      "decorative": false,
+      "actions": [
+        { "type": "COMMAND_AS_PLAYER", "value": "legendchat setformat &a" },
+        { "type": "CLOSE_MENU",        "value": "" }
+      ]
+    },
+
+    {
+      "slot": 14,
+      "item": "minecraft:green_wool",
+      "name": "&2Verde Escuro",
+      "lore": [
+        "&7Clique para falar em &2verde escuro&7."
+      ],
+      "decorative": false,
+      "actions": [
+        { "type": "COMMAND_AS_PLAYER", "value": "legendchat setformat &2" },
+        { "type": "CLOSE_MENU",        "value": "" }
+      ]
+    },
+
+    {
+      "slot": 15,
+      "item": "minecraft:light_blue_wool",
+      "name": "&bCiano",
+      "lore": [
+        "&7Clique para falar em &bciano&7."
+      ],
+      "decorative": false,
+      "actions": [
+        { "type": "COMMAND_AS_PLAYER", "value": "legendchat setformat &b" },
+        { "type": "CLOSE_MENU",        "value": "" }
+      ]
+    },
+
+    {
+      "slot": 16,
+      "item": "minecraft:cyan_wool",
+      "name": "&3Azul Turquesa",
+      "lore": [
+        "&7Clique para falar em &3turquesa&7."
+      ],
+      "decorative": false,
+      "actions": [
+        { "type": "COMMAND_AS_PLAYER", "value": "legendchat setformat &3" },
+        { "type": "CLOSE_MENU",        "value": "" }
+      ]
+    },
+
+    {
+      "slot": 19,
+      "item": "minecraft:blue_wool",
+      "name": "&9Azul",
+      "lore": [
+        "&7Clique para falar em &9azul&7."
+      ],
+      "decorative": false,
+      "actions": [
+        { "type": "COMMAND_AS_PLAYER", "value": "legendchat setformat &9" },
+        { "type": "CLOSE_MENU",        "value": "" }
+      ]
+    },
+
+    {
+      "slot": 20,
+      "item": "minecraft:blue_wool",
+      "name": "&1Azul Escuro",
+      "lore": [
+        "&7Clique para falar em &1azul escuro&7."
+      ],
+      "decorative": false,
+      "actions": [
+        { "type": "COMMAND_AS_PLAYER", "value": "legendchat setformat &1" },
+        { "type": "CLOSE_MENU",        "value": "" }
+      ]
+    },
+
+    {
+      "slot": 21,
+      "item": "minecraft:magenta_wool",
+      "name": "&dRosa",
+      "lore": [
+        "&7Clique para falar em &drosa&7."
+      ],
+      "decorative": false,
+      "actions": [
+        { "type": "COMMAND_AS_PLAYER", "value": "legendchat setformat &d" },
+        { "type": "CLOSE_MENU",        "value": "" }
+      ]
+    },
+
+    {
+      "slot": 22,
+      "item": "minecraft:purple_wool",
+      "name": "&5Roxo",
+      "lore": [
+        "&7Clique para falar em &5roxo&7."
+      ],
+      "decorative": false,
+      "actions": [
+        { "type": "COMMAND_AS_PLAYER", "value": "legendchat setformat &5" },
+        { "type": "CLOSE_MENU",        "value": "" }
+      ]
+    },
+
+    {
+      "slot": 23,
+      "item": "minecraft:white_wool",
+      "name": "&fBranco",
+      "lore": [
+        "&7Clique para falar em &fbranco&7."
+      ],
+      "decorative": false,
+      "actions": [
+        { "type": "COMMAND_AS_PLAYER", "value": "legendchat setformat &f" },
+        { "type": "CLOSE_MENU",        "value": "" }
+      ]
+    },
+
+    {
+      "slot": 24,
+      "item": "minecraft:light_gray_wool",
+      "name": "&7Cinzento",
+      "lore": [
+        "&7Clique para falar em &7cinzento."
+      ],
+      "decorative": false,
+      "actions": [
+        { "type": "COMMAND_AS_PLAYER", "value": "legendchat setformat &7" },
+        { "type": "CLOSE_MENU",        "value": "" }
+      ]
+    },
+
+    {
+      "slot": 25,
+      "item": "minecraft:gray_wool",
+      "name": "&8Cinzento Escuro",
+      "lore": [
+        "&7Clique para falar em &8cinzento escuro."
+      ],
+      "decorative": false,
+      "actions": [
+        { "type": "COMMAND_AS_PLAYER", "value": "legendchat setformat &8" },
+        { "type": "CLOSE_MENU",        "value": "" }
+      ]
+    },
+
+    {
+      "slot": 28,
+      "item": "minecraft:black_wool",
+      "name": "&0Preto",
+      "lore": [
+        "&7Clique para falar em &0preto."
+      ],
+      "decorative": false,
+      "actions": [
+        { "type": "COMMAND_AS_PLAYER", "value": "legendchat setformat &0" },
+        { "type": "CLOSE_MENU",        "value": "" }
+      ]
+    },
+
+    {
+      "slot": 31,
+      "item": "minecraft:barrier",
+      "name": "&cResetar Cor",
+      "lore": [
+        "&7Clique para voltar à cor",
+        "&7padrão do teu cargo."
+      ],
+      "decorative": false,
+      "actions": [
+        { "type": "COMMAND_AS_PLAYER", "value": "legendchat setformat reset" },
+        { "type": "CLOSE_MENU",        "value": "" }
+      ]
+    }
+
+  ]
+}

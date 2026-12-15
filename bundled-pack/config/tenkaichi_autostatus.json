@@ -1,0 +1,47 @@
+{
+  "players": {
+    "bcb9a996-c11d-4a90-a2a0-ead7526fa789": {
+      "enabled": true,
+      "continuous": true,
+      "mode": "CUSTOM_PERCENT",
+      "rules": [
+        {
+          "stat": "STR",
+          "enabled": true,
+          "targetCap": 5000,
+          "weightPercent": 25
+        },
+        {
+          "stat": "SKP",
+          "enabled": true,
+          "targetCap": 500,
+          "weightPercent": 27
+        },
+        {
+          "stat": "VIT",
+          "enabled": true,
+          "targetCap": 5000,
+          "weightPercent": 27
+        },
+        {
+          "stat": "RES",
+          "enabled": true,
+          "targetCap": 500,
+          "weightPercent": 21
+        },
+        {
+          "stat": "ENE",
+          "enabled": false,
+          "targetCap": 0,
+          "weightPercent": 0
+        },
+        {
+          "stat": "PWR",
+          "enabled": false,
+          "targetCap": 0,
+          "weightPercent": 0
+        }
+      ]
+    }
+  }
+}

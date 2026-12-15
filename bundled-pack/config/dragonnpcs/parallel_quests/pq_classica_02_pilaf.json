@@ -1,0 +1,146 @@
+{
+    "id": "pq_classica_02_pilaf",
+    "number": 2,
+    "title": "O Castelo do Príncipe Pilaf",
+    "ui_bg_type": "grid_orange",
+    "description": "Encontre Pilaf e desarme a bomba antes que o castelo vá pelos ares!",
+    "stars_difficulty": 1,
+    "difficulty_label": "FÁCIL",
+    "time_limit_seconds": 600,
+    "unlock_requirement": "",
+    "rewards": [
+        "100.000 DMZ Points (Rank Z)",
+        "80.000 DMZ Points (Rank S)",
+        "60.000 DMZ Points (Rank A)",
+        "40.000 DMZ Points (Rank B)",
+        "20.000 DMZ Points (Rank C)",
+        "Senzu Bean (Rank Z)"
+    ],
+    "win_conditions": [
+        "Desarmar a Bomba",
+        "Derrotar o Príncipe Pilaf"
+    ],
+    "lose_conditions": [
+        "Tempo esgotado",
+        "Sua party inteira ser derrotada"
+    ],
+    "initial_stage": "fase1_castelopilaf",
+    "stages": {
+        "fase1_castelopilaf": {
+            "name": "Corredor de Entrada",
+            "type": "WAVE",
+            "arena_id": "kamilookout",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "waves": [
+                {
+                    "enemies": [
+                        {
+                            "id": "tenkaichigeral:saga_shu",
+                            "quantidade": 1,
+                            "override_health": 4807.2,
+                            "override_damage": 90.1,
+                            "override_ki_damage": 149.4
+                        },
+                        {
+                            "id": "tenkaichigeral:saga_mai",
+                            "quantidade": 1,
+                            "override_health": 4807.2,
+                            "override_damage": 90.1,
+                            "override_ki_damage": 149.4
+                        }
+                    ]
+                }
+            ],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "defuse_stage",
+                    "coords": [
+                        15,
+                        1,
+                        0
+                    ]
+                },
+                {
+                    "type": "BOSS_FINAL",
+                    "target_stage": "boss_stage",
+                    "coords": [
+                        0,
+                        1,
+                        15
+                    ]
+                }
+            ]
+        },
+        "defuse_stage": {
+            "name": "Sala da Bomba de Autodestruição",
+            "type": "BOMB_DEFUSE",
+            "arena_id": "desert",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "fase1_castelopilaf",
+                    "coords": [
+                        0,
+                        1,
+                        -15
+                    ]
+                }
+            ]
+        },
+        "boss_stage": {
+            "name": "Sala do Trono: Pilaf Robô",
+            "type": "BOSS",
+            "arena_id": "kamilookout",
+            "portal_spawn_coords": [
+                0,
+                2,
+                0
+            ],
+            "is_final": true,
+            "boss": {
+                "id": "tenkaichigeral:saga_pilaf",
+                "override_health": 9473.9,
+                "override_damage": 175.2,
+                "override_ki_damage": 290.5
+            }
+        }
+    },
+    "rewards_by_rank": {
+        "C": {
+            "commands": [
+                "dmzpoints add 20000 %player%"
+            ]
+        },
+        "B": {
+            "commands": [
+                "dmzpoints add 40000 %player%"
+            ]
+        },
+        "A": {
+            "commands": [
+                "dmzpoints add 60000 %player%"
+            ]
+        },
+        "S": {
+            "commands": [
+                "dmzpoints add 80000 %player%"
+            ]
+        },
+        "Z": {
+            "commands": [
+                "dmzpoints add 100000 %player%",
+                "give %player% dragonminez:senzu_bean 5"
+            ]
+        }
+    }
+}

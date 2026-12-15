@@ -1,0 +1,13 @@
+{
+  "npcName": "Kaioshin do Tempo",
+  "npcTexture": "customgui:textures/gui/kaioshin_tempo.png",
+  "dialogLines": [
+    "Bem-vindo ao Arquivo do Tempo, guerreiro.",
+    "As linhas do tempo estão fragmentadas...",
+    "Só um verdadeiro guerreiro pode restaurar a ordem!"
+  ],
+  "choices": [
+    { "label": "Ver Sagas",  "action": "open_saga_menu" },
+    { "label": "Agora não",  "action": "decline_saga" }
+  ]
+}

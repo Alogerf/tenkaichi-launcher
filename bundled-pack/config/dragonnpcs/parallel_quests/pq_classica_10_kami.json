@@ -1,0 +1,206 @@
+{
+    "id": "pq_classica_10_kami",
+    "number": 10,
+    "title": "O Julgamento Celestial",
+    "ui_bg_type": "rift_magenta",
+    "description": "Enfrente o teste de Popo e de Kami em Kami Lookout antes de descer para o Torneio contra Cyborg Tao Pai Pai e Piccolo Jr corrompido!",
+    "stars_difficulty": 5,
+    "difficulty_label": "EXTREMO",
+    "time_limit_seconds": 1000,
+    "unlock_requirement": "",
+    "rewards": [
+        "10.000.000 DMZ Points (Rank Z)",
+        "8.000.000 DMZ Points (Rank S)",
+        "6.000.000 DMZ Points (Rank A)",
+        "4.000.000 DMZ Points (Rank B)",
+        "2.000.000 DMZ Points (Rank C)",
+        "Senzu Bean (Rank Z)"
+    ],
+    "win_conditions": [
+        "Completar o Simon Says com Popo",
+        "Derrotar Kamisama",
+        "Derrotar Cyborg Tao Pai Pai",
+        "Derrotar Piccolo Junior Corrompido"
+    ],
+    "lose_conditions": [
+        "Tempo esgotado",
+        "Sua party inteira ser derrotada"
+    ],
+    "initial_stage": "hub_kami",
+    "stages": {
+        "hub_kami": {
+            "name": "Plataforma Sagrada do Templo",
+            "type": "WAVE",
+            "arena_id": "kamilookout",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "waves": [],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "popo_says",
+                    "coords": [
+                        15,
+                        1,
+                        0
+                    ]
+                },
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "kami_fight",
+                    "coords": [
+                        -15,
+                        1,
+                        0
+                    ]
+                },
+                {
+                    "type": "BOSS_FINAL",
+                    "target_stage": "cyborg_tao",
+                    "coords": [
+                        0,
+                        1,
+                        15
+                    ]
+                }
+            ]
+        },
+        "popo_says": {
+            "name": "Treino Mental do Sr. Popo",
+            "type": "SIMON_SAYS",
+            "arena_id": "kamilookout",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "hub_kami",
+                    "coords": [
+                        0,
+                        1,
+                        -15
+                    ]
+                }
+            ]
+        },
+        "kami_fight": {
+            "name": "Duelo da Pureza: Kamisama",
+            "type": "WAVE",
+            "arena_id": "kamilookout",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "waves": [
+                {
+                    "enemies": [
+                        {
+                            "id": "tenkaichigeral:saga_kamisama",
+                            "quantidade": 1,
+                            "override_health": 491254.8,
+                            "override_damage": 12555.2,
+                            "override_ki_damage": 20825.9
+                        }
+                    ]
+                }
+            ],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "hub_kami",
+                    "coords": [
+                        0,
+                        1,
+                        -15
+                    ]
+                }
+            ]
+        },
+        "cyborg_tao": {
+            "name": "Revanche no 23º Torneio: Cyborg Tao Pai Pai",
+            "type": "WAVE",
+            "arena_id": "arenatorneio",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "waves": [
+                {
+                    "enemies": [
+                        {
+                            "id": "tenkaichigeral:saga_cyborg_tao",
+                            "quantidade": 1,
+                            "override_health": 911018.7,
+                            "override_damage": 20545.5,
+                            "override_ki_damage": 33734.7
+                        }
+                    ]
+                }
+            ],
+            "portals": [
+                {
+                    "type": "INDIVIDUAL",
+                    "target_stage": "boss_stage",
+                    "coords": [
+                        0,
+                        1,
+                        15
+                    ]
+                }
+            ]
+        },
+        "boss_stage": {
+            "name": "Confronto Final: Piccolo Junior",
+            "type": "BOSS",
+            "arena_id": "arenatorneio",
+            "portal_spawn_coords": [
+                0,
+                1,
+                0
+            ],
+            "is_final": true,
+            "boss": {
+                "id": "tenkaichigeral:saga_piccolo_corrupted",
+                "override_health": 1746908.0,
+                "override_damage": 31097.9,
+                "override_ki_damage": 54708.9
+            }
+        }
+    },
+    "rewards_by_rank": {
+        "C": {
+            "commands": [
+                "dmzpoints add 2000000 %player%"
+            ]
+        },
+        "B": {
+            "commands": [
+                "dmzpoints add 4000000 %player%"
+            ]
+        },
+        "A": {
+            "commands": [
+                "dmzpoints add 6000000 %player%"
+            ]
+        },
+        "S": {
+            "commands": [
+                "dmzpoints add 8000000 %player%"
+            ]
+        },
+        "Z": {
+            "commands": [
+                "dmzpoints add 10000000 %player%",
+                "give %player% dragonminez:senzu_bean 5"
+            ]
+        }
+    }
+}

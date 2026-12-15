@@ -1,0 +1,43 @@
+{
+  "name": "tenkaichi-launcher",
+  "version": "1.0.0",
+  "description": "Tenkaichi Launcher - Launcher oficial multiplataforma (Linux e Windows) para Minecraft Original e Pirata com auto-login no mod TenkaichiGeral",
+  "main": "dist-electron/electron/main.js",
+  "homepage": "https://tenkaichidmz.com.br",
+  "author": "Tenkaichi <suporte@tenkaichidmz.com.br>",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "dev:electron": "bun run build:electron && NODE_ENV=development electron .",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "bun run build:renderer && bun run build:electron",
+    "manifest:mods": "bun run scripts/generateModpackManifest.ts",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test": "bun test",
+    "package:linux": "bun run build && electron-builder --linux --publish never",
+    "package:win": "bun run build && electron-builder --win --publish never",
+    "package:win:installer": "bun run build && electron-builder --win nsis portable --publish never",
+    "package:all": "bun run build && electron-builder --linux --win --publish never"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "electron-updater": "^6.8.11",
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/adm-zip": "^0.5.7",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.17",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6"
+  }
+}

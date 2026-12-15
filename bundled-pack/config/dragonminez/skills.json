@@ -1,0 +1,840 @@
+{
+  "configVersion": "2.2.1",
+  "kiSkills": [
+    "spiritbomb",
+    "supernova",
+    "supernova_cooler",
+    "big_bang",
+    "burning_attack",
+    "sokidan",
+    "final_flash",
+    "heat_dome",
+    "kikoho",
+    "neo_kikoho",
+    "kamehameha",
+    "galick_gun",
+    "masenko",
+    "kienzan",
+    "kienzan_doble",
+    "death_beam",
+    "makkanko",
+    "emperor_death_beam",
+    "dodonpa",
+    "ki_barrage",
+    "final_explosion",
+    "soul_punisher",
+    "fake_moon",
+    "mouth_blast",
+    "assault_rain",
+    "blaster_meteor",
+    "kill_driver",
+    "hellzone_grenade"
+  ],
+  "formSkills": [
+    "superforms",
+    "legendaryforms",
+    "godforms",
+    "androidforms"
+  ],
+  "stackSkills": [
+    "kaioken",
+    "ultimate"
+  ],
+  "androidBlacklistedForms": [
+    "superforms",
+    "legendaryforms"
+  ],
+  "skills": {
+    "makkanko": {
+      "costs": [
+        3500
+      ],
+      "allowedRaces": []
+    },
+    "supernova_cooler": {
+      "costs": [
+        15000
+      ],
+      "allowedRaces": []
+    },
+    "deadly_dance_vegetto": {
+      "costs": [
+        12000
+      ],
+      "allowedRaces": []
+    },
+    "kiboost": {
+      "costs": [
+        2000,
+        4000,
+        6000,
+        8000
+      ],
+      "allowedRaces": []
+    },
+    "super_god_fist": {
+      "costs": [
+        10000
+      ],
+      "allowedRaces": []
+    },
+    "sprint": {
+      "costs": [
+        300,
+        600,
+        900,
+        1200,
+        1500,
+        1800,
+        2100,
+        2400,
+        2700,
+        3000
+      ],
+      "allowedRaces": []
+    },
+    "ki_barrage": {
+      "costs": [
+        1000
+      ],
+      "allowedRaces": []
+    },
+    "wolf_fang": {
+      "costs": [
+        3500
+      ],
+      "allowedRaces": []
+    },
+    "kimanipulation": {
+      "costs": [
+        600,
+        1200,
+        1800,
+        2200,
+        2600,
+        2800,
+        3000,
+        3200,
+        3600,
+        4000
+      ],
+      "allowedRaces": []
+    },
+    "burning_attack": {
+      "costs": [
+        3500
+      ],
+      "allowedRaces": []
+    },
+    "kicontrol": {
+      "costs": [
+        3000
+      ],
+      "allowedRaces": []
+    },
+    "supernova": {
+      "costs": [
+        12000
+      ],
+      "allowedRaces": []
+    },
+    "dragon_fist": {
+      "costs": [
+        6000
+      ],
+      "allowedRaces": []
+    },
+    "kiprotection": {
+      "costs": [
+        600,
+        1200,
+        1800,
+        2200,
+        2600,
+        2800,
+        3000,
+        3200,
+        3600,
+        4000
+      ],
+      "allowedRaces": []
+    },
+    "spiritbomb": {
+      "costs": [
+        10000
+      ],
+      "allowedRaces": []
+    },
+    "jump": {
+      "costs": [
+        300,
+        600,
+        900,
+        1200,
+        1500,
+        1800,
+        2100,
+        2400,
+        2700,
+        3000
+      ],
+      "allowedRaces": []
+    },
+    "kienzan_doble": {
+      "costs": [
+        4000
+      ],
+      "allowedRaces": []
+    },
+    "ultimate": {
+      "costs": [
+        -1
+      ],
+      "allowedRaces": []
+    },
+    "emperor_death_beam": {
+      "costs": [
+        5000
+      ],
+      "allowedRaces": []
+    },
+    "taiyoken": {
+      "costs": [
+        2000
+      ],
+      "allowedRaces": []
+    },
+    "final_explosion": {
+      "costs": [
+        20000
+      ],
+      "allowedRaces": []
+    },
+    "kamehameha": {
+      "costs": [
+        2000
+      ],
+      "allowedRaces": []
+    },
+    "death_beam": {
+      "costs": [
+        2500
+      ],
+      "allowedRaces": []
+    },
+    "deadly_dance": {
+      "costs": [
+        8000
+      ],
+      "allowedRaces": []
+    },
+    "fusion": {
+      "costs": [
+        25000,
+        5000,
+        10000,
+        15000,
+        20000
+      ],
+      "allowedRaces": []
+    },
+    "fake_moon": {
+      "costs": [
+        3000
+      ],
+      "allowedRaces": []
+    },
+    "ki_infusion": {
+      "costs": [
+        600,
+        1200,
+        1800,
+        2200,
+        2600,
+        2800,
+        3000,
+        3200,
+        3600,
+        4000
+      ],
+      "allowedRaces": []
+    },
+    "soul_punisher": {
+      "costs": [
+        25000
+      ],
+      "allowedRaces": []
+    },
+    "instant_transmission": {
+      "costs": [
+        600,
+        1200,
+        1800,
+        2200,
+        2600,
+        2800,
+        3000,
+        3200,
+        3600,
+        4000
+      ],
+      "allowedRaces": []
+    },
+    "masenko": {
+      "costs": [
+        1500
+      ],
+      "allowedRaces": []
+    },
+    "defense_penetration": {
+      "costs": [
+        600,
+        1200,
+        1800,
+        2200,
+        2600,
+        2800,
+        3000,
+        3200,
+        3600,
+        4000
+      ],
+      "allowedRaces": []
+    },
+    "healing_reduction": {
+      "costs": [
+        600,
+        1200,
+        1800,
+        2200,
+        2600,
+        2800,
+        3000,
+        3200,
+        3600,
+        4000
+      ],
+      "allowedRaces": []
+    },
+    "big_bang": {
+      "costs": [
+        4000
+      ],
+      "allowedRaces": []
+    },
+    "final_flash": {
+      "costs": [
+        5000
+      ],
+      "allowedRaces": []
+    },
+    "kaioken": {
+      "costs": [
+        1000,
+        1500,
+        2500,
+        4000,
+        7500
+      ],
+      "allowedRaces": []
+    },
+    "galick_gun": {
+      "costs": [
+        2000
+      ],
+      "allowedRaces": []
+    },
+    "meteor": {
+      "costs": [
+        3000
+      ],
+      "allowedRaces": []
+    },
+    "kienzan": {
+      "costs": [
+        3000
+      ],
+      "allowedRaces": []
+    },
+    "kaioken_attack": {
+      "costs": [
+        5000
+      ],
+      "allowedRaces": []
+    },
+    "oozaru_fist": {
+      "costs": [
+        15000
+      ],
+      "allowedRaces": []
+    },
+    "fly": {
+      "costs": [
+        1500,
+        600,
+        900,
+        1200,
+        1500,
+        1800,
+        2100,
+        2400,
+        2700,
+        3000
+      ],
+      "allowedRaces": []
+    },
+    "potentialunlock": {
+      "costs": [
+        600,
+        1600,
+        2400,
+        3200,
+        4000,
+        4800,
+        5600,
+        6400,
+        7200,
+        8000,
+        -1,
+        8800,
+        9600
+      ],
+      "allowedRaces": []
+    },
+    "meditation": {
+      "costs": [
+        300,
+        600,
+        900,
+        1200,
+        1500,
+        1800,
+        2100,
+        2400,
+        2700,
+        3000
+      ],
+      "allowedRaces": []
+    },
+    "kisense": {
+      "costs": [
+        300,
+        600,
+        900,
+        1200,
+        1500,
+        1800,
+        2100,
+        2400,
+        2700,
+        3000
+      ],
+      "allowedRaces": []
+    },
+    "sokidan": {
+      "costs": [
+        4000
+      ],
+      "allowedRaces": []
+    },
+    "android_combo": {
+      "costs": [
+        14000
+      ],
+      "allowedRaces": [
+        "android"
+      ]
+    },
+    "gum_bind": {
+      "costs": [
+        9000
+      ],
+      "allowedRaces": [
+        "majin"
+      ]
+    },
+    "afterimage": {
+      "costs": [
+        2500
+      ],
+      "allowedRaces": []
+    },
+    "kill_driver": {
+      "costs": [
+        16000
+      ],
+      "allowedRaces": []
+    },
+    "dimensional_teleport": {
+      "costs": [
+        12000
+      ],
+      "allowedRaces": []
+    },
+    "candy_beam": {
+      "costs": [
+        5000
+      ],
+      "allowedRaces": [
+        "majin"
+      ]
+    },
+    "beam_sword_slash": {
+      "costs": [
+        16000
+      ],
+      "allowedRaces": []
+    },
+    "assault_rain": {
+      "costs": [
+        4500
+      ],
+      "allowedRaces": []
+    },
+    "dimensional_punch": {
+      "costs": [
+        18000
+      ],
+      "allowedRaces": []
+    },
+    "mouth_blast": {
+      "costs": [
+        4500
+      ],
+      "allowedRaces": []
+    },
+    "dodonpa": {
+      "costs": [
+        3000
+      ],
+      "allowedRaces": []
+    },
+    "meteor_burst": {
+      "costs": [
+        24000
+      ],
+      "allowedRaces": []
+    },
+    "combo_meteor": {
+      "costs": [
+        7000
+      ],
+      "allowedRaces": []
+    },
+    "oozaru_slam": {
+      "costs": [
+        4000
+      ],
+      "allowedRaces": []
+    },
+    "gum_punch": {
+      "costs": [
+        4000
+      ],
+      "allowedRaces": [
+        "majin"
+      ]
+    },
+    "kikoho": {
+      "costs": [
+        5000
+      ],
+      "allowedRaces": []
+    },
+    "death_chaser": {
+      "costs": [
+        15000
+      ],
+      "allowedRaces": []
+    },
+    "darkness_eye_beam": {
+      "costs": [
+        11000
+      ],
+      "allowedRaces": [
+        "namekian"
+      ]
+    },
+    "spirit_breaker": {
+      "costs": [
+        17000
+      ],
+      "allowedRaces": []
+    },
+    "neo_kikoho": {
+      "costs": [
+        8000
+      ],
+      "allowedRaces": []
+    },
+    "sleep_recovery": {
+      "costs": [
+        3000
+      ],
+      "allowedRaces": [
+        "majin"
+      ]
+    },
+    "shining_sword_attack": {
+      "costs": [
+        9000
+      ],
+      "allowedRaces": []
+    },
+    "perfect_rush": {
+      "costs": [
+        15000
+      ],
+      "allowedRaces": [
+        "bioandroid"
+      ]
+    },
+    "heat_dome": {
+      "costs": [
+        6000
+      ],
+      "allowedRaces": []
+    },
+    "hellzone_grenade": {
+      "costs": [
+        6000
+      ],
+      "allowedRaces": []
+    },
+    "mystic_ball": {
+      "costs": [
+        11000
+      ],
+      "allowedRaces": [
+        "majin"
+      ]
+    },
+    "spirit_breaking_cannon": {
+      "costs": [
+        12000
+      ],
+      "allowedRaces": []
+    },
+    "blue_hurricane": {
+      "costs": [
+        5000
+      ],
+      "allowedRaces": []
+    },
+    "dimensional_sword_attack": {
+      "costs": [
+        22000
+      ],
+      "allowedRaces": []
+    },
+    "blaster_meteor": {
+      "costs": [
+        5000
+      ],
+      "allowedRaces": []
+    },
+    "grab": {
+      "costs": [
+        3500
+      ],
+      "allowedRaces": []
+    },
+    "ultraego": {
+      "costs": [],
+      "allowedRaces": []
+    },
+    "ultrainstinct": {
+      "costs": [],
+      "allowedRaces": []
+    }
+  },
+  "skillOfferings": {
+    "vegeta": [
+      "defense_penetration",
+      "potentialunlock",
+      "galick_gun",
+      "big_bang",
+      "final_flash",
+      "final_explosion",
+      "fake_moon",
+      "deadly_dance_vegetto",
+      "spirit_breaker",
+      "spirit_breaking_cannon"
+    ],
+    "goku": [
+      "fly",
+      "instant_transmission",
+      "fusion",
+      "kamehameha",
+      "spiritbomb",
+      "dragon_fist",
+      "super_god_fist",
+      "oozaru_fist",
+      "beam_sword_slash"
+    ],
+    "oldkai": [
+      "ki_infusion",
+      "healing_reduction",
+      "soul_punisher"
+    ],
+    "frieza": [
+      "fly",
+      "jump",
+      "sprint",
+      "kisense",
+      "meditation",
+      "potentialunlock",
+      "instant_transmission",
+      "death_beam",
+      "emperor_death_beam",
+      "supernova",
+      "kienzan_doble",
+      "deadly_dance",
+      "meteor",
+      "death_chaser"
+    ],
+    "cell": [
+      "kicontrol",
+      "kimanipulation",
+      "ki_infusion",
+      "kiprotection",
+      "defense_penetration",
+      "healing_reduction",
+      "kiboost",
+      "kamehameha",
+      "kienzan",
+      "galick_gun",
+      "masenko",
+      "death_beam",
+      "ki_barrage",
+      "deadly_dance",
+      "meteor",
+      "android_combo",
+      "afterimage",
+      "perfect_rush"
+    ],
+    "roshi": [
+      "jump",
+      "meditation",
+      "kicontrol",
+      "kamehameha",
+      "afterimage"
+    ],
+    "trunks": [
+      "kiboost",
+      "kiprotection",
+      "burning_attack",
+      "galick_gun",
+      "ki_barrage",
+      "meteor",
+      "shining_sword_attack",
+      "heat_dome"
+    ],
+    "piccolo": [
+      "potentialunlock",
+      "kicontrol",
+      "masenko",
+      "makkanko",
+      "ki_barrage",
+      "kienzan",
+      "darkness_eye_beam",
+      "hellzone_grenade"
+    ],
+    "gohan": [
+      "kiboost",
+      "kiprotection",
+      "kisense",
+      "masenko",
+      "makkanko",
+      "kamehameha",
+      "ki_barrage"
+    ],
+    "default": [
+      "jump"
+    ],
+    "yamcha": [
+      "kicontrol",
+      "ki_infusion",
+      "wolf_fang",
+      "sokidan",
+      "kamehameha",
+      "ki_barrage"
+    ],
+    "kingkai": [
+      "kaioken",
+      "potentialunlock",
+      "kimanipulation",
+      "kaioken_attack",
+      "spiritbomb"
+    ],
+    "krillin": [
+      "sprint",
+      "kisense",
+      "kienzan",
+      "kienzan_doble",
+      "ki_barrage",
+      "taiyoken",
+      "deadly_dance",
+      "afterimage"
+    ],
+    "buu": [
+      "gum_bind",
+      "candy_beam",
+      "assault_rain",
+      "gum_punch",
+      "sleep_recovery",
+      "mystic_ball"
+    ],
+    "tien": [
+      "dodonpa",
+      "kikoho",
+      "neo_kikoho"
+    ],
+    "baba_earth": [
+      "kicontrol",
+      "meditation"
+    ],
+    "beerus": [
+      "ultraego"
+    ],
+    "whis": [
+      "ultrainstinct"
+    ]
+  },
+  "strikeSkills": [
+    "meteor",
+    "dragon_fist",
+    "deadly_dance_vegetto",
+    "deadly_dance",
+    "kaioken_attack",
+    "wolf_fang",
+    "oozaru_fist",
+    "super_god_fist",
+    "oozaru_slam",
+    "gum_punch",
+    "blue_hurricane",
+    "dimensional_punch",
+    "dimensional_sword_attack",
+    "spirit_breaking_cannon",
+    "grab",
+    "shining_sword_attack",
+    "combo_meteor",
+    "meteor_burst",
+    "mystic_ball",
+    "darkness_eye_beam",
+    "death_chaser",
+    "android_combo",
+    "beam_sword_slash",
+    "perfect_rush",
+    "spirit_breaker"
+  ],
+  "evasionSkills": [
+    "taiyoken",
+    "rage_scream",
+    "afterimage",
+    "sleep_recovery",
+    "dimensional_teleport",
+    "candy_beam",
+    "gum_bind"
+  ]
+}
