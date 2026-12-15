@@ -13,7 +13,6 @@ Baixe o instalador mais recente na aba [Releases](https://github.com/Alogerf/ten
 
 ## Links Oficiais
 
-- **Loja**: https://tenkaichi-zero.tenkaichi-zero-site.workers.dev/
 - **Discord**: https://discord.gg/HMCtUBus5q
 
 ---
