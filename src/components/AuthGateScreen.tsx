@@ -223,7 +223,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
   };
 
   const inputBase =
-    'w-full rounded-xl border border-white/[0.1] bg-white/[0.035] py-2.5 text-[13px] text-zinc-100 placeholder-zinc-500 transition-[background-color,border-color] duration-150 focus:border-amber-400/70 focus:bg-white/[0.055] focus:outline-none';
+    'w-full rounded-xl border border-white/[0.1] bg-white/[0.035] py-2 text-[13px] text-zinc-100 placeholder-zinc-500 transition-[background-color,border-color] duration-150 focus:border-amber-400/70 focus:bg-white/[0.055] focus:outline-none';
   const inputIcon = `${inputBase} pl-10 pr-3.5`;
   const inputPwd = `${inputBase} pl-10 pr-10`;
   const inputPlain = `${inputBase} px-3.5`;
@@ -273,7 +273,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
   };
 
   return (
-    <div className="relative flex-1 min-h-0 flex items-center justify-center p-6 overflow-y-auto bg-[#09090B]">
+    <div className="relative flex-1 min-h-0 flex justify-center px-6 py-5 overflow-y-auto bg-[#09090B]">
       {/* Full-bleed atmospheric backdrop */}
       <img
         src={heroBg}
@@ -285,11 +285,11 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(245,158,11,0.08),transparent_52%)] pointer-events-none" />
 
       {/* Smoked-obsidian floating auth card */}
-      <div className="tk-stage-enter relative z-10 w-full max-w-[400px] rounded-2xl border border-white/[0.1] bg-[#0D0D10]/85 backdrop-blur-xl shadow-[0_28px_80px_-20px_rgba(0,0,0,0.85)] overflow-hidden">
+      <div className="tk-stage-enter relative z-10 my-auto w-full max-w-[420px] rounded-2xl border border-white/[0.1] bg-[#0D0D10]/85 backdrop-blur-xl shadow-[0_28px_80px_-20px_rgba(0,0,0,0.85)] overflow-hidden">
         {/* Specular 1px top-edge rim */}
         <div className="h-px w-full bg-gradient-to-r from-transparent via-amber-400/45 to-transparent" />
 
-        <div className="p-7 space-y-5">
+        <div className="px-6 py-5 space-y-3.5">
           {hasExistingAccounts && onCancelIfAlreadyHasAccount && (
             <button
               type="button"
@@ -302,16 +302,16 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
           )}
 
           {/* Top-weighted brand medallion & heading */}
-          <div className="flex flex-col items-center text-center space-y-2.5 pt-1">
-            <div className="w-11 h-11 rounded-xl border border-white/[0.12] bg-white/[0.04] p-1 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.8)]">
+          <div className="flex flex-col items-center text-center space-y-1.5">
+            <div className="w-9 h-9 rounded-xl border border-white/[0.12] bg-white/[0.04] p-1 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.8)]">
               <img
                 src={appIcon}
                 alt="Tenkaichi"
                 className="w-full h-full rounded-lg object-cover"
               />
             </div>
-            <div className="space-y-1">
-              <h1 className="font-display-tenkaichi text-2xl font-bold tracking-tight text-white">
+            <div className="space-y-0.5">
+              <h1 className="font-display-tenkaichi text-xl font-bold tracking-tight text-white">
                 {heading}
               </h1>
               <p className="text-xs text-zinc-400">{subtitle}</p>
@@ -356,13 +356,13 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
 
           <div key={`${tab}:${resetStep}`} className="tk-stage-enter space-y-4">
             {tab === 'register' && (
-              <form onSubmit={handleRegister} className="space-y-3">
+              <form onSubmit={handleRegister} className="space-y-2.5">
                 <div>
-                  <label className="block text-[11px] font-medium text-zinc-400 mb-1.5">
+                  <label className="block text-[11px] font-medium text-zinc-400 mb-1">
                     Nick do Minecraft
                   </label>
                   <div className="relative">
-                    <User className="w-[15px] h-[15px] text-zinc-500 absolute left-3.5 top-3" />
+                    <User className="w-[15px] h-[15px] text-zinc-500 absolute left-3.5 top-2.5" />
                     <input
                       type="text"
                       value={regUsername}
@@ -376,11 +376,11 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-medium text-zinc-400 mb-1.5">
+                  <label className="block text-[11px] font-medium text-zinc-400 mb-1">
                     E-mail (para recuperação de senha)
                   </label>
                   <div className="relative">
-                    <Mail className="w-[15px] h-[15px] text-zinc-500 absolute left-3.5 top-3" />
+                    <Mail className="w-[15px] h-[15px] text-zinc-500 absolute left-3.5 top-2.5" />
                     <input
                       type="email"
                       value={regEmail}
@@ -392,62 +392,65 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                   </div>
                 </div>
 
-                <div>
-                  <label className="block text-[11px] font-medium text-zinc-400 mb-1.5">
-                    Senha
-                  </label>
-                  <div className="relative">
-                    <Lock className="w-[15px] h-[15px] text-zinc-500 absolute left-3.5 top-3" />
-                    <input
-                      type={showPassword ? 'text' : 'password'}
-                      value={regPassword}
-                      onChange={(e) => setRegPassword(e.target.value)}
-                      placeholder="Mínimo 6 caracteres"
-                      required
-                      className={inputPwd}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword((v) => !v)}
-                      aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-                      className="tk-press absolute right-2.5 top-2 p-1 rounded-md text-zinc-500 hover:text-zinc-200 cursor-pointer"
-                    >
-                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                  </div>
-                  {regPassword && (
-                    <div className="mt-2 space-y-1">
-                      <div className="grid grid-cols-3 gap-1 h-1">
-                        {[1, 2, 3].map((step) => (
-                          <div
-                            key={step}
-                            className={`rounded-full transition-colors duration-150 ${
-                              strength.score >= step ? strength.color : 'bg-white/10'
-                            }`}
-                          />
-                        ))}
-                      </div>
-                      <div className="text-[11px] text-zinc-400">{strength.label}</div>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block text-[11px] font-medium text-zinc-400 mb-1">
+                      Senha
+                    </label>
+                    <div className="relative">
+                      <Lock className="w-[15px] h-[15px] text-zinc-500 absolute left-3.5 top-2.5" />
+                      <input
+                        type={showPassword ? 'text' : 'password'}
+                        value={regPassword}
+                        onChange={(e) => setRegPassword(e.target.value)}
+                        placeholder="Mínimo 6 caracteres"
+                        required
+                        className={inputPwd}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword((v) => !v)}
+                        aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+                        className="tk-press absolute right-2.5 top-1.5 p-1 rounded-md text-zinc-500 hover:text-zinc-200 cursor-pointer"
+                      >
+                        {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      </button>
                     </div>
-                  )}
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-medium text-zinc-400 mb-1">
+                      Confirmar senha
+                    </label>
+                    <div className="relative">
+                      <KeyRound className="w-[15px] h-[15px] text-zinc-500 absolute left-3.5 top-2.5" />
+                      <input
+                        type={showPassword ? 'text' : 'password'}
+                        value={regConfirm}
+                        onChange={(e) => setRegConfirm(e.target.value)}
+                        placeholder="Repita a senha"
+                        required
+                        className={inputIcon}
+                      />
+                    </div>
+                  </div>
                 </div>
 
-                <div>
-                  <label className="block text-[11px] font-medium text-zinc-400 mb-1.5">
-                    Confirmar senha
-                  </label>
-                  <div className="relative">
-                    <KeyRound className="w-[15px] h-[15px] text-zinc-500 absolute left-3.5 top-3" />
-                    <input
-                      type={showPassword ? 'text' : 'password'}
-                      value={regConfirm}
-                      onChange={(e) => setRegConfirm(e.target.value)}
-                      placeholder="Repita a senha"
-                      required
-                      className={inputIcon}
-                    />
+                {regPassword && (
+                  <div className="space-y-1">
+                    <div className="grid grid-cols-3 gap-1 h-1">
+                      {[1, 2, 3].map((step) => (
+                        <div
+                          key={step}
+                          className={`rounded-full transition-colors duration-150 ${
+                            strength.score >= step ? strength.color : 'bg-white/10'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <div className="text-[11px] text-zinc-400">{strength.label}</div>
                   </div>
-                </div>
+                )}
 
                 <button
                   type="submit"
@@ -466,7 +469,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                     Nick
                   </label>
                   <div className="relative">
-                    <User className="w-[15px] h-[15px] text-zinc-500 absolute left-3.5 top-3" />
+                    <User className="w-[15px] h-[15px] text-zinc-500 absolute left-3.5 top-2.5" />
                     <input
                       type="text"
                       value={loginUsername}
@@ -490,7 +493,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                     </button>
                   </div>
                   <div className="relative">
-                    <Lock className="w-[15px] h-[15px] text-zinc-500 absolute left-3.5 top-3" />
+                    <Lock className="w-[15px] h-[15px] text-zinc-500 absolute left-3.5 top-2.5" />
                     <input
                       type={showPassword ? 'text' : 'password'}
                       value={loginPassword}
@@ -503,7 +506,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                       type="button"
                       onClick={() => setShowPassword((v) => !v)}
                       aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-                      className="tk-press absolute right-2.5 top-2 p-1 rounded-md text-zinc-500 hover:text-zinc-200 cursor-pointer"
+                      className="tk-press absolute right-2.5 top-1.5 p-1 rounded-md text-zinc-500 hover:text-zinc-200 cursor-pointer"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -542,7 +545,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                         Nick da conta existente
                       </label>
                       <div className="relative">
-                        <User className="w-[15px] h-[15px] text-zinc-500 absolute left-3.5 top-3" />
+                        <User className="w-[15px] h-[15px] text-zinc-500 absolute left-3.5 top-2.5" />
                         <input
                           type="text"
                           value={linkUsername}
@@ -560,7 +563,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                         Senha atual
                       </label>
                       <div className="relative">
-                        <Lock className="w-[15px] h-[15px] text-zinc-500 absolute left-3.5 top-3" />
+                        <Lock className="w-[15px] h-[15px] text-zinc-500 absolute left-3.5 top-2.5" />
                         <input
                           type={showPassword ? 'text' : 'password'}
                           value={linkPassword}
@@ -573,7 +576,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                           type="button"
                           onClick={() => setShowPassword((v) => !v)}
                           aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-                          className="tk-press absolute right-2.5 top-2 p-1 rounded-md text-zinc-500 hover:text-zinc-200 cursor-pointer"
+                          className="tk-press absolute right-2.5 top-1.5 p-1 rounded-md text-zinc-500 hover:text-zinc-200 cursor-pointer"
                         >
                           {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
@@ -587,7 +590,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                     Seu e-mail (Gmail)
                   </label>
                   <div className="relative">
-                    <Mail className="w-[15px] h-[15px] text-zinc-500 absolute left-3.5 top-3" />
+                    <Mail className="w-[15px] h-[15px] text-zinc-500 absolute left-3.5 top-2.5" />
                     <input
                       type="email"
                       value={linkEmail}
@@ -673,7 +676,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                     E-mail cadastrado
                   </label>
                   <div className="relative">
-                    <Mail className="w-[15px] h-[15px] text-zinc-500 absolute left-3.5 top-3" />
+                    <Mail className="w-[15px] h-[15px] text-zinc-500 absolute left-3.5 top-2.5" />
                     <input
                       type="email"
                       value={resetEmail}
@@ -731,7 +734,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-                    className="tk-press absolute right-2.5 top-2 p-1 rounded-md text-zinc-500 hover:text-zinc-200 cursor-pointer"
+                    className="tk-press absolute right-2.5 top-1.5 p-1 rounded-md text-zinc-500 hover:text-zinc-200 cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -873,7 +876,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
           </div>
 
           {(tab === 'register' || tab === 'login') && (
-            <div className="space-y-3 pt-1">
+            <div className="space-y-2.5">
               <div className="flex items-center gap-3">
                 <div className="h-px flex-1 bg-white/[0.08]" />
                 <span className="text-[10px] uppercase tracking-widest text-zinc-500">ou</span>
@@ -882,7 +885,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
               <button
                 type="button"
                 onClick={() => switchTab('microsoft')}
-                className="tk-press w-full inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.07] py-2.5 text-xs font-medium text-zinc-200 cursor-pointer"
+                className="tk-press w-full inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.07] py-2 text-xs font-medium text-zinc-200 cursor-pointer"
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Continuar com Microsoft (Original)</span>
@@ -891,7 +894,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
           )}
 
           {/* Clean brand footer */}
-          <div className="pt-3 border-t border-white/[0.06] flex items-center justify-center gap-1.5 text-[11px] text-zinc-500">
+          <div className="pt-2.5 border-t border-white/[0.06] flex items-center justify-center gap-1.5 text-[11px] text-zinc-500">
             <ShieldCheck className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
             <span>Autenticação protegida · Tenkaichi</span>
           </div>

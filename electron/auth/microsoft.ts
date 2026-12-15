@@ -156,6 +156,16 @@ export async function refreshMinecraftAccount(
   );
 }
 
+async function readJsonSafe<T>(res: Response): Promise<{ data: T; raw: string }> {
+  const raw = await res.text();
+  if (!raw) return { data: {} as T, raw: '' };
+  try {
+    return { data: JSON.parse(raw) as T, raw };
+  } catch {
+    return { data: {} as T, raw };
+  }
+}
+
 async function exchangeMsaTokenForMinecraft(
   msaAccessToken: string,
   msaRefreshToken: string,
@@ -178,15 +188,15 @@ async function exchangeMsaTokenForMinecraft(
       TokenType: 'JWT',
     }),
   });
-  const xbl = (await xblRes.json()) as {
+  const { data: xbl, raw: xblRaw } = await readJsonSafe<{
     Token?: string;
     DisplayClaims?: { xui?: Array<{ uhs?: string }> };
     Message?: string;
-  };
+  }>(xblRes);
   const xblToken = xbl.Token;
   const uhs = xbl.DisplayClaims?.xui?.[0]?.uhs;
   if (!xblRes.ok || !xblToken || !uhs) {
-    throw new Error(xbl.Message || 'Falha na autenticação Xbox Live.');
+    throw new Error(`[XBL ${xblRes.status}] ${xbl.Message || xblRaw.slice(0, 140) || 'Falha na autenticação Xbox Live.'}`);
   }
 
   // 2. XSTS Token
@@ -205,11 +215,11 @@ async function exchangeMsaTokenForMinecraft(
       TokenType: 'JWT',
     }),
   });
-  const xsts = (await xstsRes.json()) as {
+  const { data: xsts, raw: xstsRaw } = await readJsonSafe<{
     Token?: string;
     XErr?: number;
     Message?: string;
-  };
+  }>(xstsRes);
   if (!xstsRes.ok || !xsts.Token) {
     if (xsts.XErr === 2148916233) {
       throw new Error('Esta conta Microsoft não possui perfil Xbox criado. Crie um Gamertag em xbox.com.');
@@ -217,7 +227,7 @@ async function exchangeMsaTokenForMinecraft(
     if (xsts.XErr === 2148916238) {
       throw new Error('Conta de menor de idade precisa ser adicionada a uma família Microsoft.');
     }
-    throw new Error(xsts.Message || 'Falha na autorização XSTS.');
+    throw new Error(`[XSTS ${xstsRes.status}] ${xsts.Message || xstsRaw.slice(0, 140) || 'Falha na autorização XSTS.'}`);
   }
 
   // 3. Minecraft Services Login
@@ -231,13 +241,13 @@ async function exchangeMsaTokenForMinecraft(
       identityToken: `XBL3.0 x=${uhs};${xsts.Token}`,
     }),
   });
-  const mcData = (await mcRes.json()) as {
+  const { data: mcData, raw: mcRaw } = await readJsonSafe<{
     access_token?: string;
     expires_in?: number;
     errorMessage?: string;
-  };
+  }>(mcRes);
   if (!mcRes.ok || !mcData.access_token) {
-    throw new Error(mcData.errorMessage || 'Falha ao autenticar no Minecraft Services.');
+    throw new Error(`[MC ${mcRes.status}] ${mcData.errorMessage || mcRaw.slice(0, 140) || 'Falha ao autenticar no Minecraft Services.'}`);
   }
 
   // 4. Entitlements check
@@ -247,7 +257,7 @@ async function exchangeMsaTokenForMinecraft(
       headers: { Authorization: `Bearer ${mcData.access_token}` },
     });
     if (entRes.ok) {
-      const ent = (await entRes.json()) as { items?: Array<{ name: string }> };
+      const { data: ent } = await readJsonSafe<{ items?: Array<{ name: string }> }>(entRes);
       ownsMinecraft = Boolean(
         ent.items?.some((item) => item.name === 'game_minecraft' || item.name === 'product_minecraft')
       );
@@ -263,14 +273,14 @@ async function exchangeMsaTokenForMinecraft(
   if (profRes.status === 404) {
     throw new Error('Esta conta Microsoft não possui licença de Minecraft Java Edition. Use o modo Pirata se não tiver original.');
   }
-  const profile = (await profRes.json()) as {
+  const { data: profile, raw: profRaw } = await readJsonSafe<{
     id?: string;
     name?: string;
     skins?: Array<{ url?: string; state?: string }>;
     errorMessage?: string;
-  };
+  }>(profRes);
   if (!profRes.ok || !profile.id || !profile.name) {
-    throw new Error(profile.errorMessage || 'Não foi possível obter o perfil do Minecraft.');
+    throw new Error(`[PROFILE ${profRes.status}] ${profile.errorMessage || profRaw.slice(0, 140) || 'Não foi possível obter o perfil do Minecraft.'}`);
   }
 
   const dashedUuid = formatDashedUuid(profile.id);
