@@ -608,11 +608,11 @@ export function App() {
                     onClick={() => void api.installUpdate()}
                     className="tk-btn-primary rounded-md px-3 py-1 text-[11px] font-semibold cursor-pointer"
                   >
-                    Atualizar{updateStatus.version ? ` v${updateStatus.version}` : ''}
+                    {updateStatus.message || `Atualizar${updateStatus.version ? ` v${updateStatus.version}` : ''}`}
                   </button>
                 ) : updateStatus.phase === 'downloading' ? (
                   <span className="font-mono-data text-[11px] text-amber-400">
-                    Baixando atualização · {updateStatus.percent ?? 0}%
+                    {updateStatus.message || `Baixando atualização · ${updateStatus.percent ?? 0}%`}
                   </span>
                 ) : (
                   <div className="hidden sm:flex items-center gap-1.5 text-zinc-400">

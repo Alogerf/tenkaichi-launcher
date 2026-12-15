@@ -4,10 +4,19 @@ import type { UpdateStatusEvent } from '../../shared/types';
 
 let initialized = false;
 let silentCheckInProgress = false;
+let installScheduled = false;
+let pollTimer: NodeJS.Timeout | null = null;
+const UPDATE_POLL_INTERVAL_MS = 3 * 60 * 1000;
+
+export interface AutoUpdaterHooks {
+  isGameRunning?: () => boolean;
+  stopGameAndWait?: () => Promise<void>;
+}
 
 export function initAutoUpdater(
   getWindow: () => BrowserWindow | null,
-  onLog: (msg: string) => void
+  onLog: (msg: string) => void,
+  hooks?: AutoUpdaterHooks
 ): void {
   if (initialized) return;
   initialized = true;
@@ -49,13 +58,40 @@ export function initAutoUpdater(
   });
 
   autoUpdater.on('update-downloaded', (info) => {
-    onLog(`update-downloaded: ${info.version}`);
+    onLog(`update-downloaded: ${info.version} (forced install in 5s)`);
+    const win = getWindow();
+    if (win && !win.isDestroyed()) {
+      if (win.isMinimized()) win.restore();
+      win.show();
+      win.focus();
+    }
     send({
       phase: 'downloaded',
       version: info.version,
       percent: 100,
-      message: `Versão ${info.version} pronta para instalar.`,
+      message: `Atualização obrigatória v${info.version} baixada! Reiniciando em 5s...`,
     });
+    if (!installScheduled && app.isPackaged) {
+      installScheduled = true;
+      setTimeout(() => {
+        void (async () => {
+          try {
+            if (hooks?.isGameRunning?.()) {
+              onLog('update-downloaded: closing active game before installing update');
+              send({
+                phase: 'downloaded',
+                version: info.version,
+                percent: 100,
+                message: `Fechando jogo para instalar v${info.version}...`,
+              });
+              await hooks.stopGameAndWait?.();
+            }
+          } finally {
+            autoUpdater.quitAndInstall(true, true);
+          }
+        })();
+      }, 5000);
+    }
   });
 
   autoUpdater.on('error', (err) => {
@@ -76,6 +112,11 @@ export function initAutoUpdater(
     setTimeout(() => {
       void checkForLauncherUpdates(false);
     }, 4000);
+    if (!pollTimer) {
+      pollTimer = setInterval(() => {
+        void checkForLauncherUpdates(false);
+      }, UPDATE_POLL_INTERVAL_MS);
+    }
   }
 }
 
@@ -100,6 +141,6 @@ export async function checkForLauncherUpdates(
 
 export function quitAndInstallUpdate(): void {
   if (app.isPackaged) {
-    autoUpdater.quitAndInstall(false, true);
+    autoUpdater.quitAndInstall(true, true);
   }
 }

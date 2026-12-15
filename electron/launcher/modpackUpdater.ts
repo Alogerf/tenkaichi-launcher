@@ -47,6 +47,65 @@ export function validateManifestEntry(entry: unknown): ModpackManifestEntry | nu
   };
 }
 
+export async function hasPendingModpackUpdate(
+  instanceDir: string,
+  manifestUrl: string | undefined
+): Promise<{ needsUpdate: boolean; version?: string }> {
+  if (!manifestUrl || !manifestUrl.trim().startsWith('https://')) {
+    return { needsUpdate: false };
+  }
+  let manifest: ModpackManifest;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const res = await fetch(manifestUrl.trim(), { signal: controller.signal });
+    if (!res.ok) return { needsUpdate: false };
+    const raw = (await res.json()) as Partial<ModpackManifest>;
+    if (!Array.isArray(raw.mods)) return { needsUpdate: false };
+    const validMods: ModpackManifestEntry[] = [];
+    for (const item of raw.mods) {
+      const checked = validateManifestEntry(item);
+      if (checked) validMods.push(checked);
+    }
+    if (validMods.length === 0) return { needsUpdate: false };
+    manifest = {
+      version: typeof raw.version === 'string' ? raw.version : '1.0.0',
+      generatedAt: typeof raw.generatedAt === 'string' ? raw.generatedAt : '',
+      mods: validMods,
+    };
+  } catch {
+    return { needsUpdate: false };
+  } finally {
+    clearTimeout(timer);
+  }
+
+  const modsDir = path.join(instanceDir, 'mods');
+  if (!fs.existsSync(modsDir)) {
+    return { needsUpdate: true, version: manifest.version };
+  }
+  const expectedNames = new Set(manifest.mods.map((m) => m.fileName));
+  for (const mod of manifest.mods) {
+    const targetPath = path.join(modsDir, mod.fileName);
+    if (!fs.existsSync(targetPath)) {
+      return { needsUpdate: true, version: manifest.version };
+    }
+    try {
+      const stat = fs.statSync(targetPath);
+      if (stat.size !== mod.size || computeFileSha256(targetPath).toLowerCase() !== mod.sha256) {
+        return { needsUpdate: true, version: manifest.version };
+      }
+    } catch {
+      return { needsUpdate: true, version: manifest.version };
+    }
+  }
+  for (const existing of fs.readdirSync(modsDir)) {
+    if (existing.endsWith('.jar') && !expectedNames.has(existing)) {
+      return { needsUpdate: true, version: manifest.version };
+    }
+  }
+  return { needsUpdate: false, version: manifest.version };
+}
+
 export async function syncRemoteModpack(
   instanceDir: string,
   manifestUrl: string | undefined,

@@ -23,6 +23,7 @@ import { LocalVault } from './auth/localVault';
 import { pollDeviceCodeToMinecraft, startDeviceCodeFlow } from './auth/microsoft';
 import { resolveBundledPackDir, syncBundledPackAsync } from './launcher/bundledPackSync';
 import { GameRunner } from './launcher/gameRunner';
+import { hasPendingModpackUpdate, syncRemoteModpack } from './launcher/modpackUpdater';
 import { pingMinecraftServer } from './network/serverPing';
 import { checkForLauncherUpdates, initAutoUpdater, quitAndInstallUpdate } from './updater/autoUpdater';
 import './network/httpClient';
@@ -209,11 +210,32 @@ app.whenReady().then(() => {
   const accountStore = new AccountStore(dataDir, safeStorage);
   const localVault = new LocalVault(dataDir, safeStorage);
   const gameRunner = new GameRunner();
+  let lastLaunchRequest: { accountId: string; serverPassword: string } | null = null;
+  let modpackAutoUpdateInProgress = false;
+
+  const stopGameAndWait = async (timeoutMs = 6000): Promise<void> => {
+    if (!gameRunner.isRunning()) return;
+    gameRunner.stop();
+    const deadline = Date.now() + timeoutMs;
+    while (gameRunner.isRunning() && Date.now() < deadline) {
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  };
+
+  const sendUpdateStatus = (ev: import('../shared/types').UpdateStatusEvent) => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('tenkaichi:updateStatus', ev);
+    }
+  };
 
   createWindow(dataDir);
   initAutoUpdater(
     () => mainWindow,
-    (msg) => appendLauncherLog(dataDir, msg)
+    (msg) => appendLauncherLog(dataDir, msg),
+    {
+      isGameRunning: () => gameRunner.isRunning(),
+      stopGameAndWait: () => stopGameAndWait(6000),
+    }
   );
 
   const instanceDir = settingsStore.get().instanceDir;
@@ -477,12 +499,15 @@ app.whenReady().then(() => {
     settingsStore.update(partial)
   );
 
-  ipcMain.handle('tenkaichi:launchGame', async () => {
+  const runLaunchGame = async (savedPassword?: string) => {
     const active = accountStore.getActiveRecord();
     if (!active) {
       throw new Error('Entre ou crie uma conta antes de jogar.');
     }
-    const serverPassword = active.mode === 'offline' ? accountStore.getDecryptedServerPassword(active.id) : '';
+    const serverPassword = savedPassword !== undefined
+      ? savedPassword
+      : (active.mode === 'offline' ? accountStore.getDecryptedServerPassword(active.id) : '');
+    lastLaunchRequest = { accountId: active.id, serverPassword };
     try {
       await activePackSync;
       await gameRunner.launch({
@@ -502,6 +527,78 @@ app.whenReady().then(() => {
       mainWindow?.webContents.send('tenkaichi:launchProgress', { phase: 'error', message: msg });
       throw err;
     }
+  };
+
+  const checkRemoteModpackAutoUpdate = async () => {
+    if (modpackAutoUpdateInProgress) return;
+    const manifestUrl = config.updates?.modpackManifestUrl;
+    if (!manifestUrl) return;
+    const currentInstanceDir = settingsStore.get().instanceDir;
+    const pending = await hasPendingModpackUpdate(currentInstanceDir, manifestUrl);
+    if (!pending.needsUpdate) return;
+
+    modpackAutoUpdateInProgress = true;
+    const wasRunning = gameRunner.isRunning();
+    try {
+      if (mainWindow && !mainWindow.isDestroyed() && wasRunning) {
+        if (mainWindow.isMinimized()) mainWindow.restore();
+        mainWindow.show();
+        mainWindow.focus();
+      }
+      if (wasRunning) {
+        appendLauncherLog(dataDir, `modpack auto-update v${pending.version || '?'}: closing game to update and rejoin`);
+        sendUpdateStatus({
+          phase: 'downloading',
+          version: pending.version,
+          percent: 5,
+          message: 'Atualização do servidor encontrada! Fechando jogo para atualizar e reconectar...',
+        });
+        await stopGameAndWait(6000);
+      } else {
+        appendLauncherLog(dataDir, `modpack auto-update v${pending.version || '?'}: syncing in background`);
+        sendUpdateStatus({
+          phase: 'downloading',
+          version: pending.version,
+          percent: 10,
+          message: 'Atualizando mods em segundo plano...',
+        });
+      }
+      await syncRemoteModpack(currentInstanceDir, manifestUrl, (msg, pct) => {
+        sendUpdateStatus({
+          phase: 'downloading',
+          version: pending.version,
+          percent: pct ?? 50,
+          message: msg,
+        });
+      });
+      if (wasRunning && lastLaunchRequest) {
+        sendUpdateStatus({
+          phase: 'not-available',
+          message: 'Atualizado! Reconectando ao servidor...',
+        });
+        void runLaunchGame(lastLaunchRequest.serverPassword).catch(() => {});
+      } else {
+        sendUpdateStatus({
+          phase: 'not-available',
+          message: 'Mods atualizados em segundo plano!',
+        });
+      }
+    } catch (err) {
+      appendLauncherLog(dataDir, `modpack auto-update error: ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      modpackAutoUpdateInProgress = false;
+    }
+  };
+
+  setTimeout(() => {
+    void checkRemoteModpackAutoUpdate();
+  }, 15_000);
+  setInterval(() => {
+    void checkRemoteModpackAutoUpdate();
+  }, 3 * 60 * 1000);
+
+  ipcMain.handle('tenkaichi:launchGame', async () => {
+    await runLaunchGame();
   });
 
   ipcMain.handle('tenkaichi:stopGame', () => {
