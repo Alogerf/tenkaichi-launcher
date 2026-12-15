@@ -194,6 +194,34 @@ export async function cloudToggleTwoFactor(
   return { ok: Boolean(data.ok), twoFactorEnabled: Boolean(data.twoFactorEnabled) };
 }
 
+export async function cloudChangePassword(
+  apiUrl: string,
+  username: string,
+  currentPassword: string,
+  newPassword: string
+): Promise<{ ok: boolean }> {
+  const data = await postJson<{ ok?: boolean }>(apiUrl, '/v1/auth/change-password', {
+    username: username.trim(),
+    currentPassword,
+    newPassword,
+  });
+  return { ok: Boolean(data.ok) };
+}
+
+export async function cloudDeleteAccount(
+  apiUrl: string,
+  username: string,
+  password: string,
+  confirmUsername: string
+): Promise<{ ok: boolean }> {
+  const data = await postJson<{ ok?: boolean }>(apiUrl, '/v1/auth/delete-account', {
+    username: username.trim(),
+    password,
+    confirmUsername: confirmUsername.trim(),
+  });
+  return { ok: Boolean(data.ok) };
+}
+
 export async function cloudLinkAccountEmail(
   apiUrl: string,
   username: string,

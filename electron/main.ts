@@ -6,8 +6,10 @@ import type { LauncherSettings, TenkaichiConfig } from '../shared/types';
 import { AccountStore } from './auth/accountStore';
 import {
   CloudAuthError,
+  cloudChangePassword,
   cloudConfirmEmailChange,
   cloudConfirmPasswordResetCode,
+  cloudDeleteAccount,
   cloudGetAccountSecurityStatus,
   cloudLinkAccountEmail,
   cloudLoginAccount,
@@ -350,6 +352,47 @@ app.whenReady().then(() => {
     }
     return cloudToggleTwoFactor(config.authApiUrl, active.username, currentPassword, enabled);
   });
+  ipcMain.handle(
+    'tenkaichi:changePassword',
+    async (_e, currentPassword: string, newPassword: string) => {
+      if (!config.authApiUrl) {
+        throw new Error('Alteração de senha indisponível neste ambiente.');
+      }
+      const active = accountStore.getActiveRecord();
+      if (!active || active.mode !== 'offline') {
+        throw new Error('Disponível apenas para contas locais conectadas.');
+      }
+      const res = await cloudChangePassword(
+        config.authApiUrl,
+        active.username,
+        currentPassword,
+        newPassword
+      );
+      localVault.syncCloudAccount(active.username, newPassword);
+      accountStore.addOfflineAccount(active.username, newPassword);
+      return res;
+    }
+  );
+  ipcMain.handle(
+    'tenkaichi:deleteAccount',
+    async (_e, currentPassword: string, confirmUsername: string) => {
+      if (!config.authApiUrl) {
+        throw new Error('Exclusão de conta indisponível neste ambiente.');
+      }
+      const active = accountStore.getActiveRecord();
+      if (!active || active.mode !== 'offline') {
+        throw new Error('Disponível apenas para contas locais conectadas.');
+      }
+      await cloudDeleteAccount(
+        config.authApiUrl,
+        active.username,
+        currentPassword,
+        confirmUsername
+      );
+      localVault.removeUser(active.username);
+      return accountStore.removeAccount(active.id);
+    }
+  );
   ipcMain.handle(
     'tenkaichi:linkAccountEmail',
     async (_e, username: string, password: string, email: string) => {

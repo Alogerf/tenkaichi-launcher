@@ -270,4 +270,13 @@ export class LocalVault {
     }
     return this.register(username, password, nowMs);
   }
+
+  removeUser(usernameInput: string): void {
+    const target = usernameInput.trim().toLowerCase();
+    const before = this.users.length;
+    this.users = this.users.filter((u) => u.username.toLowerCase() !== target);
+    if (this.users.length !== before) {
+      this.save();
+    }
+  }
 }

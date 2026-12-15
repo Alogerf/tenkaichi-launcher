@@ -134,6 +134,8 @@ export interface TenkaichiAPI {
   requestEmailChange: (currentPassword: string, newEmail: string) => Promise<{ ok: boolean; maskedEmail: string }>;
   confirmEmailChange: (currentPassword: string, newEmail: string, code: string) => Promise<{ ok: boolean; maskedEmail: string }>;
   toggleTwoFactor: (currentPassword: string, enabled: boolean) => Promise<{ ok: boolean; twoFactorEnabled: boolean }>;
+  changePassword: (currentPassword: string, newPassword: string) => Promise<{ ok: boolean }>;
+  deleteAccount: (currentPassword: string, confirmUsername: string) => Promise<LauncherAccount[]>;
   resetLocalPassword: (username: string, newPassword: string) => Promise<LauncherAccount>;
   requestPasswordResetCode: (email: string) => Promise<{ ok: boolean; message: string }>;
   confirmPasswordResetCode: (email: string, code: string, newPassword: string) => Promise<LauncherAccount>;

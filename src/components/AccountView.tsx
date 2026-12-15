@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Eye, EyeOff, Lock, Mail, ShieldCheck } from 'lucide-react';
+import { Check, Eye, EyeOff, KeyRound, Lock, Mail, ShieldCheck, Trash2 } from 'lucide-react';
 import type { AccountSecurityStatus, LauncherAccount } from '../../shared/types';
 import { getTenkaichiApi } from '../lib/webFallbackApi';
 
 interface AccountViewProps {
   activeAccount: LauncherAccount;
+  onAccountDeleted: (nextAccounts: LauncherAccount[]) => void;
 }
 
-export const AccountView: React.FC<AccountViewProps> = ({ activeAccount }) => {
+export const AccountView: React.FC<AccountViewProps> = ({ activeAccount, onAccountDeleted }) => {
   const api = getTenkaichiApi();
   const [status, setStatus] = useState<AccountSecurityStatus | null>(null);
   const [loading, setLoading] = useState(true);
@@ -25,6 +26,19 @@ export const AccountView: React.FC<AccountViewProps> = ({ activeAccount }) => {
   const [twoFaPassword, setTwoFaPassword] = useState('');
   const [twoFaBusy, setTwoFaBusy] = useState(false);
   const [showPwd, setShowPwd] = useState(false);
+
+  // Change password state
+  const [currentPwd, setCurrentPwd] = useState('');
+  const [newPwd, setNewPwd] = useState('');
+  const [confirmNewPwd, setConfirmNewPwd] = useState('');
+  const [pwdBusy, setPwdBusy] = useState(false);
+
+  // Delete account state
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [confirmNick, setConfirmNick] = useState('');
+  const [deletePassword, setDeletePassword] = useState('');
+  const [deleteAck, setDeleteAck] = useState(false);
+  const [deleteBusy, setDeleteBusy] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -118,12 +132,65 @@ export const AccountView: React.FC<AccountViewProps> = ({ activeAccount }) => {
     }
   };
 
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setSuccess('');
+    if (newPwd.length < 6 || newPwd.length > 72) {
+      setError('A nova senha deve ter entre 6 e 72 caracteres.');
+      return;
+    }
+    if (newPwd !== confirmNewPwd) {
+      setError('A confirmação da nova senha não coincide.');
+      return;
+    }
+    if (newPwd === currentPwd) {
+      setError('A nova senha deve ser diferente da senha atual.');
+      return;
+    }
+    setPwdBusy(true);
+    try {
+      await api.changePassword(currentPwd, newPwd);
+      setCurrentPwd('');
+      setNewPwd('');
+      setConfirmNewPwd('');
+      setSuccess('Senha alterada com sucesso.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Não foi possível alterar a senha.');
+    } finally {
+      setPwdBusy(false);
+    }
+  };
+
+  const handleDeleteAccount = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setSuccess('');
+    if (confirmNick.trim().toLowerCase() !== activeAccount.username.toLowerCase()) {
+      setError('Confirme digitando exatamente o seu nick.');
+      return;
+    }
+    if (!deleteAck) {
+      setError('Marque a confirmação de exclusão permanente.');
+      return;
+    }
+    setDeleteBusy(true);
+    try {
+      const next = await api.deleteAccount(deletePassword, confirmNick.trim());
+      onAccountDeleted(next);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Não foi possível deletar a conta.');
+    } finally {
+      setDeleteBusy(false);
+    }
+  };
+
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div className="pb-5 border-b border-white/[0.08]">
-        <h1 className="font-display-tenkaichi text-2xl font-bold text-white">Conta</h1>
+        <h1 className="font-display-tenkaichi text-2xl font-bold text-white">Conta &amp; Segurança</h1>
         <p className="text-xs text-zinc-400 mt-1">
-          E-mail vinculado e verificação em 2 fatores (2FA) de{' '}
+          E-mail, senha, verificação em 2 fatores e exclusão da conta de{' '}
           <span className="text-zinc-200 font-medium">{activeAccount.username}</span>.
         </p>
       </div>
@@ -312,6 +379,173 @@ export const AccountView: React.FC<AccountViewProps> = ({ activeAccount }) => {
               <p className="text-[11px] text-amber-400">
                 Vincule um e-mail acima antes de ativar o 2FA.
               </p>
+            )}
+          </section>
+
+          {/* Section 3: Alterar senha */}
+          <section className="py-6 space-y-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 text-sm font-medium text-zinc-100">
+                <KeyRound className="w-4 h-4 text-amber-400" />
+                <span>Alterar senha</span>
+              </div>
+              <p className="text-xs text-zinc-400">
+                Atualize a senha da sua conta (mínimo de 6 caracteres).
+              </p>
+            </div>
+
+            <form onSubmit={handleChangePassword} className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div className="relative sm:col-span-2">
+                <Lock className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-2.5" />
+                <input
+                  type={showPwd ? 'text' : 'password'}
+                  value={currentPwd}
+                  onChange={(e) => setCurrentPwd(e.target.value)}
+                  placeholder="Senha atual"
+                  required
+                  className={`${inputBase} pl-9 pr-9`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPwd((v) => !v)}
+                  aria-label={showPwd ? 'Ocultar senha' : 'Mostrar senha'}
+                  className="absolute right-2.5 top-2 text-zinc-500 hover:text-zinc-200 cursor-pointer"
+                >
+                  {showPwd ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                </button>
+              </div>
+              <div className="relative">
+                <Lock className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-2.5" />
+                <input
+                  type={showPwd ? 'text' : 'password'}
+                  value={newPwd}
+                  onChange={(e) => setNewPwd(e.target.value)}
+                  placeholder="Nova senha"
+                  minLength={6}
+                  maxLength={72}
+                  required
+                  className={`${inputBase} pl-9 pr-3`}
+                />
+              </div>
+              <div className="relative">
+                <Lock className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-2.5" />
+                <input
+                  type={showPwd ? 'text' : 'password'}
+                  value={confirmNewPwd}
+                  onChange={(e) => setConfirmNewPwd(e.target.value)}
+                  placeholder="Confirmar nova senha"
+                  minLength={6}
+                  maxLength={72}
+                  required
+                  className={`${inputBase} pl-9 pr-3`}
+                />
+              </div>
+              <div className="sm:col-span-2 flex justify-end">
+                <button
+                  type="submit"
+                  disabled={pwdBusy}
+                  className="tk-btn-primary rounded-md px-4 py-2 text-xs font-semibold disabled:opacity-60 cursor-pointer"
+                >
+                  {pwdBusy ? 'Alterando...' : 'Atualizar senha'}
+                </button>
+              </div>
+            </form>
+          </section>
+
+          {/* Section 4: Zona de Perigo — Deletar conta */}
+          <section className="py-6 space-y-4">
+            <div className="flex items-start justify-between gap-4">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-sm font-medium text-rose-300">
+                  <Trash2 className="w-4 h-4 text-rose-400" />
+                  <span>Deletar conta</span>
+                </div>
+                <p className="text-xs text-zinc-400 max-w-[56ch]">
+                  Remove permanentemente sua conta, e-mail e dados de segurança do banco de dados.
+                  Esta ação não pode ser desfeita.
+                </p>
+              </div>
+              {!deleteOpen && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDeleteOpen(true);
+                    setError('');
+                    setSuccess('');
+                  }}
+                  className="tk-press shrink-0 rounded-md border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 px-3.5 py-2 text-xs font-semibold text-rose-200 cursor-pointer"
+                >
+                  Deletar minha conta
+                </button>
+              )}
+            </div>
+
+            {deleteOpen && (
+              <form
+                onSubmit={handleDeleteAccount}
+                className="rounded-md border border-rose-500/35 bg-rose-950/30 p-4 space-y-3"
+              >
+                <p className="text-xs text-rose-200">
+                  Para confirmar, digite <span className="font-mono-data font-semibold text-white">{activeAccount.username}</span> e
+                  sua senha atual. Todos os dados da conta serão apagados permanentemente.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    value={confirmNick}
+                    onChange={(e) => setConfirmNick(e.target.value)}
+                    placeholder={`Digite ${activeAccount.username}`}
+                    required
+                    className={`${inputBase} px-3`}
+                  />
+                  <div className="relative">
+                    <Lock className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-2.5" />
+                    <input
+                      type={showPwd ? 'text' : 'password'}
+                      value={deletePassword}
+                      onChange={(e) => setDeletePassword(e.target.value)}
+                      placeholder="Senha atual"
+                      required
+                      className={`${inputBase} pl-9 pr-3`}
+                    />
+                  </div>
+                </div>
+                <label className="flex items-center gap-2 text-xs text-rose-100/90 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={deleteAck}
+                    onChange={(e) => setDeleteAck(e.target.checked)}
+                    className="accent-rose-500"
+                  />
+                  <span>Entendo que esta ação é permanente e irreversível.</span>
+                </label>
+                <div className="flex items-center justify-end gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDeleteOpen(false);
+                      setConfirmNick('');
+                      setDeletePassword('');
+                      setDeleteAck(false);
+                    }}
+                    className="tk-btn-secondary rounded-md px-3 py-2 text-xs font-medium cursor-pointer"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={
+                      deleteBusy ||
+                      !deleteAck ||
+                      confirmNick.trim().toLowerCase() !== activeAccount.username.toLowerCase() ||
+                      !deletePassword
+                    }
+                    className="tk-press rounded-md border border-rose-500/60 bg-rose-600 hover:bg-rose-500 px-4 py-2 text-xs font-semibold text-white disabled:opacity-50 cursor-pointer"
+                  >
+                    {deleteBusy ? 'Deletando...' : 'Confirmar exclusão permanente'}
+                  </button>
+                </div>
+              </form>
             )}
           </section>
         </div>

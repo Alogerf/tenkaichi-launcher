@@ -331,7 +331,7 @@ export function App() {
                           className="tk-press w-full flex items-center gap-2 text-left px-3 py-2 rounded-md text-xs font-medium text-zinc-200 hover:bg-white/[0.06] cursor-pointer"
                         >
                           <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-                          <span>Gerenciar Conta</span>
+                          <span>Conta &amp; Segurança</span>
                         </button>
                       )}
                       <button
@@ -636,7 +636,14 @@ export function App() {
                 {section === 'configuracoes' ? (
                   <SettingsView updateStatus={updateStatus} appVersion={appVersion} />
                 ) : section === 'conta' && activeAccount ? (
-                  <AccountView activeAccount={activeAccount} />
+                  <AccountView
+                    activeAccount={activeAccount}
+                    onAccountDeleted={(next) => {
+                      setAccounts(next);
+                      setSection('inicio');
+                      setForceAuthGate(true);
+                    }}
+                  />
                 ) : section !== 'conta' ? (
                   <SecondaryView section={section} />
                 ) : null}

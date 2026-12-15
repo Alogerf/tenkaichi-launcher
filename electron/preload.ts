@@ -21,6 +21,10 @@ const api: TenkaichiAPI = {
     ipcRenderer.invoke('tenkaichi:confirmEmailChange', currentPassword, newEmail, code),
   toggleTwoFactor: (currentPassword, enabled) =>
     ipcRenderer.invoke('tenkaichi:toggleTwoFactor', currentPassword, enabled),
+  changePassword: (currentPassword, newPassword) =>
+    ipcRenderer.invoke('tenkaichi:changePassword', currentPassword, newPassword),
+  deleteAccount: (currentPassword, confirmUsername) =>
+    ipcRenderer.invoke('tenkaichi:deleteAccount', currentPassword, confirmUsername),
   resetLocalPassword: (username, newPassword) =>
     ipcRenderer.invoke('tenkaichi:resetLocalPassword', username, newPassword),
   requestPasswordResetCode: (email) =>

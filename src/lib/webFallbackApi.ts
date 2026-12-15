@@ -154,6 +154,13 @@ export const webFallbackApi: TenkaichiAPI = {
   requestEmailChange: async (_pwd, newEmail) => ({ ok: true, maskedEmail: newEmail }),
   confirmEmailChange: async (_pwd, newEmail) => ({ ok: true, maskedEmail: newEmail }),
   toggleTwoFactor: async (_pwd, enabled) => ({ ok: true, twoFactorEnabled: enabled }),
+  changePassword: async () => ({ ok: true }),
+  deleteAccount: async () => {
+    const active = readPreviewAccounts().find((a) => a.active);
+    const next = active ? readPreviewAccounts().filter((a) => a.id !== active.id) : [];
+    savePreviewAccounts(next);
+    return next;
+  },
   resetLocalPassword: async (username, password) => {
     const nick = username.trim();
     const accs = readPreviewAccounts().map((a) => ({ ...a, active: false }));
