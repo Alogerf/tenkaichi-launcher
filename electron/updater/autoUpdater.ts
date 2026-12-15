@@ -86,6 +86,13 @@ export function initAutoUpdater(
       send({ phase: 'idle' });
       return;
     }
+    if (msg.includes('latest-linux.yml') || msg.includes('latest.yml') || msg.includes('404')) {
+      send({
+        phase: 'not-available',
+        message: 'Você já está na versão mais recente.',
+      });
+      return;
+    }
     send({
       phase: 'error',
       message: 'Não foi possível verificar atualizações agora.',

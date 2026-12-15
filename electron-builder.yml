@@ -21,7 +21,7 @@ publish:
   - provider: github
     owner: alogerf
     repo: tenkaichi-launcher
-    releaseType: release
+    releaseType: draft
 deb:
   compression: gz
 linux:

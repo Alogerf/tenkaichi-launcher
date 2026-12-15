@@ -10,8 +10,23 @@ permissions:
   contents: write
 
 jobs:
+  prepare-release:
+    name: Prepare Draft Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create draft release if missing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --draft --title "Tenkaichi $TAG" --generate-notes
+          fi
+
   build-and-publish:
     name: Build (${{ matrix.platform }})
+    needs: prepare-release
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -56,9 +71,6 @@ jobs:
           bun run manifest:mods
           npx electron-builder --linux --publish always
           TAG="${GITHUB_REF_NAME}"
-          if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --title "Tenkaichi $TAG" --generate-notes
-          fi
           gh release upload "$TAG" release/modpack-manifest.json --clobber
           gh release upload "$TAG" bundled-pack/mods/*.jar --clobber
 
@@ -68,3 +80,16 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           npx electron-builder --win --publish always
+
+  publish-release:
+    name: Publish Atomic Release
+    needs: build-and-publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Undraft release once all artifacts are uploaded
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          gh release edit "$TAG" --draft=false --latest
