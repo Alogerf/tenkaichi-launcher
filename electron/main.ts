@@ -25,7 +25,7 @@ import { resolveBundledPackDir, syncBundledPackAsync } from './launcher/bundledP
 import { GameRunner } from './launcher/gameRunner';
 import { hasPendingModpackUpdate, syncRemoteModpack } from './launcher/modpackUpdater';
 import { pingMinecraftServer } from './network/serverPing';
-import { checkForLauncherUpdates, initAutoUpdater, isLauncherUpdateDownloaded, quitAndInstallUpdate } from './updater/autoUpdater';
+import { checkForLauncherUpdates, hasPendingLauncherUpdate, initAutoUpdater, quitAndInstallUpdate } from './updater/autoUpdater';
 import './network/httpClient';
 
 let mainWindow: BrowserWindow | null = null;
@@ -588,6 +588,11 @@ app.whenReady().then(() => {
 
   const checkRemoteModpackAutoUpdate = async () => {
     if (modpackAutoUpdateInProgress) return;
+    const launcherVisible = mainWindow !== null && !mainWindow.isDestroyed() && mainWindow.isVisible();
+    const runningOwnedGame = gameRunner.isRunning();
+    // Strict guard: do NOT check, open, or prompt when launcher is closed/hidden and its own game isn't running
+    if (!launcherVisible && !runningOwnedGame) return;
+
     const manifestUrl = config.updates?.modpackManifestUrl;
     if (!manifestUrl) return;
     const currentInstanceDir = settingsStore.get().instanceDir;
@@ -598,7 +603,7 @@ app.whenReady().then(() => {
     }
 
     pendingModpackVersion = pending.version || 'nova';
-    if (gameRunner.isRunning()) {
+    if (runningOwnedGame) {
       // Do NOT force-close the game — show prompt modal instead
       if (mainWindow && !mainWindow.isDestroyed()) {
         if (mainWindow.isMinimized()) mainWindow.restore();
@@ -634,7 +639,7 @@ app.whenReady().then(() => {
   ipcMain.handle('tenkaichi:getAppVersion', () => app.getVersion());
   ipcMain.handle('tenkaichi:checkForUpdates', () => checkForLauncherUpdates(true));
   ipcMain.handle('tenkaichi:installUpdate', async () => {
-    if (isLauncherUpdateDownloaded()) {
+    if (hasPendingLauncherUpdate()) {
       if (gameRunner.isRunning()) {
         sendUpdateStatus({
           phase: 'downloading',
