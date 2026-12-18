@@ -54,3 +54,37 @@ export async function fetchWithRetry(
 
   throw formatNetworkError(url, lastError);
 }
+
+export async function fetchBufferWithRetry(
+  url: string,
+  options: RequestInit & { timeoutMs?: number; attempts?: number } = {}
+): Promise<Buffer> {
+  const { timeoutMs = 60_000, attempts = 4, signal, ...init } = options;
+  let lastError: unknown;
+
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    const attemptSignal = signal ?? AbortSignal.timeout(timeoutMs);
+    try {
+      const res = await fetch(url, { ...init, signal: attemptSignal });
+      if (!res.ok) {
+        if (isRetryableStatus(res.status) && attempt < attempts) {
+          lastError = new Error(`HTTP ${res.status}`);
+          await new Promise((r) => setTimeout(r, 400 * attempt));
+          continue;
+        }
+        throw new Error(`HTTP ${res.status} ao baixar ${url}`);
+      }
+      return Buffer.from(await res.arrayBuffer());
+    } catch (err) {
+      lastError = err;
+      if (signal?.aborted) {
+        throw err;
+      }
+      if (attempt < attempts) {
+        await new Promise((r) => setTimeout(r, 400 * attempt));
+      }
+    }
+  }
+
+  throw formatNetworkError(url, lastError);
+}

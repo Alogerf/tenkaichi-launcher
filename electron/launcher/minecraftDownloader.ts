@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import AdmZip from 'adm-zip';
-import { fetchWithRetry } from '../network/httpClient';
+import { fetchBufferWithRetry, fetchWithRetry } from '../network/httpClient';
 
 function runForgeInstaller(
   javaBinaryPath: string,
@@ -261,11 +261,7 @@ async function downloadFile(
 ): Promise<void> {
   if (await fileMatchesVerifiedAsync(task.destPath, task.sha1, task.size, cache, onCacheWrite)) return;
   await fs.promises.mkdir(path.dirname(task.destPath), { recursive: true });
-  const res = await fetchWithRetry(task.url, { timeoutMs: 30_000, attempts: 3 });
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} ao baixar ${task.url}`);
-  }
-  const buf = Buffer.from(await res.arrayBuffer());
+  const buf = await fetchBufferWithRetry(task.url, { timeoutMs: 60_000, attempts: 4 });
   const actual = crypto.createHash('sha1').update(buf).digest('hex').toLowerCase();
   if (task.sha1 && actual !== task.sha1.toLowerCase()) {
     throw new Error(`SHA-1 inválido para ${path.basename(task.destPath)}`);
