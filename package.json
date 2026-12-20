@@ -1,6 +1,6 @@
 {
   "name": "tenkaichi-launcher",
-  "version": "1.0.41",
+  "version": "1.0.42",
   "description": "Tenkaichi Launcher - Launcher oficial multiplataforma (Linux e Windows) para Minecraft Original e Pirata com auto-login no mod TenkaichiGeral",
   "main": "dist-electron/electron/main.js",
   "homepage": "https://tenkaichidmz.com.br",
