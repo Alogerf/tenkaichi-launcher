@@ -61,6 +61,7 @@ jobs:
         run: bun test
 
       - name: Sync package.json version with release tag
+        shell: bash
         run: |
           TAG_VER="${GITHUB_REF_NAME#v}"
           node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json','utf8'));if(p.version!==process.argv[1]){p.version=process.argv[1];fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');console.log('Synced package.json version to',p.version);}" "$TAG_VER"
