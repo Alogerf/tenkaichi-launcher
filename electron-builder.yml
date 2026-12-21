@@ -45,7 +45,7 @@ linux:
   synopsis: Tenkaichi Minecraft Launcher
   description: Launcher oficial Tenkaichi para Linux e Windows com suporte a contas Original e Pirata e auto-login integrado.
 win:
-  signAndEditExecutable: false
+  signAndEditExecutable: true
   target:
     - target: nsis
       arch:
@@ -60,5 +60,8 @@ nsis:
   createDesktopShortcut: true
   createStartMenuShortcut: true
   shortcutName: Tenkaichi Launcher
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
 portable:
   artifactName: Tenkaichi-Portable-${version}-win-x64.exe
