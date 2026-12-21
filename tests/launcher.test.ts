@@ -250,7 +250,7 @@ describe('Minecraft Server Ping & Downloader Helpers', () => {
   test('injects optimized G1GC flags and respects explicit custom GC/quoted JVM args', () => {
     const withDefaults = buildOptimizedJvmFlags(['-DFoo=bar'], '"-Dmy.prop=hello world" -XX:+PerfDisableSharedMem');
     expect(withDefaults).toContain('-XX:+UseG1GC');
-    expect(withDefaults).toContain('-XX:MaxGCPauseMillis=50');
+    expect(withDefaults).toContain('-XX:MaxGCPauseMillis=100');
     expect(withDefaults).toContain('-Dmy.prop=hello world');
     expect(withDefaults).toContain('-XX:+PerfDisableSharedMem');
 

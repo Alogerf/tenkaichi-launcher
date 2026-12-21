@@ -1,5 +1,6 @@
 import { spawn, type ChildProcess } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import type {
   LaunchProgressEvent,
@@ -22,17 +23,17 @@ import { syncRemoteModpack } from './modpackUpdater';
 const DEFAULT_G1GC_FLAGS = [
   '-XX:+UnlockExperimentalVMOptions',
   '-XX:+UseG1GC',
-  '-XX:+UseStringDeduplication',
-  '-XX:G1NewSizePercent=20',
-  '-XX:G1MaxNewSizePercent=35',
-  '-XX:G1ReservePercent=10',
-  '-XX:MaxGCPauseMillis=50',
+  '-XX:G1NewSizePercent=30',
+  '-XX:G1MaxNewSizePercent=40',
   '-XX:G1HeapRegionSize=8M',
-  '-XX:G1PeriodicGCInterval=15000',
-  '-XX:MinHeapFreeRatio=10',
-  '-XX:MaxHeapFreeRatio=25',
+  '-XX:G1ReservePercent=15',
+  '-XX:MaxGCPauseMillis=100',
+  '-XX:InitiatingHeapOccupancyPercent=20',
   '-XX:+DisableExplicitGC',
   '-XX:+ParallelRefProcEnabled',
+  '-XX:+PerfDisableSharedMem',
+  '-Dfml.ignoreInvalidMinecraftCertificates=true',
+  '-Dfml.ignorePatchDiscrepancies=true',
 ];
 
 export function parseJvmArgsString(raw: string): string[] {
@@ -259,8 +260,10 @@ export class GameRunner {
       gameArgs.push('--quickPlayMultiplayer', `${settings.serverHost}:${settings.serverPort || 25565}`);
     }
 
-    const memMb = Math.max(1024, Math.min(32768, settings.memoryMb || 3072));
-    const minMb = Math.min(256, memMb);
+    const totalSysMb = Math.floor(os.totalmem() / (1024 * 1024));
+    const safeMaxMb = Math.max(1536, Math.min(16384, totalSysMb > 2048 ? Math.floor(totalSysMb * 0.72) : 1536));
+    const memMb = Math.max(1024, Math.min(safeMaxMb, settings.memoryMb || Math.min(3072, safeMaxMb)));
+    const minMb = Math.min(512, memMb);
     const templatedJvm = applySubstitutions(launchData.jvmArgsTemplate);
     const optimizedJvm = buildOptimizedJvmFlags(templatedJvm, settings.jvmArgs || '');
     const hasCpInTemplate = optimizedJvm.includes('-cp') || optimizedJvm.includes('-classpath');
