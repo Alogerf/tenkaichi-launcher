@@ -9,6 +9,7 @@ import type {
   TenkaichiConfig,
 } from '../../shared/types';
 import { refreshMinecraftAccount } from '../auth/microsoft';
+import { detectForbiddenCheatProcess, startCheatProcessMonitor } from './antiCheatGuard';
 import { resolveBundledPackDir, syncBundledPackAsync } from './bundledPackSync';
 import {
   detectJavaInstallations,
@@ -97,6 +98,10 @@ export class GameRunner {
   }): Promise<void> {
     if (this.isRunning()) {
       throw new Error('O Minecraft já está em execução.');
+    }
+    const cheatProc = await detectForbiddenCheatProcess();
+    if (cheatProc) {
+      throw new Error(`Software proibido detectado (${cheatProc}). Feche Cheat Engine / modificadores antes de iniciar o Tenkaichi.`);
     }
     this.launching = true;
     this.stopRequested = false;
@@ -297,6 +302,17 @@ export class GameRunner {
 
     onProgress({ phase: 'running', message: 'Minecraft em execução!', percent: 100 });
 
+    const stopAntiCheatMonitor = startCheatProcessMonitor((procName) => {
+      onLog(`[Tenkaichi Anti-Cheat] Processo proibido detectado em execução: ${procName}. Encerrando jogo.`);
+      onProgress({
+        phase: 'error',
+        message: `Anti-Cheat: software proibido detectado (${procName}). O jogo foi encerrado.`,
+      });
+      if (this.activeChild && !this.activeChild.killed) {
+        this.activeChild.kill('SIGTERM');
+      }
+    });
+
     const recentLogs: string[] = [];
     let pendingLogLines: string[] = [];
     let logFlushTimer: ReturnType<typeof setTimeout> | null = null;
@@ -330,6 +346,7 @@ export class GameRunner {
     child.stderr?.on('data', forwardStream);
 
     child.on('error', (err) => {
+      stopAntiCheatMonitor();
       flushLogs();
       bridgeSession.cleanup();
       this.activeChild = null;
@@ -338,6 +355,7 @@ export class GameRunner {
     });
 
     child.on('close', (code, signal) => {
+      stopAntiCheatMonitor();
       flushLogs();
       bridgeSession.cleanup();
       const wasStoppedByUser = this.stopRequested;
