@@ -70,6 +70,7 @@ export function buildOptimizedJvmFlags(templatedJvm: string[], customJvmArgs = '
 
 export class GameRunner {
   private activeChild: ChildProcess | null = null;
+  private stopAntiCheatMonitor: (() => void) | null = null;
   private cachedJavaProbe: JavaProbeResult | null = null;
   private stopRequested = false;
   private launching = false;
@@ -78,7 +79,19 @@ export class GameRunner {
     return this.launching || (this.activeChild !== null && !this.activeChild.killed);
   }
 
+  detachForLauncherExit(): void {
+    if (this.stopAntiCheatMonitor) {
+      this.stopAntiCheatMonitor();
+      this.stopAntiCheatMonitor = null;
+    }
+    this.activeChild = null;
+  }
+
   stop(): void {
+    if (this.stopAntiCheatMonitor) {
+      this.stopAntiCheatMonitor();
+      this.stopAntiCheatMonitor = null;
+    }
     if (this.activeChild && !this.activeChild.killed) {
       this.stopRequested = true;
       this.activeChild.kill('SIGTERM');
@@ -292,17 +305,34 @@ export class GameRunner {
     });
     onLog(`[Tenkaichi] Iniciando ${launchData.versionName} | Jogador: ${playerName} (${account.mode})`);
 
+    const stdoutLogPath = path.join(instanceDir, 'logs', 'tenkaichi-launcher-stdout.log');
+    let outFd: number | null = null;
+    try {
+      fs.mkdirSync(path.dirname(stdoutLogPath), { recursive: true });
+      outFd = fs.openSync(stdoutLogPath, 'w');
+    } catch {
+      outFd = null;
+    }
+
     const child = spawn(javaProbe.path, jvmArgs, {
       cwd: instanceDir,
-      stdio: ['ignore', 'pipe', 'pipe'],
-      detached: false,
+      stdio: outFd !== null ? ['ignore', outFd, outFd] : 'ignore',
+      detached: true,
       windowsHide: true,
     });
+    if (outFd !== null) {
+      try {
+        fs.closeSync(outFd);
+      } catch {
+        // ignore close failure
+      }
+    }
+    child.unref();
     this.activeChild = child;
 
     onProgress({ phase: 'running', message: 'Minecraft em execução!', percent: 100 });
 
-    const stopAntiCheatMonitor = startCheatProcessMonitor((procName) => {
+    const stopMonitor = startCheatProcessMonitor((procName) => {
       onLog(`[Tenkaichi Anti-Cheat] Processo proibido detectado em execução: ${procName}. Encerrando jogo.`);
       onProgress({
         phase: 'error',
@@ -312,42 +342,39 @@ export class GameRunner {
         this.activeChild.kill('SIGTERM');
       }
     });
+    this.stopAntiCheatMonitor = stopMonitor;
 
-    const recentLogs: string[] = [];
-    let pendingLogLines: string[] = [];
-    let logFlushTimer: ReturnType<typeof setTimeout> | null = null;
-
-    const flushLogs = () => {
-      if (logFlushTimer) {
-        clearTimeout(logFlushTimer);
-        logFlushTimer = null;
-      }
-      if (pendingLogLines.length > 0) {
-        onLog(pendingLogLines.join('\n'));
-        pendingLogLines = [];
+    const readTailLines = (): string[] => {
+      let fd: number | null = null;
+      try {
+        fd = fs.openSync(stdoutLogPath, 'r');
+        const size = fs.fstatSync(fd).size;
+        const maxBytes = 65536;
+        const start = Math.max(0, size - maxBytes);
+        const len = size - start;
+        if (len <= 0) return [];
+        const buf = Buffer.allocUnsafe(len);
+        fs.readSync(fd, buf, 0, len, start);
+        return buf
+          .toString('utf8')
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter(Boolean)
+          .slice(-30);
+      } catch {
+        return [];
+      } finally {
+        if (fd !== null) {
+          try {
+            fs.closeSync(fd);
+          } catch {}
+        }
       }
     };
-
-    const forwardStream = (chunk: Buffer) => {
-      const text = chunk.toString('utf8');
-      for (const line of text.split(/\r?\n/)) {
-        const trimmed = line.trim();
-        if (!trimmed) continue;
-        recentLogs.push(trimmed);
-        if (recentLogs.length > 30) recentLogs.shift();
-        pendingLogLines.push(line);
-      }
-      if (!logFlushTimer && pendingLogLines.length > 0) {
-        logFlushTimer = setTimeout(flushLogs, 80);
-      }
-    };
-
-    child.stdout?.on('data', forwardStream);
-    child.stderr?.on('data', forwardStream);
 
     child.on('error', (err) => {
-      stopAntiCheatMonitor();
-      flushLogs();
+      stopMonitor();
+      if (this.stopAntiCheatMonitor === stopMonitor) this.stopAntiCheatMonitor = null;
       bridgeSession.cleanup();
       this.activeChild = null;
       onLog(`[Tenkaichi ERRO] ${err.message}`);
@@ -355,8 +382,8 @@ export class GameRunner {
     });
 
     child.on('close', (code, signal) => {
-      stopAntiCheatMonitor();
-      flushLogs();
+      stopMonitor();
+      if (this.stopAntiCheatMonitor === stopMonitor) this.stopAntiCheatMonitor = null;
       bridgeSession.cleanup();
       const wasStoppedByUser = this.stopRequested;
       this.stopRequested = false;
@@ -377,6 +404,7 @@ export class GameRunner {
         return;
       }
 
+      const recentLogs = readTailLines();
       const errorDetail =
         recentLogs.filter((l) => /ERROR|Exception|Caused by|Could not/i.test(l)).slice(-1)[0] ||
         recentLogs.slice(-1)[0];

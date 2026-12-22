@@ -638,14 +638,6 @@
         3500
       ],
       "allowedRaces": []
-    },
-    "ultraego": {
-      "costs": [],
-      "allowedRaces": []
-    },
-    "ultrainstinct": {
-      "costs": [],
-      "allowedRaces": []
     }
   },
   "skillOfferings": {
@@ -794,12 +786,8 @@
       "kicontrol",
       "meditation"
     ],
-    "beerus": [
-      "ultraego"
-    ],
-    "whis": [
-      "ultrainstinct"
-    ]
+    "beerus": [],
+    "whis": []
   },
   "strikeSkills": [
     "meteor",

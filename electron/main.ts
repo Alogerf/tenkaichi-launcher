@@ -683,6 +683,10 @@ app.whenReady().then(() => {
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow(dataDir);
   });
+
+  app.on('before-quit', () => {
+    gameRunner.detachForLauncherExit();
+  });
 });
 
 app.on('window-all-closed', () => {
