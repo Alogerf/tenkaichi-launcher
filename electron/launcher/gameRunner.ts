@@ -155,12 +155,19 @@ export class GameRunner {
     let userType = 'msa';
     const effectiveClientId = (settings.msaClientId || config.msaClientId || '').trim();
 
-    // 2. Check remote modpack updates (gracefully skips if offline or release not yet published)
+    const instanceDir = settings.instanceDir || path.join(dataDir, 'instances', 'tenkaichi');
+
+    // 2. Sync bundled DMZ pack first so remote modpack updates always win
+    if (!skipPackSync) {
+      await syncBundledPackAsync(instanceDir, resolveBundledPackDir());
+    }
+
+    // 3. Check remote modpack updates (gracefully skips if offline or release not yet published)
     if (config.updates?.modpackManifestUrl) {
       onProgress({ phase: 'downloading_files', message: 'Verificando atualização dos mods...', percent: 18 });
       try {
         const modSync = await syncRemoteModpack(
-          settings.instanceDir,
+          instanceDir,
           config.updates.modpackManifestUrl,
           (msg, pct) => onProgress({ phase: 'downloading_files', message: msg, percent: pct })
         );
@@ -212,11 +219,7 @@ export class GameRunner {
       userType = 'mojang';
     }
 
-    // 3. Sync bundled DMZ pack + Download/Install official Mojang + Forge
-    const instanceDir = settings.instanceDir || path.join(dataDir, 'instances', 'tenkaichi');
-    if (!skipPackSync) {
-      await syncBundledPackAsync(instanceDir, resolveBundledPackDir());
-    }
+    // 4. Download/Install official Mojang + Forge
     const launchData = await prepareMinecraftAndForge({
       dataDir,
       instanceDir,
