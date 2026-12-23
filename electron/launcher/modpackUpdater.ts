@@ -154,6 +154,53 @@ export async function syncRemoteModpack(
   let skipped = 0;
   let pruned = 0;
 
+  // Baixa tudo para .tmp antes de mexer na pasta: falha no meio mantém os mods atuais.
+  const staged: Array<{ tmpPath: string; dstPath: string }> = [];
+  try {
+    for (let i = 0; i < manifest.mods.length; i++) {
+      const mod = manifest.mods[i];
+      const dstPath = path.join(modsDir, mod.fileName);
+
+      if (fs.existsSync(dstPath)) {
+        try {
+          if (computeFileSha256(dstPath) === mod.sha256) {
+            skipped++;
+            continue;
+          }
+        } catch {
+          // re-download
+        }
+      }
+
+      onProgress?.(
+        `Atualizando mod ${mod.fileName} (${i + 1}/${manifest.mods.length})...`,
+        Math.round(((i + 1) / manifest.mods.length) * 100)
+      );
+
+      const dlRes = await fetch(mod.url, { signal: AbortSignal.timeout(600_000) });
+      if (!dlRes.ok) {
+        throw new Error(`Falha ao baixar mod ${mod.fileName} (HTTP ${dlRes.status}).`);
+      }
+      const buf = Buffer.from(await dlRes.arrayBuffer());
+      const actualHash = crypto.createHash('sha256').update(buf).digest('hex');
+      if (actualHash !== mod.sha256) {
+        throw new Error(`Falha de integridade ao atualizar ${mod.fileName} (SHA-256 inválido).`);
+      }
+
+      const tmpPath = `${dstPath}.tmp`;
+      staged.push({ tmpPath, dstPath });
+      fs.writeFileSync(tmpPath, buf);
+    }
+  } catch (err) {
+    for (const { tmpPath } of staged) fs.rmSync(tmpPath, { force: true });
+    throw err;
+  }
+
+  for (const { tmpPath, dstPath } of staged) {
+    fs.renameSync(tmpPath, dstPath);
+    updated++;
+  }
+
   for (const existing of fs.readdirSync(modsDir)) {
     const lower = existing.toLowerCase();
     if (lower === '.connector') {
@@ -163,44 +210,6 @@ export async function syncRemoteModpack(
       fs.rmSync(path.join(modsDir, existing), { force: true });
       pruned++;
     }
-  }
-
-  for (let i = 0; i < manifest.mods.length; i++) {
-    const mod = manifest.mods[i];
-    const dstPath = path.join(modsDir, mod.fileName);
-
-    if (fs.existsSync(dstPath)) {
-      try {
-        const localHash = computeFileSha256(dstPath);
-        if (localHash === mod.sha256) {
-          skipped++;
-          continue;
-        }
-      } catch {
-        // re-download
-      }
-    }
-
-    onProgress?.(
-      `Atualizando mod ${mod.fileName} (${i + 1}/${manifest.mods.length})...`,
-      Math.round(((i + 1) / manifest.mods.length) * 100)
-    );
-
-    const tmpPath = `${dstPath}.tmp`;
-    const dlRes = await fetch(mod.url);
-    if (!dlRes.ok) {
-      throw new Error(`Falha ao baixar mod ${mod.fileName} (HTTP ${dlRes.status}).`);
-    }
-    const buf = Buffer.from(await dlRes.arrayBuffer());
-    const actualHash = crypto.createHash('sha256').update(buf).digest('hex');
-    if (actualHash !== mod.sha256) {
-      if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
-      throw new Error(`Falha de integridade ao atualizar ${mod.fileName} (SHA-256 inválido).`);
-    }
-
-    fs.writeFileSync(tmpPath, buf);
-    fs.renameSync(tmpPath, dstPath);
-    updated++;
   }
 
   return { updated, skipped, pruned, offline: false };
