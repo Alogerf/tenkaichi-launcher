@@ -242,6 +242,16 @@ describe('Minecraft Server Ping & Downloader Helpers', () => {
       const second = await syncBundledPackAsync(inst, bundled);
       expect(second.copied).toBe(0);
       expect(second.skipped).toBe(2);
+
+      // jar baixado pelo auto-update (mais novo) fica; launcher mais novo que o jar atualiza
+      const jar = path.join(inst, 'mods', 'tenkaichigeral-1.0.0.jar');
+      fs.writeFileSync(jar, 'jar-v2-baixado');
+      fs.utimesSync(jar, new Date(Date.now() + 60_000), new Date(Date.now() + 60_000));
+      await syncBundledPackAsync(inst, bundled);
+      expect(fs.readFileSync(jar, 'utf8')).toBe('jar-v2-baixado');
+      fs.utimesSync(jar, new Date(0), new Date(0));
+      await syncBundledPackAsync(inst, bundled);
+      expect(fs.readFileSync(jar, 'utf8')).toBe('jar-v1');
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }

@@ -59,13 +59,14 @@ function seedDirectoryRecursive(srcDir: string, dstDir: string): { copied: numbe
   return { copied, skipped };
 }
 
-async function copyIfMissingOrDifferentSizeAsync(src: string, dst: string): Promise<boolean> {
+/** keepNewer: jar baixado depois do build do launcher (auto-update) não volta para a versão embutida. */
+async function copyIfMissingOrDifferentSizeAsync(src: string, dst: string, keepNewer = false): Promise<boolean> {
   try {
     const s1 = await fs.promises.stat(src);
     await fs.promises.mkdir(path.dirname(dst), { recursive: true });
     try {
       const s2 = await fs.promises.stat(dst);
-      if (s1.size === s2.size) return false;
+      if (s1.size === s2.size || (keepNewer && s2.mtimeMs > s1.mtimeMs)) return false;
     } catch {
       // dst missing
     }
@@ -138,7 +139,7 @@ export async function syncBundledPackAsync(instanceDir: string, bundledDir: stri
           skipped++;
           return;
         }
-        if (await copyIfMissingOrDifferentSizeAsync(path.join(srcMods, file), path.join(dstMods, file))) {
+        if (await copyIfMissingOrDifferentSizeAsync(path.join(srcMods, file), path.join(dstMods, file), true)) {
           copied++;
         } else {
           skipped++;
