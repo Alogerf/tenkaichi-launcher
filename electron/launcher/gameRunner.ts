@@ -162,21 +162,29 @@ export class GameRunner {
       await syncBundledPackAsync(instanceDir, resolveBundledPackDir());
     }
 
-    // 3. Check remote modpack updates (gracefully skips if offline or release not yet published)
+    // 3. Check remote modpack updates (obrigatório para jogar)
     if (config.updates?.modpackManifestUrl) {
       onProgress({ phase: 'downloading_files', message: 'Verificando atualização dos mods...', percent: 18 });
-      try {
-        const modSync = await syncRemoteModpack(
-          instanceDir,
-          config.updates.modpackManifestUrl,
-          (msg, pct) => onProgress({ phase: 'downloading_files', message: msg, percent: pct })
-        );
-        if (!modSync.offline && (modSync.updated > 0 || modSync.pruned > 0)) {
-          onLog(`[Tenkaichi] Mods atualizados: ${modSync.updated} baixado(s), ${modSync.pruned} removido(s).`);
+      // O jogo só abre com os mods do manifest: tenta 3x e, se falhar, não abre.
+      let synced = false;
+      for (let attempt = 1; attempt <= 3 && !synced; attempt++) {
+        try {
+          const modSync = await syncRemoteModpack(
+            instanceDir,
+            config.updates.modpackManifestUrl,
+            (msg, pct) => onProgress({ phase: 'downloading_files', message: msg, percent: pct })
+          );
+          synced = !modSync.offline;
+          if (synced && (modSync.updated > 0 || modSync.pruned > 0)) {
+            onLog(`[Tenkaichi] Mods atualizados: ${modSync.updated} baixado(s), ${modSync.pruned} removido(s).`);
+          }
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : String(err);
+          onLog(`[Tenkaichi] Aviso: falha ao atualizar mods remotos (${msg}).`);
         }
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
-        onLog(`[Tenkaichi] Aviso: falha ao atualizar mods remotos (${msg}).`);
+      }
+      if (!synced) {
+        throw new Error('Não foi possível atualizar os mods. Verifique a internet e clique em Jogar de novo.');
       }
     }
 
