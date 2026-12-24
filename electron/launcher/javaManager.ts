@@ -129,10 +129,24 @@ export async function downloadAndInstallJava17(
   const arch = process.arch === 'arm64' ? 'aarch64' : 'x64';
   const apiUrl = `https://api.adoptium.net/v3/binary/latest/17/ga/${osName}/${arch}/jre/hotspot/normal/eclipse`;
 
-  onStatus?.('Conectando ao Adoptium Temurin 17...', 5);
-  const res = await fetchWithRetry(apiUrl, { redirect: 'follow', timeoutMs: 60_000, attempts: 3 });
-  if (!res.ok || !res.body) {
-    throw new Error(`Falha ao baixar Java 17 (HTTP ${res.status}).`);
+  // Segunda fonte para quando a API do Adoptium cai (403 "temporarily offline").
+  const msArch = arch === 'aarch64' ? 'aarch64' : 'x64';
+  const msUrl = `https://aka.ms/download-jdk/microsoft-jdk-17-${osName}-${msArch}.${osName === 'windows' ? 'zip' : 'tar.gz'}`;
+
+  onStatus?.('Conectando ao servidor do Java 17...', 5);
+  let res: Response | undefined;
+  let failure = '';
+  for (const url of [apiUrl, msUrl]) {
+    try {
+      res = await fetchWithRetry(url, { redirect: 'follow', timeoutMs: 15 * 60_000, attempts: 3 });
+      if (res.ok && res.body) break;
+      failure = `HTTP ${res.status}`;
+    } catch (err) {
+      failure = err instanceof Error ? err.message : String(err);
+    }
+  }
+  if (!res?.ok || !res.body) {
+    throw new Error(`Falha ao baixar Java 17 (${failure}).`);
   }
 
   const totalBytes = Number(res.headers.get('content-length') || '0');
