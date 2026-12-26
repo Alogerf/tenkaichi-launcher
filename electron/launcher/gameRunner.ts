@@ -290,9 +290,10 @@ export class GameRunner {
     }
 
     const totalSysMb = Math.floor(os.totalmem() / (1024 * 1024));
-    // até ~3,5 GB de RAM, mais que 1536 de heap joga o jogo no swap e derruba o FPS
-    const safeMaxMb = Math.max(1536, Math.min(16384, totalSysMb > 3584 ? Math.floor(totalSysMb * 0.72) : 1536));
-    const memMb = Math.max(1024, Math.min(safeMaxMb, settings.memoryMb || Math.min(3072, safeMaxMb)));
+    const safeMaxMb = Math.max(1536, Math.min(16384, totalSysMb > 2048 ? Math.floor(totalSysMb * 0.72) : 1536));
+    // sem escolha do jogador: até ~3,5 GB de RAM, mais que 1536 de heap joga o jogo no swap e derruba o FPS
+    const padraoMb = totalSysMb > 3584 ? Math.min(3072, safeMaxMb) : 1536;
+    const memMb = Math.max(1024, Math.min(safeMaxMb, settings.memoryMb || padraoMb));
     const minMb = Math.min(512, memMb);
     const templatedJvm = applySubstitutions(launchData.jvmArgsTemplate);
     const optimizedJvm = buildOptimizedJvmFlags(templatedJvm, settings.jvmArgs || '');

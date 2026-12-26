@@ -81,7 +81,7 @@ class SettingsStore {
   constructor(dataDir: string, config: TenkaichiConfig) {
     this.filePath = path.join(dataDir, 'settings.json');
     const defaults: LauncherSettings = {
-      memoryMb: 3072,
+      memoryMb: os.totalmem() > 3584 * 1024 * 1024 ? 3072 : 1536,
       javaPath: '',
       instanceDir: path.join(dataDir, 'instances', 'tenkaichi'),
       jvmArgs: '',
