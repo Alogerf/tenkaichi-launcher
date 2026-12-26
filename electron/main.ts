@@ -519,7 +519,11 @@ app.whenReady().then(() => {
         serverPassword,
         skipPackSync: true,
         onUpdateAccountTokens: (bundle) => accountStore.upsertMicrosoftAccount(bundle),
-        onProgress: (ev) => mainWindow?.webContents.send('tenkaichi:launchProgress', ev),
+        onProgress: (ev) => {
+          mainWindow?.webContents.send('tenkaichi:launchProgress', ev);
+          // minimizado, o launcher para de desenhar e deixa GPU e RAM para o jogo
+          if (ev.phase === 'running') mainWindow?.minimize();
+        },
         onLog: (line) => mainWindow?.webContents.send('tenkaichi:gameLog', line),
       });
     } catch (err) {
