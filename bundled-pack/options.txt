@@ -11,7 +11,7 @@ forceUnicodeFont:false
 discrete_mouse_scroll:false
 invertYMouse:false
 realmsNotifications:true
-reducedDebugInfo:true
+reducedDebugInfo:false
 showSubtitles:false
 directionalAudio:false
 touchscreen:false
