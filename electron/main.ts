@@ -523,6 +523,8 @@ app.whenReady().then(() => {
           mainWindow?.webContents.send('tenkaichi:launchProgress', ev);
           // minimizado, o launcher para de desenhar e deixa GPU e RAM para o jogo
           if (ev.phase === 'running') mainWindow?.minimize();
+          // volta quando o jogo fecha, para o jogador ver o motivo de uma queda
+          else if ((ev.phase === 'exited' || ev.phase === 'error') && mainWindow?.isMinimized()) mainWindow.restore();
         },
         onLog: (line) => mainWindow?.webContents.send('tenkaichi:gameLog', line),
       });
