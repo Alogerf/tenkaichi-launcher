@@ -510,6 +510,16 @@ app.whenReady().then(() => {
       : (active.mode === 'offline' ? accountStore.getDecryptedServerPassword(active.id) : '');
     lastLaunchRequest = { accountId: active.id, serverPassword };
     try {
+      // Senha trocada por fora (link do e-mail, outro aparelho): avisa antes de abrir o jogo.
+      if (config.authApiUrl && active.mode === 'offline' && serverPassword) {
+        try {
+          await cloudGetAccountSecurityStatus(config.authApiUrl, active.username, serverPassword);
+        } catch (err) {
+          if (err instanceof CloudAuthError && err.status === 401) {
+            throw new Error('A senha desta conta mudou. Saia da conta e entre de novo com a senha nova.');
+          }
+        }
+      }
       await activePackSync;
       await gameRunner.launch({
         dataDir,
