@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   Check,
@@ -168,6 +168,13 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
     }
   };
 
+  const [resendIn, setResendIn] = useState(0);
+  useEffect(() => {
+    if (resendIn <= 0) return;
+    const timer = setTimeout(() => setResendIn(resendIn - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [resendIn]);
+
   const handleSendResetCode = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -177,6 +184,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
       const res = await api.requestPasswordResetCode(resetEmail);
       setResetNotice(res.message);
       setResetStep('code');
+      setResendIn(60);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Não foi possível enviar o código.');
     } finally {
@@ -768,6 +776,14 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                   className="tk-btn-primary w-full py-2.5 rounded-xl disabled:opacity-60 text-[13px] font-semibold cursor-pointer"
                 >
                   {busy ? 'Validando...' : 'Confirmar e entrar'}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSendResetCode}
+                  disabled={busy || resendIn > 0}
+                  className="w-full py-2 text-xs text-amber-400 disabled:text-zinc-500 cursor-pointer disabled:cursor-default"
+                >
+                  {resendIn > 0 ? `Reenviar código em ${resendIn}s` : 'Reenviar código'}
                 </button>
                 <div className="flex items-center justify-between pt-1 text-xs">
                   <button
