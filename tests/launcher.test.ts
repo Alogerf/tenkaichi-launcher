@@ -296,6 +296,48 @@ describe('Minecraft Server Ping & Downloader Helpers', () => {
     ).toBeNull();
   });
 
+  test('syncRemoteModpack retoma download interrompido e não roda duas vezes ao mesmo tempo', async () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tenkaichi-resume-'));
+    const origFetch = globalThis.fetch;
+    try {
+      const bytes = Buffer.from('0123456789');
+      const sha256 = crypto.createHash('sha256').update(bytes).digest('hex');
+      let manifests = 0;
+      const ranges: Array<string | null> = [];
+      globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
+        if (String(url).endsWith('manifest.json')) {
+          manifests++;
+          return new Response(
+            JSON.stringify({ mods: [{ fileName: 'm.jar', size: 10, sha256, url: 'https://example.invalid/m.jar' }] })
+          );
+        }
+        const range = new Headers(init?.headers).get('range');
+        ranges.push(range);
+        if (range) return new Response(bytes.subarray(4), { status: 206 });
+        let sent = false;
+        return new Response(
+          new ReadableStream({
+            pull(c) {
+              if (sent) return c.error(new Error('rede caiu'));
+              sent = true;
+              c.enqueue(new Uint8Array(bytes.subarray(0, 4)));
+            },
+          })
+        );
+      }) as unknown as typeof fetch;
+
+      const url = 'https://example.invalid/manifest.json';
+      const [a, b] = await Promise.all([syncRemoteModpack(tmp, url), syncRemoteModpack(tmp, url)]);
+      expect(a).toEqual(b);
+      expect(manifests).toBe(1);
+      expect(ranges).toEqual([null, 'bytes=4-']);
+      expect(fs.readFileSync(path.join(tmp, 'mods', 'm.jar'), 'utf8')).toBe('0123456789');
+    } finally {
+      globalThis.fetch = origFetch;
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
   test('syncRemoteModpack downloads verified mods, prunes stale jars, and rejects tampered hash', async () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tenkaichi-remote-mods-'));
     const origFetch = globalThis.fetch;

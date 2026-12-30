@@ -249,6 +249,10 @@ export const webFallbackApi: TenkaichiAPI = {
   }),
 
   getSettings: async () => readPreviewSettings(),
+  resetSettings: async () => {
+    localStorage.removeItem(STORAGE_SETTINGS_KEY);
+    return readPreviewSettings();
+  },
   saveSettings: async (partial) => {
     const merged = { ...readPreviewSettings(), ...partial };
     localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(merged));

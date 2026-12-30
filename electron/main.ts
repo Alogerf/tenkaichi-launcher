@@ -77,6 +77,7 @@ function loadAppConfig(): TenkaichiConfig {
 class SettingsStore {
   private readonly filePath: string;
   private settings: LauncherSettings;
+  private readonly defaults: LauncherSettings;
 
   constructor(dataDir: string, config: TenkaichiConfig) {
     this.filePath = path.join(dataDir, 'settings.json');
@@ -93,16 +94,17 @@ class SettingsStore {
       bridgeSecret: config.bridgeSecret,
       msaClientId: config.msaClientId,
     };
+    this.defaults = defaults;
 
     if (fs.existsSync(this.filePath)) {
       try {
         const parsed = JSON.parse(fs.readFileSync(this.filePath, 'utf8')) as Partial<LauncherSettings>;
         this.settings = { ...defaults, ...parsed };
       } catch {
-        this.settings = defaults;
+        this.settings = { ...defaults };
       }
     } else {
-      this.settings = defaults;
+      this.settings = { ...defaults };
       this.save();
     }
   }
@@ -113,6 +115,13 @@ class SettingsStore {
 
   update(partial: Partial<LauncherSettings>): LauncherSettings {
     this.settings = { ...this.settings, ...partial };
+    this.save();
+    return this.get();
+  }
+
+  /** Volta ao padrão; a pasta do jogo fica, para não baixar tudo de novo. */
+  reset(): LauncherSettings {
+    this.settings = { ...this.defaults, instanceDir: this.settings.instanceDir };
     this.save();
     return this.get();
   }
@@ -496,6 +505,7 @@ app.whenReady().then(() => {
   });
 
   ipcMain.handle('tenkaichi:getSettings', () => settingsStore.get());
+  ipcMain.handle('tenkaichi:resetSettings', () => settingsStore.reset());
   ipcMain.handle('tenkaichi:saveSettings', (_e, partial: Partial<LauncherSettings>) =>
     settingsStore.update(partial)
   );
@@ -597,6 +607,7 @@ app.whenReady().then(() => {
       }
     } catch (err) {
       appendLauncherLog(dataDir, `modpack auto-update error: ${err instanceof Error ? err.message : String(err)}`);
+      sendUpdateStatus({ phase: 'error', message: 'Falha ao atualizar os mods. Nova tentativa em instantes.' });
     } finally {
       modpackAutoUpdateInProgress = false;
     }

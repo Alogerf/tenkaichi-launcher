@@ -183,6 +183,8 @@ export class GameRunner {
           const msg = err instanceof Error ? err.message : String(err);
           onLog(`[Tenkaichi] Aviso: falha ao atualizar mods remotos (${msg}).`);
         }
+        // publicação em andamento: dá tempo de a lista nova entrar no ar
+        if (!synced && attempt < 3) await new Promise((r) => setTimeout(r, 5000));
       }
       if (!synced) {
         throw new Error('Não foi possível atualizar os mods. Verifique a internet e clique em Jogar de novo.');

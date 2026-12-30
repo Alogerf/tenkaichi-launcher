@@ -56,7 +56,7 @@ export async function hasPendingModpackUpdate(
   }
   let manifest: ModpackManifest;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
+  const timer = setTimeout(() => controller.abort(), 20_000);
   try {
     const res = await fetch(manifestUrl.trim(), { signal: controller.signal });
     if (!res.ok) return { needsUpdate: false };
@@ -106,7 +106,57 @@ export async function hasPendingModpackUpdate(
   return { needsUpdate: false, version: manifest.version };
 }
 
+/** Baixa para tmpPath retomando de onde parou se a rede cair; conferir o SHA-256 fica com quem chama. */
+async function downloadWithResume(mod: ModpackManifestEntry, tmpPath: string, attempts = 6, waitMs = 2000): Promise<void> {
+  let lastError: Error | null = null;
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    if (attempt > 1) await new Promise((r) => setTimeout(r, waitMs));
+    try {
+      const have = fs.existsSync(tmpPath) ? fs.statSync(tmpPath).size : 0;
+      if (have >= mod.size) return;
+      const res = await fetch(mod.url, {
+        signal: AbortSignal.timeout(600_000),
+        headers: have > 0 ? { Range: `bytes=${have}-` } : {},
+      });
+      if (!res.ok || !res.body) throw new Error(`Falha ao baixar mod ${mod.fileName} (HTTP ${res.status}).`);
+      const file = await fs.promises.open(tmpPath, res.status === 206 ? 'a' : 'w');
+      try {
+        for await (const chunk of res.body as unknown as AsyncIterable<Uint8Array>) await file.writeFile(chunk);
+      } finally {
+        await file.close();
+      }
+      return;
+    } catch (err) {
+      lastError = err instanceof Error ? err : new Error(String(err));
+    }
+  }
+  throw lastError ?? new Error(`Falha ao baixar mod ${mod.fileName}.`);
+}
+
+let running: Promise<ModpackSyncResult> | null = null;
+let runningDir = '';
+
+/** Uma sincronização por vez: abrir o jogo durante a de segundo plano espera ela, em vez de disputar os arquivos. */
 export async function syncRemoteModpack(
+  instanceDir: string,
+  manifestUrl: string | undefined,
+  onProgress?: (msg: string, percent?: number) => void
+): Promise<ModpackSyncResult> {
+  if (running && runningDir === instanceDir) {
+    onProgress?.('Atualizando mods...', undefined);
+    return running;
+  }
+  runningDir = instanceDir;
+  const current = runSync(instanceDir, manifestUrl, onProgress);
+  running = current;
+  try {
+    return await current;
+  } finally {
+    if (running === current) running = null;
+  }
+}
+
+async function runSync(
   instanceDir: string,
   manifestUrl: string | undefined,
   onProgress?: (msg: string, percent?: number) => void
@@ -117,7 +167,7 @@ export async function syncRemoteModpack(
 
   let manifest: ModpackManifest;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
+  const timer = setTimeout(() => controller.abort(), 20_000);
   try {
     const res = await fetch(manifestUrl.trim(), { signal: controller.signal });
     if (!res.ok) {
@@ -177,19 +227,13 @@ export async function syncRemoteModpack(
         Math.round(((i + 1) / manifest.mods.length) * 100)
       );
 
-      const dlRes = await fetch(mod.url, { signal: AbortSignal.timeout(600_000) });
-      if (!dlRes.ok) {
-        throw new Error(`Falha ao baixar mod ${mod.fileName} (HTTP ${dlRes.status}).`);
-      }
-      const buf = Buffer.from(await dlRes.arrayBuffer());
-      const actualHash = crypto.createHash('sha256').update(buf).digest('hex');
-      if (actualHash !== mod.sha256) {
+      const tmpPath = `${dstPath}.tmp`;
+      fs.rmSync(tmpPath, { force: true });
+      staged.push({ tmpPath, dstPath });
+      await downloadWithResume(mod, tmpPath);
+      if (computeFileSha256(tmpPath) !== mod.sha256) {
         throw new Error(`Falha de integridade ao atualizar ${mod.fileName} (SHA-256 inválido).`);
       }
-
-      const tmpPath = `${dstPath}.tmp`;
-      staged.push({ tmpPath, dstPath });
-      fs.writeFileSync(tmpPath, buf);
     }
   } catch (err) {
     for (const { tmpPath } of staged) fs.rmSync(tmpPath, { force: true });

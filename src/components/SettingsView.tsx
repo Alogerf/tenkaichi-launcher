@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Check, RefreshCw, Save } from 'lucide-react';
+import { Check, RefreshCw, RotateCcw, Save } from 'lucide-react';
 import type { LauncherSettings, UpdateStatusEvent } from '../../shared/types';
 import { getTenkaichiApi } from '../lib/webFallbackApi';
 
@@ -12,6 +12,7 @@ export const SettingsView: React.FC<{
   const [statusMsg, setStatusMsg] = useState('');
   const [updateMsg, setUpdateMsg] = useState('');
   const [checking, setChecking] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
 
   useEffect(() => {
     void api.getSettings().then(setSettings);
@@ -25,6 +26,13 @@ export const SettingsView: React.FC<{
     const updated = await api.saveSettings(settings);
     setSettings(updated);
     setStatusMsg('Salvo');
+    setTimeout(() => setStatusMsg(''), 2500);
+  };
+
+  const handleReset = async () => {
+    setConfirmReset(false);
+    setSettings(await api.resetSettings());
+    setStatusMsg('Configurações resetadas');
     setTimeout(() => setStatusMsg(''), 2500);
   };
 
@@ -178,6 +186,45 @@ export const SettingsView: React.FC<{
                   ? 'Verificando...'
                   : 'Verificar atualizações'}
               </span>
+            </button>
+          )}
+        </div>
+
+        {/* Reset */}
+        <div className="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1 max-w-xs">
+            <div className="text-sm font-medium text-zinc-100">Resetar configurações</div>
+            <p className="text-xs text-zinc-400">
+              {confirmReset
+                ? 'Tem certeza? Memória, tela e conexão voltam ao padrão.'
+                : 'Volta tudo ao padrão. Suas contas e os mods não são apagados.'}
+            </p>
+          </div>
+          {confirmReset ? (
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setConfirmReset(false)}
+                className="tk-btn-secondary rounded-md px-4 py-2 text-xs font-medium cursor-pointer"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleReset()}
+                className="tk-btn-primary rounded-md px-4 py-2 text-xs font-semibold cursor-pointer"
+              >
+                Sim, resetar
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setConfirmReset(true)}
+              className="tk-btn-secondary inline-flex items-center gap-2 rounded-md px-4 py-2 text-xs font-medium cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Resetar configurações</span>
             </button>
           )}
         </div>

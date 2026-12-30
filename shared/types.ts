@@ -151,6 +151,7 @@ export interface TenkaichiAPI {
   pingServer: () => Promise<ServerStatus>;
   // Settings
   getSettings: () => Promise<LauncherSettings>;
+  resetSettings: () => Promise<LauncherSettings>;
   saveSettings: (partial: Partial<LauncherSettings>) => Promise<LauncherSettings>;
   // Launch
   launchGame: () => Promise<void>;

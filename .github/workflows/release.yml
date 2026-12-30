@@ -78,7 +78,7 @@ jobs:
           npx electron-builder --linux --publish always
           TAG="${GITHUB_REF_NAME}"
           gh release upload "$TAG" release/modpack-manifest.json --clobber
-          gh release upload "$TAG" bundled-pack/mods/*.jar --clobber
+          gh release upload "$TAG" bundled-pack/mods/*.jar release/mods/*.jar --clobber
 
       - name: Build & publish Windows release (NSIS + ZIP)
         if: matrix.platform == 'windows'

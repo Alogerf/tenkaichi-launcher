@@ -46,6 +46,7 @@ const api: TenkaichiAPI = {
   pingServer: () => ipcRenderer.invoke('tenkaichi:pingServer'),
 
   getSettings: () => ipcRenderer.invoke('tenkaichi:getSettings'),
+  resetSettings: () => ipcRenderer.invoke('tenkaichi:resetSettings'),
   saveSettings: (partial: Partial<LauncherSettings>) =>
     ipcRenderer.invoke('tenkaichi:saveSettings', partial),
 
