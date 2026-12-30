@@ -62,7 +62,8 @@ export function parseJvmArgsString(raw: string): string[] {
 }
 
 export function buildOptimizedJvmFlags(templatedJvm: string[], customJvmArgs = ''): string[] {
-  const customTokens = parseJvmArgsString(customJvmArgs);
+  // Só ajustes de memória/GC: -javaagent, -Dfml.* e argumentos do jogo trariam mods por fora do manifest.
+  const customTokens = parseJvmArgsString(customJvmArgs).filter((arg) => /^-(XX:|Xm[snx]|Xss|D(?!fml\.|forge\.))/.test(arg));
   const combined = [...templatedJvm, ...customTokens];
   const hasExplicitGc = combined.some((arg) => /^-XX:\+Use.*GC$/i.test(arg));
   return hasExplicitGc ? combined : [...DEFAULT_G1GC_FLAGS, ...combined];
@@ -332,6 +333,8 @@ export class GameRunner {
       stdio: outFd !== null ? ['ignore', outFd, outFd] : 'ignore',
       detached: true,
       windowsHide: true,
+      // Estas variáveis injetam -javaagent por fora do filtro de argumentos.
+      env: { ...process.env, JAVA_TOOL_OPTIONS: '', _JAVA_OPTIONS: '', JDK_JAVA_OPTIONS: '' },
     });
     if (outFd !== null) {
       try {
