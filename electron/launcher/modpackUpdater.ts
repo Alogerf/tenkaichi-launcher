@@ -106,28 +106,39 @@ export async function hasPendingModpackUpdate(
   return { needsUpdate: false, version: manifest.version };
 }
 
+/** Sem receber nada por este tempo, a conexão morreu: corta e retoma. */
+const STALL_MS = 30_000;
+
 /** Baixa para tmpPath retomando de onde parou se a rede cair; conferir o SHA-256 fica com quem chama. */
-async function downloadWithResume(mod: ModpackManifestEntry, tmpPath: string, attempts = 6, waitMs = 2000): Promise<void> {
+export async function downloadWithResume(mod: ModpackManifestEntry, tmpPath: string, attempts = 6, waitMs = 2000, stallMs = STALL_MS): Promise<void> {
   let lastError: Error | null = null;
   for (let attempt = 1; attempt <= attempts; attempt++) {
     if (attempt > 1) await new Promise((r) => setTimeout(r, waitMs));
+    const controller = new AbortController();
+    let timer = setTimeout(() => controller.abort(), stallMs);
     try {
       const have = fs.existsSync(tmpPath) ? fs.statSync(tmpPath).size : 0;
       if (have >= mod.size) return;
       const res = await fetch(mod.url, {
-        signal: AbortSignal.timeout(600_000),
+        signal: controller.signal,
         headers: have > 0 ? { Range: `bytes=${have}-` } : {},
       });
       if (!res.ok || !res.body) throw new Error(`Falha ao baixar mod ${mod.fileName} (HTTP ${res.status}).`);
       const file = await fs.promises.open(tmpPath, res.status === 206 ? 'a' : 'w');
       try {
-        for await (const chunk of res.body as unknown as AsyncIterable<Uint8Array>) await file.writeFile(chunk);
+        for await (const chunk of res.body as unknown as AsyncIterable<Uint8Array>) {
+          clearTimeout(timer);
+          timer = setTimeout(() => controller.abort(), stallMs);
+          await file.writeFile(chunk);
+        }
       } finally {
         await file.close();
       }
       return;
     } catch (err) {
       lastError = err instanceof Error ? err : new Error(String(err));
+    } finally {
+      clearTimeout(timer);
     }
   }
   throw lastError ?? new Error(`Falha ao baixar mod ${mod.fileName}.`);
@@ -135,6 +146,8 @@ async function downloadWithResume(mod: ModpackManifestEntry, tmpPath: string, at
 
 let running: Promise<ModpackSyncResult> | null = null;
 let runningDir = '';
+type Progress = (msg: string, percent?: number) => void;
+const listeners = new Set<Progress>();
 
 /** Uma sincronização por vez: abrir o jogo durante a de segundo plano espera ela, em vez de disputar os arquivos. */
 export async function syncRemoteModpack(
@@ -143,16 +156,24 @@ export async function syncRemoteModpack(
   onProgress?: (msg: string, percent?: number) => void
 ): Promise<ModpackSyncResult> {
   if (running && runningDir === instanceDir) {
-    onProgress?.('Atualizando mods...', undefined);
+    if (onProgress) {
+      listeners.add(onProgress);
+      onProgress('Atualizando mods...', undefined);
+    }
     return running;
   }
   runningDir = instanceDir;
-  const current = runSync(instanceDir, manifestUrl, onProgress);
+  listeners.clear();
+  if (onProgress) listeners.add(onProgress);
+  const current = runSync(instanceDir, manifestUrl, (msg, percent) => listeners.forEach((l) => l(msg, percent)));
   running = current;
   try {
     return await current;
   } finally {
-    if (running === current) running = null;
+    if (running === current) {
+      running = null;
+      listeners.clear();
+    }
   }
 }
 

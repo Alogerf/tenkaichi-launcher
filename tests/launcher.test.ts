@@ -9,7 +9,7 @@ import { parseJavaVersionOutput } from '../electron/launcher/javaManager';
 import { buildOptimizedJvmFlags } from '../electron/launcher/gameRunner';
 import { computeBridgeToken, createEphemeralLauncherSession } from '../electron/launcher/launcherBridge';
 import { syncBundledPack, syncBundledPackAsync } from '../electron/launcher/bundledPackSync';
-import { syncRemoteModpack, validateManifestEntry } from '../electron/launcher/modpackUpdater';
+import { downloadWithResume, syncRemoteModpack, validateManifestEntry } from '../electron/launcher/modpackUpdater';
 import { dedupeLibraries, isRuleAllowed, loadOrFetchMinecraftMeta, mavenCoordsToRelativePath } from '../electron/launcher/minecraftDownloader';
 import {
   buildHandshakePacket,
@@ -332,6 +332,34 @@ describe('Minecraft Server Ping & Downloader Helpers', () => {
       expect(manifests).toBe(1);
       expect(ranges).toEqual([null, 'bytes=4-']);
       expect(fs.readFileSync(path.join(tmp, 'mods', 'm.jar'), 'utf8')).toBe('0123456789');
+    } finally {
+      globalThis.fetch = origFetch;
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  test('download mudo é cortado e retomado', async () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tenkaichi-stall-'));
+    const origFetch = globalThis.fetch;
+    try {
+      const ranges: Array<string | null> = [];
+      globalThis.fetch = (async (_url: string | URL | Request, init?: RequestInit) => {
+        const range = new Headers(init?.headers).get('range');
+        ranges.push(range);
+        if (range) return new Response('456789', { status: 206 });
+        return new Response(
+          new ReadableStream({
+            start(c) {
+              c.enqueue(new TextEncoder().encode('0123'));
+              init?.signal?.addEventListener('abort', () => c.error(new Error('abortado')));
+            },
+          })
+        );
+      }) as unknown as typeof fetch;
+      const dst = path.join(tmp, 'm.jar.tmp');
+      await downloadWithResume({ fileName: 'm.jar', size: 10, sha256: '', url: 'https://example.invalid/m.jar' }, dst, 3, 1, 50);
+      expect(ranges).toEqual([null, 'bytes=4-']);
+      expect(fs.readFileSync(dst, 'utf8')).toBe('0123456789');
     } finally {
       globalThis.fetch = origFetch;
       fs.rmSync(tmp, { recursive: true, force: true });
