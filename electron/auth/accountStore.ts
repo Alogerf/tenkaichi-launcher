@@ -16,6 +16,9 @@ interface AccountsFile {
   accounts: StoredAccountRecord[];
 }
 
+const TOKEN_FIELDS = ['msaAccessToken', 'msaRefreshToken', 'mcAccessToken'] as const;
+const isEncrypted = (value: string) => value.startsWith('safe:') || value.startsWith('aes:');
+
 export class AccountStore {
   private readonly filePath: string;
   private readonly fallbackKeyPath: string;
@@ -41,6 +44,40 @@ export class AccountStore {
     } catch {
       this.records = [];
     }
+    this.protectPlainTokens();
+  }
+
+  /** Versões antigas gravavam os tokens Microsoft em texto puro: criptografa ao abrir. */
+  private protectPlainTokens(): void {
+    try {
+      let changed = false;
+      for (const rec of this.records) {
+        for (const key of TOKEN_FIELDS) {
+          const value = rec[key];
+          if (value && !isEncrypted(value)) {
+            rec[key] = this.encryptSecret(value);
+            changed = true;
+          }
+        }
+      }
+      if (changed) this.save();
+    } catch {
+      // disco cheio ou arquivo preso não pode impedir o launcher de abrir: tenta de novo depois
+    }
+  }
+
+  private sealTokens(bundle: MicrosoftAuthBundle) {
+    return {
+      username: bundle.username,
+      uuid: bundle.uuid,
+      skinUrl: bundle.skinUrl,
+      ownsMinecraft: bundle.ownsMinecraft,
+      msaAccessToken: this.encryptSecret(bundle.msaAccessToken),
+      msaRefreshToken: this.encryptSecret(bundle.msaRefreshToken),
+      msaExpiresAt: bundle.msaExpiresAt,
+      mcAccessToken: this.encryptSecret(bundle.mcAccessToken),
+      mcExpiresAt: bundle.mcExpiresAt,
+    };
   }
 
   private save(): void {
@@ -127,8 +164,15 @@ export class AccountStore {
     return this.records.map((r) => this.toPublic(r));
   }
 
+  /** Cópia com os tokens abertos; o arquivo e a memória seguem criptografados. */
   getActiveRecord(): StoredAccountRecord | undefined {
-    return this.records.find((r) => r.active);
+    const rec = this.records.find((r) => r.active);
+    if (!rec) return undefined;
+    const open = { ...rec };
+    for (const key of TOKEN_FIELDS) {
+      if (open[key]) open[key] = this.decryptSecret(open[key]);
+    }
+    return open;
   }
 
   logoutActiveAccount(): LauncherAccount[] {
@@ -201,15 +245,7 @@ export class AccountStore {
 
     const existing = this.records.find((r) => r.id === id);
     if (existing) {
-      existing.username = bundle.username;
-      existing.uuid = bundle.uuid;
-      existing.skinUrl = bundle.skinUrl;
-      existing.ownsMinecraft = bundle.ownsMinecraft;
-      existing.msaAccessToken = bundle.msaAccessToken;
-      existing.msaRefreshToken = bundle.msaRefreshToken;
-      existing.msaExpiresAt = bundle.msaExpiresAt;
-      existing.mcAccessToken = bundle.mcAccessToken;
-      existing.mcExpiresAt = bundle.mcExpiresAt;
+      Object.assign(existing, this.sealTokens(bundle));
       existing.active = true;
       existing.lastUsedAt = now;
       this.save();
@@ -219,22 +255,22 @@ export class AccountStore {
     const created: StoredAccountRecord = {
       id,
       mode: 'msa',
-      username: bundle.username,
-      uuid: bundle.uuid,
+      ...this.sealTokens(bundle),
       active: true,
-      skinUrl: bundle.skinUrl,
-      ownsMinecraft: bundle.ownsMinecraft,
-      msaAccessToken: bundle.msaAccessToken,
-      msaRefreshToken: bundle.msaRefreshToken,
-      msaExpiresAt: bundle.msaExpiresAt,
-      mcAccessToken: bundle.mcAccessToken,
-      mcExpiresAt: bundle.mcExpiresAt,
       createdAt: now,
       lastUsedAt: now,
     };
     this.records.push(created);
     this.save();
     return this.toPublic(created);
+  }
+
+  /** Renovação ao abrir o jogo: não mexe em qual conta está ativa nem recria conta removida. */
+  updateMicrosoftTokens(bundle: MicrosoftAuthBundle): void {
+    const rec = this.records.find((r) => r.id === `msa:${bundle.uuid}`);
+    if (!rec) return;
+    Object.assign(rec, this.sealTokens(bundle));
+    this.save();
   }
 
   setActiveAccount(accountId: string): LauncherAccount[] {

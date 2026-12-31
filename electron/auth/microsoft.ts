@@ -1,4 +1,5 @@
-import type { DeviceCodePrompt } from '../../shared/types';
+import type { DeviceCodePrompt, StoredAccountRecord } from '../../shared/types';
+import { authFetch } from '../network/httpClient';
 
 /**
  * Microsoft / Xbox Live / Minecraft Services authentication client
@@ -47,7 +48,7 @@ export async function startDeviceCodeFlow(clientId: string): Promise<DeviceCodeP
     scope: OAUTH_SCOPE,
   });
 
-  const res = await fetch(OAUTH_DEVICE_CODE_URL, {
+  const res = await authFetch(OAUTH_DEVICE_CODE_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: body.toString(),
@@ -85,6 +86,7 @@ export async function pollDeviceCodeToMinecraft(
 ): Promise<MicrosoftAuthBundle> {
   const pollDelayMs = Math.max(2000, intervalSec * 1000);
   const deadline = Date.now() + 10 * 60 * 1000;
+  let networkFailures = 0;
 
   while (Date.now() < deadline) {
     if (signal?.aborted) {
@@ -97,16 +99,45 @@ export async function pollDeviceCodeToMinecraft(
       device_code: deviceCode,
     });
 
-    const res = await fetch(OAUTH_TOKEN_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: body.toString(),
-      signal,
-    });
+    let res: Response;
+    try {
+      // o código só pode ser trocado uma vez: espera a resposta com folga em vez de reenviar
+      res = await authFetch(
+        OAUTH_TOKEN_URL,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body.toString(),
+          signal,
+        },
+        { attempts: 2, timeoutMs: 60_000 }
+      );
+      networkFailures = 0;
+    } catch (err) {
+      if (signal?.aborted) throw new Error('Login Microsoft cancelado.');
+      // o código continua válido na Microsoft: a rede pode voltar enquanto o jogador confirma
+      if (++networkFailures >= 3) throw err;
+      await sleep(pollDelayMs, signal);
+      continue;
+    }
+    if (res.status === 429) {
+      await sleep(pollDelayMs + 5000, signal);
+      continue;
+    }
 
     const data = (await res.json()) as TokenResponse;
     if (res.ok && data.access_token) {
-      return exchangeMsaTokenForMinecraft(data.access_token, data.refresh_token || '', data.expires_in || 3600);
+      try {
+        return await exchangeMsaTokenForMinecraft(
+          data.access_token,
+          data.refresh_token || '',
+          data.expires_in || 3600,
+          signal
+        );
+      } catch (err) {
+        if (signal?.aborted) throw new Error('Login Microsoft cancelado.');
+        throw err;
+      }
     }
 
     if (data.error === 'authorization_pending') {
@@ -120,6 +151,9 @@ export async function pollDeviceCodeToMinecraft(
     if (data.error === 'expired_token') {
       throw new Error('O código expirou. Gere um novo código e tente novamente.');
     }
+    if (data.error === 'invalid_grant' || data.error === 'bad_verification_code') {
+      throw new Error('Este código já foi usado ou não vale mais. Gere um novo código e tente novamente.');
+    }
     if (data.error === 'authorization_declined') {
       throw new Error('Autorização negada na conta Microsoft.');
     }
@@ -129,9 +163,17 @@ export async function pollDeviceCodeToMinecraft(
   throw new Error('Tempo esgotado aguardando confirmação da conta Microsoft.');
 }
 
+/** A Microsoft recusou o refresh token: só entrar de novo resolve. */
+export class MicrosoftSessionExpiredError extends Error {
+  constructor() {
+    super('Sua sessão Microsoft venceu. Saia da conta no launcher e entre de novo.');
+  }
+}
+
 export async function refreshMinecraftAccount(
   clientId: string,
-  refreshToken: string
+  refreshToken: string,
+  signal?: AbortSignal
 ): Promise<MicrosoftAuthBundle> {
   const body = new URLSearchParams({
     client_id: clientId,
@@ -140,20 +182,84 @@ export async function refreshMinecraftAccount(
     scope: OAUTH_SCOPE,
   });
 
-  const res = await fetch(OAUTH_TOKEN_URL, {
+  const res = await authFetch(OAUTH_TOKEN_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: body.toString(),
+    signal,
   });
-  const data = (await res.json()) as TokenResponse;
+  const { data, raw } = await readJsonSafe<Partial<TokenResponse>>(res);
   if (!res.ok || !data.access_token) {
-    throw new Error(data.error_description || 'Sessão Microsoft expirada. Faça login novamente.');
+    if (data.error === 'invalid_grant' || data.error === 'interaction_required') {
+      throw new MicrosoftSessionExpiredError();
+    }
+    throw new Error(
+      `[MSA ${res.status}] ${data.error_description || raw.slice(0, 140) || 'Microsoft indisponível. Tente de novo em instantes.'}`
+    );
   }
   return exchangeMsaTokenForMinecraft(
     data.access_token,
     data.refresh_token || refreshToken,
-    data.expires_in || 3600
+    data.expires_in || 3600,
+    signal
   );
+}
+
+/** Margem: a sessão dura ~24h e não pode vencer com o jogo aberto, senão a Mojang recusa ao reconectar. */
+const MC_SESSION_MARGIN_MS = 12 * 60 * 60 * 1000;
+
+export function needsMinecraftRefresh(mcExpiresAt: number | undefined, now = Date.now()): boolean {
+  return !mcExpiresAt || mcExpiresAt - now < MC_SESSION_MARGIN_MS;
+}
+
+type SessionCheck = 'accepted' | 'rejected' | 'unreachable';
+
+async function checkMinecraftSession(mcAccessToken: string): Promise<SessionCheck> {
+  try {
+    const res = await authFetch(
+      MC_PROFILE_URL,
+      { headers: { Authorization: `Bearer ${mcAccessToken}` } },
+      { attempts: 2, timeoutMs: 6000 }
+    );
+    return res.status === 401 ? 'rejected' : 'accepted';
+  } catch {
+    return 'unreachable';
+  }
+}
+
+/** Renovação com a sessão ainda boa é só prevenção: não pode segurar a abertura do jogo. */
+const OPTIONAL_REFRESH_MS = 20_000;
+
+/** Sessão para abrir o jogo. Nunca devolve uma vencida: o servidor só diria que a Mojang não confirmou. */
+export async function resolveMinecraftSession(
+  account: Pick<StoredAccountRecord, 'mcAccessToken' | 'mcExpiresAt' | 'msaRefreshToken'>,
+  clientId: string,
+  onLog: (line: string) => void
+): Promise<{ accessToken: string; refreshed?: MicrosoftAuthBundle }> {
+  const cached = account.mcAccessToken && (account.mcExpiresAt || 0) > Date.now() + 120_000 ? account.mcAccessToken : '';
+  const check: SessionCheck = cached ? await checkMinecraftSession(cached) : 'rejected';
+  const usable = check !== 'rejected';
+  // sem rede até a Mojang, renovar também falharia
+  if (check === 'unreachable' || (usable && !needsMinecraftRefresh(account.mcExpiresAt))) {
+    return { accessToken: cached };
+  }
+  if (!account.msaRefreshToken || !clientId) {
+    if (usable) return { accessToken: cached };
+    throw new Error('Sessão Microsoft expirada. Adicione a conta novamente.');
+  }
+  try {
+    const refreshed = await refreshMinecraftAccount(
+      clientId,
+      account.msaRefreshToken,
+      usable ? AbortSignal.timeout(OPTIONAL_REFRESH_MS) : undefined
+    );
+    return { accessToken: refreshed.mcAccessToken, refreshed };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    onLog(`[Tenkaichi] Aviso: falha ao renovar sessão (${msg}).`);
+    if (usable) return { accessToken: cached };
+    throw err;
+  }
 }
 
 async function readJsonSafe<T>(res: Response): Promise<{ data: T; raw: string }> {
@@ -169,10 +275,12 @@ async function readJsonSafe<T>(res: Response): Promise<{ data: T; raw: string }>
 async function exchangeMsaTokenForMinecraft(
   msaAccessToken: string,
   msaRefreshToken: string,
-  msaExpiresInSec: number
+  msaExpiresInSec: number,
+  signal?: AbortSignal
 ): Promise<MicrosoftAuthBundle> {
   // 1. Xbox Live Authenticate
-  const xblRes = await fetch(XBL_AUTH_URL, {
+  const xblRes = await authFetch(XBL_AUTH_URL, {
+    signal,
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -200,7 +308,8 @@ async function exchangeMsaTokenForMinecraft(
   }
 
   // 2. XSTS Token
-  const xstsRes = await fetch(XSTS_AUTH_URL, {
+  const xstsRes = await authFetch(XSTS_AUTH_URL, {
+    signal,
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -231,7 +340,8 @@ async function exchangeMsaTokenForMinecraft(
   }
 
   // 3. Minecraft Services Login
-  const mcRes = await fetch(MC_LOGIN_XBOX_URL, {
+  const mcRes = await authFetch(MC_LOGIN_XBOX_URL, {
+    signal,
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -253,7 +363,8 @@ async function exchangeMsaTokenForMinecraft(
   // 4. Entitlements check
   let ownsMinecraft = true;
   try {
-    const entRes = await fetch(MC_ENTITLEMENTS_URL, {
+    const entRes = await authFetch(MC_ENTITLEMENTS_URL, {
+      signal,
       headers: { Authorization: `Bearer ${mcData.access_token}` },
     });
     if (entRes.ok) {
@@ -267,7 +378,8 @@ async function exchangeMsaTokenForMinecraft(
   }
 
   // 5. Minecraft Profile
-  const profRes = await fetch(MC_PROFILE_URL, {
+  const profRes = await authFetch(MC_PROFILE_URL, {
+    signal,
     headers: { Authorization: `Bearer ${mcData.access_token}` },
   });
   if (profRes.status === 404) {

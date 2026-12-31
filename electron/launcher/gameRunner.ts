@@ -8,7 +8,7 @@ import type {
   StoredAccountRecord,
   TenkaichiConfig,
 } from '../../shared/types';
-import { refreshMinecraftAccount } from '../auth/microsoft';
+import { resolveMinecraftSession, type MicrosoftAuthBundle } from '../auth/microsoft';
 import { detectForbiddenCheatProcess, startCheatProcessMonitor } from './antiCheatGuard';
 import { resolveBundledPackDir, syncBundledPackAsync } from './bundledPackSync';
 import {
@@ -106,7 +106,7 @@ export class GameRunner {
     account: StoredAccountRecord;
     serverPassword: string;
     skipPackSync?: boolean;
-    onUpdateAccountTokens?: (updated: Awaited<ReturnType<typeof refreshMinecraftAccount>>) => void;
+    onUpdateAccountTokens?: (updated: MicrosoftAuthBundle) => void;
     onProgress: (ev: LaunchProgressEvent) => void;
     onLog: (line: string) => void;
   }): Promise<void> {
@@ -193,36 +193,13 @@ export class GameRunner {
 
     // 3. Resolve Java/Microsoft session
     if (account.mode === 'msa') {
-      const expiresSoon = !account.mcAccessToken || !account.mcExpiresAt || Date.now() > account.mcExpiresAt - 120_000;
-      if (expiresSoon) {
-        if (!account.msaRefreshToken || !effectiveClientId) {
-          if (account.mcAccessToken) {
-            accessToken = account.mcAccessToken;
-            onLog('[Tenkaichi] Aviso: sessão Microsoft próxima da expiração; usando token em cache.');
-          } else {
-            throw new Error('Sessão Microsoft expirada. Adicione a conta novamente.');
-          }
-        } else {
-          onProgress({ phase: 'resolving_meta', message: 'Renovando sessão Microsoft...', percent: 15 });
-          try {
-            const refreshed = await refreshMinecraftAccount(effectiveClientId, account.msaRefreshToken);
-            onUpdateAccountTokens?.(refreshed);
-            accessToken = refreshed.mcAccessToken;
-            playerName = refreshed.username;
-            uuid = refreshed.uuid;
-          } catch (err) {
-            const msg = err instanceof Error ? err.message : String(err);
-            const isSessionRejected = /expirada|não possui Minecraft|negada/i.test(msg);
-            if (!isSessionRejected && account.mcAccessToken) {
-              accessToken = account.mcAccessToken;
-              onLog(`[Tenkaichi] Aviso: falha ao renovar sessão (${msg}); usando sessão em cache.`);
-            } else {
-              throw err;
-            }
-          }
-        }
-      } else {
-        accessToken = account.mcAccessToken || '0';
+      onProgress({ phase: 'resolving_meta', message: 'Verificando sessão Microsoft...', percent: 15 });
+      const session = await resolveMinecraftSession(account, effectiveClientId, onLog);
+      accessToken = session.accessToken;
+      if (session.refreshed) {
+        onUpdateAccountTokens?.(session.refreshed);
+        playerName = session.refreshed.username;
+        uuid = session.refreshed.uuid;
       }
       userType = 'msa';
     } else {

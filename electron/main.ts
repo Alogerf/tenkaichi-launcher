@@ -1,4 +1,4 @@
-import { app, BrowserWindow, clipboard, ipcMain, safeStorage, shell } from 'electron';
+import { app, BrowserWindow, clipboard, ipcMain, net, safeStorage, shell } from 'electron';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -26,7 +26,7 @@ import { GameRunner } from './launcher/gameRunner';
 import { hasPendingModpackUpdate, syncRemoteModpack } from './launcher/modpackUpdater';
 import { pingMinecraftServer } from './network/serverPing';
 import { checkForLauncherUpdates, hasPendingLauncherUpdate, initAutoUpdater, quitAndInstallUpdate } from './updater/autoUpdater';
-import './network/httpClient';
+import { setSystemFetch } from './network/httpClient';
 
 let mainWindow: BrowserWindow | null = null;
 let msaAbortController: AbortController | null = null;
@@ -206,6 +206,7 @@ function createWindow(dataDir: string): void {
 app.commandLine.appendSwitch('js-flags', '--max-old-space-size=512');
 
 app.whenReady().then(() => {
+  setSystemFetch((url, init) => net.fetch(url, init));
   const dataDir = getDataDir();
   process.on('uncaughtException', (err) => {
     appendLauncherLog(dataDir, `uncaughtException: ${err.stack || err.message}`);
@@ -485,12 +486,9 @@ app.whenReady().then(() => {
 
   ipcMain.handle('tenkaichi:pollMicrosoftLogin', async (_e, deviceCode: string, intervalSec: number) => {
     if (!msaAbortController) msaAbortController = new AbortController();
-    const bundle = await pollDeviceCodeToMinecraft(
-      resolveMsaClientId(),
-      deviceCode,
-      intervalSec,
-      msaAbortController.signal
-    );
+    const { signal } = msaAbortController;
+    const bundle = await pollDeviceCodeToMinecraft(resolveMsaClientId(), deviceCode, intervalSec, signal);
+    if (signal.aborted) throw new Error('Login Microsoft cancelado.');
     return accountStore.upsertMicrosoftAccount(bundle);
   });
 
@@ -538,7 +536,7 @@ app.whenReady().then(() => {
         account: active,
         serverPassword,
         skipPackSync: true,
-        onUpdateAccountTokens: (bundle) => accountStore.upsertMicrosoftAccount(bundle),
+        onUpdateAccountTokens: (bundle) => accountStore.updateMicrosoftTokens(bundle),
         onProgress: (ev) => {
           mainWindow?.webContents.send('tenkaichi:launchProgress', ev);
           // minimizado, o launcher para de desenhar e deixa GPU e RAM para o jogo
